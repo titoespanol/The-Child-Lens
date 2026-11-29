@@ -375,11 +375,18 @@ body.directory-page #directory>p:not(.status){font-size:16px;line-height:1.65}
 body.directory-page .entry-summary{list-style:none;cursor:pointer}body.directory-page .entry-summary::-webkit-details-marker{display:none}body.directory-page .entry-summary{position:relative;padding-right:28px}body.directory-page .entry-disclosure-label{position:absolute;top:8px;right:3px;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}body.directory-page .entry[open] .entry-disclosure-label{transform:rotate(225deg)}
 
 /* Claim page reading rhythm */
-#teamMain section[aria-labelledby="claimTitle"]{max-width:720px;margin:32px 0;padding:28px;border:1px solid var(--border-subtle);border-radius:18px;background:var(--bg-card)}
-#teamMain .team-intro{font-size:17px;line-height:1.55}#teamMain .team-intro strong{color:var(--text-primary)}
-#teamMain .team-notice{padding:12px 16px;border-left:4px solid #246a80;background:#e6f2f5;font-weight:600}
-#teamMain #workEmailForm{display:grid;gap:16px;margin-top:20px}#teamMain #workEmailForm>label{display:grid;gap:8px;font-size:15px;font-weight:600}#teamMain #workEmailPrivacy{margin:0;font-size:14px}
-@media(max-width:600px){#teamMain section[aria-labelledby="claimTitle"]{padding:20px}}
+#teamMain #teamBack{margin:0 0 12px}
+#teamMain :is(#teamStatus,#claimStatus):empty{margin:0}
+#teamMain section[aria-labelledby="claimTitle"]{max-width:720px;margin:28px 0 0;padding:24px;border:1px solid var(--border-subtle);border-radius:18px;background:var(--bg-card)}
+#teamMain #claimTitle{margin:0 0 .5rem;font-size:clamp(1.25rem,4vw,1.5rem)}
+#teamMain #deliveryNotice{margin:0}
+#teamMain #workEmailForm{display:grid;gap:8px;margin-top:16px}
+#teamMain #workEmailForm button,#teamMain .linked-work-email button{justify-self:start;min-height:44px}
+#teamMain #workEmailForm>label,#teamMain #workCodeFields>label{font-weight:600}
+#teamMain #workEmailPrivacy{margin:0;font-size:14px}
+#teamMain #workCodeFields{display:grid;gap:8px}
+#teamMain #workEmailForm .profile-choice,#teamMain .linked-work-email{margin-block:12px}
+@media(max-width:600px){#teamMain section[aria-labelledby="claimTitle"]{padding:16px}}
 /* Phone map navigation stays on one usable row above discovery controls. */
 @media(max-width:840px){
  body.map-page>header .brand,body.directory-page>header .brand{display:none}
