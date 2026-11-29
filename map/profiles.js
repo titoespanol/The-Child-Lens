@@ -91,16 +91,12 @@
       modalHeader = node('div', '', modal, { className: 'modal-header' });
       modalHeading = node('h2', title, modalHeader, { id: 'authTitle' });
       const close = node('button', '×', modalHeader, { type: 'button', className: 'modal-close' });
-      close.setAttribute('aria-label', 'Close profile');
+      close.setAttribute('aria-label', 'Close account dialog');
       close.onclick = () => dialog.close();
     } else {
       modal.replaceChildren(); modal.append(modalHeader); modalHeading.textContent = title;
     }
     modal.scrollTop = 0;
-    if (route !== 'home') {
-      const back = node('button', 'Back to my account', modal, { type: 'button', className: 'account-back-bottom' });
-      back.onclick = () => { route = 'home'; refresh().catch(showUnavailable); };
-    }
   }
   function message(parent) {
     const p = node('p', '', parent, { className: 'form-msg' });
@@ -143,11 +139,12 @@
     node('p', route === 'updates'
       ? 'Sign in to choose which opportunities you’d like to hear about, including jobs, funding and events in children’s health. Accounts are for people aged 16 and over. A professional profile is optional.'
       : 'Accounts are for people aged 16 and over. Sign in to manage your private profile, affiliations and email choices.', modal);
+    const guest = node('button', 'Keep exploring without an account', modal, {type: 'button', className: 'account-guest btn-secondary'});
+    guest.onclick = () => dialog.close();
     const privacy = node('details', '', modal, { className: 'account-help' });
     node('summary', 'How we use your account information', privacy);
     node('p', 'We use basic identity information and email for your account, without inbox or contacts access. Provider information is not added to mailing lists. Email updates are a separate, optional choice.', privacy);
     node('p', 'For account deletion or provider disconnection, contact privacy@thechildlens.com.', privacy);
-    legal(modal);
     const status = message(modal);
     for (const [provider, name] of [['google', 'Google']]) {
       if (provider === 'google' && config.googleEnabled === false) {
@@ -185,6 +182,8 @@
         status.textContent = 'Check your inbox for your sign-in link. It may take a few minutes. You can close this window.';
       });
     };
+    form.after(guest, privacy);
+    legal(modal);
   }
   function accountShell(title) {
     shell(title);
@@ -545,7 +544,7 @@
         accountShell('Finish account setup'); return node('section', '', modal);
       }, ({emailChoicesSaved, optedIn} = {}) => {
         if (stamp !== generation) return;
-        if (route === 'updates') route = 'home';
+        if (route === 'updates' && emailChoicesSaved) route = 'home';
         if (emailChoicesSaved && route === 'home') {
           setupReceipt = {
             userId: currentUser.id,

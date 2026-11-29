@@ -559,3 +559,24 @@ body.map-page .map-search-disclosure .discovery-filters,.map-discovery-dock .map
 }
 
 body.directory-page #directory{scroll-margin-top:175px}
+
+/* Keep the first-visit guide secondary to the map controls. */
+#mapHelpPrompt:not([hidden]) {
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #f9f6f0;
+  color: #051d23;
+}
+.map-discovery-dock:has(details[open]) #mapHelpPrompt { display: none; }
+#mapHelp {
+  width: min(31rem, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+}
+#mapHelp li + li { margin-top: .65rem; }
+#mapHelp .map-help-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#mapHelp .map-help-actions > * { min-height: 44px; }
+#authModal .account-guest { min-height: 44px; margin-top: 12px; }
+.has-discovery-filters .results-head:has(#count[hidden]) { display: none; }

@@ -61,6 +61,45 @@
   const actions = document.createElement('div');
   actions.className = 'nav-more-actions';
   const updates = nav.querySelector('#updatesBtn');
+  const mapHelp = document.getElementById('mapHelp');
+  const helpPrompt = document.getElementById('mapHelpPrompt');
+  if (mapHelp && helpPrompt) {
+    const helpMenu = document.createElement('button');
+    helpMenu.type = 'button';
+    helpMenu.textContent = 'How to explore the map';
+    helpMenu.setAttribute('aria-haspopup', 'dialog');
+    actions.append(helpMenu);
+    const guideKey = 'tcl-map-guide-seen';
+    let seen = false;
+    try { seen = localStorage.getItem(guideKey) === '1'; } catch {}
+    const params = new URLSearchParams(location.search);
+    helpPrompt.hidden = seen || ['organisation', 'group', 'area', 'q', 'type', 'account', 'updates'].some(key => params.has(key));
+    function hidePrompt() {
+      helpPrompt.hidden = true;
+      try { localStorage.setItem(guideKey, '1'); } catch {}
+    }
+    let returnFocus = summary;
+    function openGuide() {
+      returnFocus = this === helpPrompt ? document.querySelector('.map-search-disclosure summary') : summary;
+      hidePrompt();
+      mapHelp.showModal();
+    }
+    helpPrompt.addEventListener('click', openGuide);
+    helpMenu.addEventListener('click', openGuide);
+    document.getElementById('mapRegion').addEventListener('click', event => {
+      if (!helpPrompt.hidden && event.target.closest('.map-pin, .map-cluster, #searchMapArea, .map-search-disclosure summary')) hidePrompt();
+    });
+    mapHelp.addEventListener('close', () => {
+      returnFocus?.focus();
+    });
+    document.getElementById('mapHelpSearch').addEventListener('click', () => {
+      const disclosure = document.querySelector('.map-search-disclosure');
+      if (!disclosure) { mapHelp.close(); return; }
+      disclosure.open = true;
+      returnFocus = document.getElementById('search');
+      mapHelp.close();
+    });
+  }
   if (updates) actions.append(updates);
   actions.append(suggest);
   if (credit) { credit.textContent = 'Learn more about The Child Lens'; actions.append(credit); }

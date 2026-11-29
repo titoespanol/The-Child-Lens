@@ -23,10 +23,10 @@
 <link rel="stylesheet" href="/map/measurement.css">
 <meta name="referrer" content="strict-origin">
 <script defer src="organisation-model.js?v=20261128-map-controls"></script>
-<script defer src="app.js?v=20261128-map-controls"></script>
+<script defer src="app.js?v=20261129-onboarding"></script>
 <script defer src="filter-bar.js?v=20261128-map-controls"></script>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="brand-system.css?v=20261128-map-controls"><script defer src="app-shell.js?v=20261119-view-filters"></script><link rel="canonical" href="https://thechildlens.com/map/">
+<link rel="stylesheet" href="brand-system.css?v=20261129-onboarding"><script defer src="app-shell.js?v=20261129-onboarding"></script><link rel="canonical" href="https://thechildlens.com/map/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://thechildlens.com/map/"><meta property="og:title" content="Children’s health innovation map | The Child Lens"><meta property="og:description" content="Explore hospitals, startups, research organisations and venture builders advancing children’s health. Browse the map and directory by The Child Lens."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Children’s health innovation map | The Child Lens"><meta name="twitter:description" content="Explore hospitals, startups, research organisations and venture builders advancing children’s health. Browse the map and directory by The Child Lens.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Children’s health innovation map | The Child Lens","description":"Explore hospitals, startups, research organisations and venture builders advancing children’s health. Browse the map and directory by The Child Lens.","url":"https://thechildlens.com/map/","isPartOf":{"@type":"WebSite","name":"Mapping Children’s Health","url":"https://thechildlens.com/map/"},"publisher":{"@type":"Organization","name":"The Child Lens","url":"https://thechildlens.com/"}}</script>
 </head>
@@ -62,6 +62,7 @@
         <a href="directory.html" data-ecosystem-view="directory">Open results in Directory</a>
         <button id="clearMapArea" type="button">Clear area</button>
       </div>
+      <button id="mapHelpPrompt" class="btn-secondary" type="button" aria-haspopup="dialog" hidden>How to explore</button>
     </section>
 
     <div class="map-tools">
@@ -103,7 +104,7 @@
       <p id="mapFilterResultText">Loading organisations…</p>
       <a id="mapFilterDirectory" class="text-link" href="directory.html" data-ecosystem-view="directory" hidden>View matching listings in the directory</a>
     </div>
-    <div class="sr-only" id="mapNote" role="status">Explore organisations using search and filters.</div>
+    <div class="sr-only" id="mapNote" role="status"></div>
     <div class="map-fallback" id="mapFallback" hidden>
       <div>
         <p role="status">The map is unavailable right now.</p>
@@ -125,6 +126,22 @@
   <ul id="mapClusterList"></ul>
 </dialog>
 <!-- In-app suggestions require membership; signed-out visitors can email the team. -->
+<dialog id="mapHelp" class="tcl-modal" aria-labelledby="mapHelpTitle">
+  <form method="dialog" class="modal-header">
+    <h2 id="mapHelpTitle">How to explore the map</h2>
+    <button class="modal-close" aria-label="Close map guide" autofocus>&times;</button>
+  </form>
+  <p>Find children’s health organisations by name, type or location. You can explore without an account.</p>
+  <ul>
+    <li><strong>Choose a numbered group</strong> to zoom in and see its organisations. Select a pin for details.</li>
+    <li><strong>Search this area</strong> to find organisations in the part of the map you’re viewing.</li>
+    <li><strong>Open results in Directory</strong> to browse the same organisations as a list.</li>
+  </ul>
+  <div class="map-help-actions">
+    <button id="mapHelpSearch" type="button" class="btn-primary">Search organisations</button>
+    <a class="btn-secondary" href="directory.html" data-ecosystem-view="directory">Go to Directory</a>
+  </div>
+</dialog>
 <dialog id="submitModal" class="tcl-modal" aria-labelledby="submitTitle">
   <div class="modal-header">
     <h2 id="submitTitle">Suggest an organisation</h2>
@@ -146,7 +163,7 @@
 <script defer src="profiles-config.js"></script>
 <script defer src="submission-status.js"></script>
 <script defer src="age-gate.js"></script>
-<script defer src="account-extras.js?v=20261119-email-listing"></script>
-<script defer src="profiles.js?v=20261119-email-listing"></script>
+<script defer src="account-extras.js?v=20261129-onboarding"></script>
+<script defer src="profiles.js?v=20261129-onboarding"></script>
 <footer class="site-footer" aria-label="Site information"><a href="about.html">About</a><a href="accessibility.html">Accessibility</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="mailto:map@thechildlens.com">Contact</a></footer></body>
 </html>

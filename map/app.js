@@ -388,18 +388,14 @@ function updateMarkers() {
   const pins = shown.filter(located);
   const fit = $('fitMap');
   if (fit) fit.hidden = fit.disabled = !map || !pins.length;
-  if ($('mapNote')) {
-    $('mapNote').textContent =
-      shown.length + (shown.length === 1 ? ' organisation matches.' : ' organisations match.');
-  }
+  if ($('mapNote')) $('mapNote').textContent = '';
   const resultText = $('mapFilterResultText');
   if (resultText && all.length) {
-    const count = shown.length;
-    resultText.textContent = count === 0 ? 'No organisations match your search.'
-      : pins.length === 0 ? (count === 1 ? 'One match has no map location.' : `${count} matches have no map locations.`)
-      : pins.length === count ? `${count} matching ${count === 1 ? 'organisation' : 'organisations'} on the map.`
-      : `${pins.length} of ${count} matching organisations have map locations.`;
-    $('mapFilterDirectory').hidden = count === pins.length;
+    const missingLocations = pins.length < shown.length;
+    resultText.textContent = !shown.length ? 'No organisations match your search.'
+      : !pins.length ? 'These results are available in the Directory.' : missingLocations
+      ? 'The Directory also shows results without a map location.' : '';
+    $('mapFilterDirectory').hidden = !missingLocations;
   }
 
   const source = map?.getSource(clusterSourceId);
@@ -556,7 +552,7 @@ function openSharedLocations(button, organisations) {
     }
     list.scrollTop = 0;
     status.textContent = !words.length ? '' : matches === 0 ? 'No organisations in this group match your search.'
-      : `${matches} of ${rows.length} organisations`;
+      : '';
   };
   status.textContent = '';
   dialog.showModal();
@@ -660,12 +656,11 @@ function render(preserveExpanded = false) {
   const focusedId = preserveExpanded ? document.activeElement?.closest('details.entry')?.id : null;
   root.replaceChildren();
 
-  const countText = activeRelation
-    ? 'Showing ' + shown.length + ' portfolio companies backed by ' + activeRelation
-    : shown.length + (shown.length === 1 ? ' organisation' : ' organisations');
-
-  if ($('count')) $('count').textContent = countText;
-  if ($('mobileCount')) $('mobileCount').textContent = shown.length;
+  const resultContext = $('count');
+  if (resultContext) {
+    resultContext.hidden = !activeRelation;
+    resultContext.textContent = activeRelation ? 'Portfolio companies backed by ' + activeRelation : '';
+  }
 
   if (!shown.length) {
     const empty = el('div', 'empty-state');
@@ -846,7 +841,7 @@ function filter(syncUrl = true) {
   }
   if ($('filteredDirectory')) {
     $('filteredDirectory').hidden = !hasFilters;
-    $('filteredDirectory').textContent = `View ${shown.length} ${window.MCHOrganisationModel.categoryLabel(type, shown.length)} in the directory`;
+    $('filteredDirectory').textContent = 'Open results in Directory';
   }
 
   const active = [type,country,focus,technology,stage].reduce((sum,value)=>sum+(Array.isArray(value)?value.length:Number(Boolean(value))),0);

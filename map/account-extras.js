@@ -56,7 +56,7 @@
   let saved;
   let emailAvailable = true;
   try {
-   saved = await query(client.from('member_contact_preferences').select('tcl_opt_in,partner_opportunities_opt_in')
+   if (pending) saved = await query(client.from('member_contact_preferences').select('tcl_opt_in,partner_opportunities_opt_in')
     .eq('user_id', user.id).abortSignal(AbortSignal.timeout(8000)).maybeSingle());
   } catch { emailAvailable = false; }
   const savedTcl = saved?.tcl_opt_in === true;
@@ -72,11 +72,11 @@
   const form = add(root, 'form', '', {noValidate: true});
   const fields = add(form, 'fieldset', '', {className: 'account-setup-fields'});
   const ageFields = add(fields, 'div', '', {hidden: ageConfirmed});
-  add(ageFields, 'h3', 'A quick age check');
-  add(ageFields, 'p', 'Accounts are for people aged 16 and over. We save the confirmation and discard your date of birth.');
+  add(ageFields, 'h3', 'Confirm your age');
+  add(ageFields, 'p', 'You need to be 16 or older to have an account. We keep the eligibility confirmation and discard your date of birth.');
   const birthDate = add(add(ageFields, 'label', 'Date of birth', {className: 'profile-field'}),
    'input', '', {type: 'date', required: !ageConfirmed, autocomplete: 'off'});
-  const emailFields = add(fields, 'fieldset', '', {className: 'account-setup-email', disabled: !emailAvailable});
+  const emailFields = add(fields, 'fieldset', '', {className: 'account-setup-email', hidden: !pending, disabled: !pending || !emailAvailable});
   add(emailFields, 'legend', 'Email preferences (optional)');
   add(emailFields, 'p', emailAvailable
    ? 'Choose the emails you’d like to receive. You can change your choices in My account.'
@@ -88,13 +88,13 @@
    'input', '', {type: 'email', maxLength: 254, autocomplete: 'off'});
   const contactLabel = contact.parentElement;
   function updateContact() {
-   contactLabel.hidden = !(tcl.checked || partner.checked);
+   contactLabel.hidden = !pending || !(tcl.checked || partner.checked);
    contact.required = !contactLabel.hidden;
   }
   tcl.onchange = partner.onchange = updateContact;
   updateContact();
-  add(form, 'a', 'Privacy notice', {href: 'privacy.html#policy-optional-contact-preferences'});
-  const next = add(form, 'button', 'Continue', {type: 'submit', className: 'btn-primary profile-provider'});
+  add(form, 'a', 'Privacy notice', {href: pending ? '/map/privacy.html#policy-optional-contact-preferences' : '/map/privacy.html#age-eligibility'});
+  const next = add(form, 'button', ageConfirmed ? 'Save and continue' : 'Confirm and continue', {type: 'submit', className: 'btn-primary profile-provider'});
   const msg = status(form);
   if (ageConfirmed) msg.textContent = 'Your age is confirmed. You can finish saving your email choices below.';
   form.onsubmit = async event => {
@@ -116,7 +116,7 @@
     }
    }
    const choices = {tcl: tcl.checked, partner: partner.checked};
-   const changed = emailAvailable && (choices.tcl !== savedTcl || choices.partner !== savedPartner);
+   const changed = Boolean(pending) && emailAvailable && (choices.tcl !== savedTcl || choices.partner !== savedPartner);
    const address = contact.value.trim();
    if (changed && (choices.tcl || choices.partner) &&
        (!address || !contact.checkValidity() || address.toLowerCase() !== user.email?.toLowerCase())) {
@@ -125,7 +125,7 @@
     return;
    }
    fields.disabled = next.disabled = true;
-   msg.textContent = 'Saving your choices…';
+   msg.textContent = ageConfirmed ? 'Saving your email choices…' : 'Confirming your age…';
    pendingEmailChoices(user.id, changed ? choices : null);
    try {
     const auth = await query(client.auth.getUser());
@@ -135,6 +135,7 @@
      ageConfirmed = true;
      birthDate.value = '';
      ageFields.hidden = true;
+     next.textContent = 'Save and continue';
     }
     if (changed) {
      await query(client.rpc('save_contact_preferences', {
