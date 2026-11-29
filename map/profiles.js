@@ -56,7 +56,9 @@
   const hasReturn = entryQuery.has('code') || entryQuery.has('error') || fragment.has('access_token') || fragment.has('error');
   let isReturn = hasReturn;
   const updatesEntry = entryQuery.get('updates') === '1';
-  let route = updatesEntry ? 'updates' : entryQuery.get('memberSuggestion') === '1' ? 'suggest' : entryQuery.get('review') === '1' ? 'review' : 'home';
+  const suggestionEntry = entryQuery.get('memberSuggestion') === '1' || entryQuery.get('suggest') === 'organisation';
+  let route = updatesEntry ? 'updates' : suggestionEntry ? 'suggest' : entryQuery.get('review') === '1' ? 'review' : 'home';
+  let suggestFromAccount = false;
   // Consume the redirect intent once; ordinary visits start at the account overview.
   try {
     const pending = window.sessionStorage?.getItem('mch-account-route');
@@ -91,11 +93,11 @@
       modalHeader = node('div', '', modal, { className: 'modal-header' });
       modalHeading = node('h2', title, modalHeader, { id: 'authTitle' });
       const close = node('button', '×', modalHeader, { type: 'button', className: 'modal-close' });
-      close.setAttribute('aria-label', 'Close account');
       close.onclick = () => dialog.close();
     } else {
       modal.replaceChildren(); modal.append(modalHeader); modalHeading.textContent = title;
     }
+    modalHeader.querySelector('.modal-close').setAttribute('aria-label', route === 'suggest' ? 'Close suggestion' : 'Close account');
     modal.scrollTop = 0;
   }
   function message(parent) {
@@ -130,14 +132,22 @@
     const retry = node('button', 'Try again', modal, { type: 'button', className: 'btn-primary' });
     retry.onclick = () => refresh().catch(showUnavailable);
   }
+  const suggestionEmail = 'mailto:map@thechildlens.com?subject=Organisation%20suggestion';
+  function suggestByEmail(parent) {
+    const note = node('p', '', parent);
+    node('a', 'Email a suggestion', note, { href: suggestionEmail });
+    note.append(' with the organisation’s name and a public link to its work in children’s health.');
+  }
   function login() {
-    shell(route === 'updates' ? 'Get email updates' : 'Sign in');
+    shell(route === 'updates' ? 'Get email updates' : route === 'suggest' ? 'Suggest an organisation' : 'Sign in');
     if (!config.enabled || !client) {
       node('p', config.enabled ? 'Connecting to sign-in…' : 'Sign-in is unavailable. You can still browse the map and directory.', modal);
+      if (!config.enabled && route === 'suggest') suggestByEmail(modal);
       return;
     }
     node('p', route === 'updates'
       ? 'Sign in to choose which updates you’d like. Accounts are for ages 16 and over.'
+      : route === 'suggest' ? 'Sign in to send your suggestion. Accounts are for ages 16 and over.'
       : 'Accounts are for ages 16 and over. You can browse without signing in.', modal);
     const status = message(modal);
     for (const [provider, name] of [['google', 'Google']]) {
@@ -176,6 +186,7 @@
         status.textContent = 'Check your inbox for the sign-in link. It may take a few minutes.';
       });
     };
+    if (route === 'suggest') suggestByEmail(modal);
     const privacy = node('details', '', modal, { className: 'account-help' });
     node('summary', 'What we use to sign you in', privacy);
     node('p', 'We use your name and email to set up your account. We don’t access your inbox or contacts. Email updates are optional.', privacy);
@@ -190,9 +201,9 @@
       route = 'home'; await refresh();
     });
   }
-  function accountShell(title) {
+  function accountShell(title, showBack = route !== 'home') {
     shell(title);
-    if (route !== 'home') {
+    if (showBack) {
       const nav = node('div', '', modal, { className: 'account-actions' });
       const back = node('button', 'Back to account', nav, { type: 'button', className: 'btn-secondary' });
       back.onclick = () => { route = 'home'; refresh().catch(showUnavailable); };
@@ -215,7 +226,7 @@
     const contact = node('button', 'Email preferences', overview, { type: 'button', className: 'account-option' });
     contact.onclick = () => { route = 'updates'; refresh().catch(showUnavailable); };
     const suggest = node('button', 'Suggest an organisation', overview, { type: 'button', className: 'account-option' });
-    suggest.onclick = () => { route = 'suggest'; refresh().catch(showUnavailable); };
+    suggest.onclick = () => { suggestFromAccount = true; route = 'suggest'; refresh().catch(showUnavailable); };
     const reviewer = node('div', '', overview);
     // A visible link is navigation only. Every moderation RPC still checks the caller.
     bounded(client.rpc('moderator_access').abortSignal(AbortSignal.timeout(5000))).then(result => {
@@ -253,62 +264,96 @@
     } catch { if (stamp === generation) summary.textContent = 'Couldn’t load your affiliations. Open your profile to try again.'; }
   }
   function suggestion(user) {
-    accountShell('Suggest an organisation');
+    accountShell('Suggest an organisation', suggestFromAccount);
     if (window.MCH_SUBMISSIONS_ENABLED !== true) {
-      const note = node('p', 'Online suggestions are paused. ', modal);
-      node('a', 'Email a suggestion', note, {href:'mailto:map@thechildlens.com'});
+      node('p', 'Online suggestions are paused.', modal);
+      suggestByEmail(modal);
       return;
     }
-    node('p', 'We review suggestions before adding them to the directory. Please leave out patient information, private contacts and confidential material.', modal);
+    node('p', 'We review suggestions before adding them to the directory.', modal);
     const form = node('form', '', modal);
     const name = field(form, 'Organisation name', 'text', '', true, 200);
-    const typeLabel = node('label', 'Organisation type', form, { className: 'profile-field' });
+    const typeLabel = node('label', 'Type', form, { className: 'profile-field' });
     const type = node('select', '', typeLabel, { required: true, disabled: true });
-    node('option', 'Loading types…', type, { value: '' });
+    node('option', 'Loading…', type, { value: '' });
     const typeStatus = message(form);
-    bounded(client.from('taxonomy_terms').select('label').eq('facet', 'organisation_type').abortSignal(AbortSignal.timeout(5000)))
-      .then(result => {
+    const city = field(form, 'City or town', 'text', '', true, 120);
+    const country = field(form, 'Country', 'text', '', true, 120);
+    const website = field(form, 'Website or public source', 'url', '', true, 2000);
+    website.placeholder = 'https://';
+    const address = field(form, 'Public address (optional)', 'textarea', '', false, 500);
+    const privacy = node('p', 'Use public information only. Leave out patient details, home addresses and confidential material.', form, { className: 'field-help', id: 'suggestion-public-info' });
+    address.setAttribute('aria-describedby', privacy.id);
+    const send = node('button', 'Send suggestion', form, { type: 'submit', className: 'btn-primary', disabled: true });
+    const status = message(form);
+
+    async function loadTypes() {
+      type.disabled = send.disabled = true;
+      typeStatus.replaceChildren();
+      try {
+        const result = await bounded(client.from('taxonomy_terms').select('label').eq('facet', 'organisation_type').abortSignal(AbortSignal.timeout(5000)));
         if (result.error || !Array.isArray(result.data) || !result.data.length) throw new Error('Types unavailable');
         const types = [...new Set(result.data.map(row => row.label).filter(Boolean))].sort();
         type.replaceChildren();
-        node('option', 'Choose an organisation type', type, { value: '' });
+        node('option', 'Choose a type', type, { value: '' });
         types.forEach(label => node('option', label, type, { value: label }));
-        type.disabled = false;
-      }).catch(() => { typeStatus.textContent = 'Organisation types are unavailable. Please reopen this form or email map@thechildlens.com.'; });
-    const city = field(form, 'City', 'text', '', true, 120);
-    const country = field(form, 'Country', 'text', '', true, 120);
-    const address = field(form, 'Public organisation address (optional)', 'textarea', '', false, 500);
-    node('p', 'Use the organisation’s public business address, never a home or patient address.', form, {className:'field-help'});
-    const website = field(form, 'Website or public source', 'url', '', true, 2000);
-    const send = node('button', 'Submit for review', form, { type: 'submit', className: 'btn-primary' });
-    const status = message(form);
+        type.disabled = send.disabled = false;
+      } catch {
+        typeStatus.textContent = 'Couldn’t load organisation types. ';
+        const retry = node('button', 'Try again', typeStatus, { type: 'button', className: 'btn-secondary' });
+        retry.onclick = loadTypes;
+      }
+    }
+    loadTypes();
     form.onsubmit = event => {
       event.preventDefault();
       if (send.disabled) return;
-      const payload = {name:name.value.trim(),org_type:type.value.trim(),city:city.value.trim(),country:country.value.trim(),website:website.value.trim(),address:address.value.trim() || null};
-      if (!payload.name || !payload.org_type || !payload.city || !payload.country || payload.name.length>200 || payload.org_type.length>100 || payload.city.length>120 || payload.country.length>120 || (payload.address || '').length>500) {
-        feedback(status, 'Enter the organisation name, type, city and country within the field limits.'); return;
+      const payload = {
+        name: name.value.trim(), org_type: type.value.trim(), city: city.value.trim(),
+        country: country.value.trim(), website: website.value.trim(), address: address.value.trim() || null
+      };
+      for (const [input, value, label] of [[name, payload.name, 'the organisation name'], [city, payload.city, 'a city or town'], [country, payload.country, 'a country']]) {
+        if (!value || value.length > input.maxLength) {
+          feedback(status, value ? `Use up to ${input.maxLength} characters for ${label}.` : `Enter ${label}.`);
+          input.focus();
+          return;
+        }
+      }
+      if (!payload.org_type || payload.org_type.length > 100) {
+        feedback(status, 'Choose an organisation type.'); type.focus(); return;
+      }
+      if (payload.address?.length > address.maxLength) {
+        feedback(status, 'Use up to 500 characters for the address.'); address.focus(); return;
       }
       try {
         const url = new URL(payload.website);
-        if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || payload.website.length>2000) throw new Error();
+        if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || payload.website.length > 2000) throw Error();
         payload.website = url.href;
-      } catch { feedback(status, 'Enter a public website or evidence link starting with https:// or http://.'); return; }
+      } catch { feedback(status, 'Enter a public link starting with https:// or http://.'); website.focus(); return; }
+
       action(send, status, async () => {
-        const {data, error:authError} = await bounded(client.auth.getUser());
-        if (authError || data?.user?.id !== user.id) { feedback(status, 'Please sign in again before submitting.'); return; }
-        const result = await bounded(client.from('org_suggestions').insert({...payload,suggested_by:user.id})
-          .select('id,name,status').abortSignal(AbortSignal.timeout(10000)).single());
+        feedback(status, 'Sending…');
+        const { data, error: authError } = await bounded(client.auth.getUser());
+        if (authError || data?.user?.id !== user.id) { feedback(status, 'Sign in again to send your suggestion.'); return; }
+        const uncertain = 'Couldn’t confirm your suggestion was sent. Email map@thechildlens.com to check.';
+        let result;
+        try {
+          result = await bounded(client.from('org_suggestions').insert({ ...payload, suggested_by: user.id })
+            .select('id,name,status').abortSignal(AbortSignal.timeout(10000)).single());
+        } catch { feedback(status, uncertain); return; }
+        if (!form.isConnected || !dialog.open) return;
         if (result.error || !result.data) {
           const error = result.error;
-          feedback(status, error?.code === '23505' ? 'You already have a pending suggestion for this organisation.'
-            : error?.code === 'P0001' && /limit reached/i.test(error.message || '') ? 'Your suggestion limit has been reached. Please wait or email map@thechildlens.com.'
-            : error?.code === 'P0001' && /suggestions are paused/i.test(error.message || '') ? 'Suggestions are temporarily paused. Email map@thechildlens.com.'
-            : 'We could not confirm your suggestion was saved. Your details are still here. Contact map@thechildlens.com before retrying if the result is uncertain.');
+          feedback(status, error?.code === '23505' ? 'This organisation is already awaiting review.'
+            : error?.code === 'P0001' && /limit reached/i.test(error.message || '') ? 'You’ve reached the suggestion limit. Try again later.'
+            : error?.code === 'P0001' && /suggestions are paused/i.test(error.message || '') ? 'Online suggestions are paused. You can email map@thechildlens.com.'
+            : uncertain);
           return;
         }
-        form.replaceChildren();
-        node('p', 'Thanks. We’ll review your suggestion.', form, {role:'status'});
+        accountShell('Suggestion sent', suggestFromAccount);
+        node('p', `We’ll review ${result.data.name || payload.name} before adding it to the directory.`, modal);
+        modalHeading.tabIndex = -1;
+        modalHeading.focus();
       });
     };
   }
@@ -573,27 +618,31 @@
   opener.addEventListener('pointerenter', () => { if(config.enabled)getClient().catch(() => {}); }, {once:true});
   opener.addEventListener('focus', () => { if(config.enabled)getClient().catch(() => {}); }, {once:true});
   const updatesOpener = document.getElementById('updatesBtn');
-  let restoreUpdatesFocus;
-  updatesOpener?.addEventListener('click', event => {
-    if (event?.metaKey || event?.ctrlKey || event?.shiftKey || event?.altKey) return;
-    event?.preventDefault();
+  const suggestionOpener = document.getElementById('openSubmitModal');
+  let restoreFocus;
+  function openAccount(nextRoute, trigger) {
     if (dialog.open) return;
-    restoreUpdatesFocus = updatesOpener.closest?.('.nav-more')?.querySelector('summary') ?? updatesOpener;
-    route = 'updates';
-    const opening = refresh();
-    dialog.showModal();
-    opening.catch(showUnavailable);
-  });
-  opener.addEventListener('click', () => { if(dialog.open)return;route='home';const opening=refresh();dialog.showModal();opening.catch(showUnavailable); });
-  if (!hasReturn && (updatesEntry || entryQuery.get('account') === '1')) {
+    restoreFocus = trigger?.closest?.('.nav-more')?.querySelector('summary') ?? trigger;
+    suggestFromAccount = false;
+    route = nextRoute;
     const opening = refresh();
     dialog.showModal();
     opening.catch(showUnavailable);
   }
+  updatesOpener?.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openAccount('updates', updatesOpener);
+  });
+  suggestionOpener?.addEventListener('click', () => openAccount('suggest', suggestionOpener));
+  opener.addEventListener('click', () => openAccount('home', opener));
+  if (!hasReturn && (updatesEntry || suggestionEntry || entryQuery.get('account') === '1')) {
+    openAccount(route);
+  }
   dialog.addEventListener('close', () => {
     generation++;
-    restoreUpdatesFocus?.focus();
-    restoreUpdatesFocus = null;
+    restoreFocus?.focus();
+    restoreFocus = null;
   });
   // Restore the returning-user label independently; never delay directory/map startup.
   let hasSavedSession = Boolean(client);

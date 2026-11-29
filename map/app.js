@@ -988,13 +988,6 @@ function applyOrganisationData(data, source) {
   all.sort((a, b) => (a.id === 'seed-1' ? -1 : b.id === 'seed-1' ? 1 : a.name.localeCompare(b.name)));
 
   addOptions('type', [...all.map(org => org.type), 'hub']);
-  // Use the same live taxonomy for directory filters and human-reviewed suggestions.
-  if ($('subType')) {
-    const selectedType = $('subType').value;
-    const types = [...new Set([...all.map(org => org.type), selectedType].filter(Boolean))].sort();
-    $('subType').replaceChildren(new Option('Choose an organisation type', ''), ...types.map(type => new Option(type, type)));
-    if (types.includes(selectedType)) $('subType').value = selectedType;
-  }
   addOptions('country', all.map(org => org.country));
   addOptions('focus', all.flatMap(org => org.focus || []));
   addOptions('technology', all.flatMap(org => [...(org.technology || []), ...(org.registryTechnology || [])]));
@@ -1143,118 +1136,6 @@ if (['type', 'focus', 'country', 'technology', 'stage'].some(key => initialFilte
   if (filterPanel) filterPanel.open = true;
 }
 
-// --------------------------------------------------------------------------
-// Human-reviewed organisation suggestions
-// --------------------------------------------------------------------------
-const modal = $('submitModal');
-if (modal && $('openSubmitModal')) {
-  $('openSubmitModal').addEventListener('click', () => {
-    if ($('submitMsg')) $('submitMsg').hidden = true;
-    modal.showModal();
-  });
-  if ($('closeModal')) $('closeModal').addEventListener('click', () => modal.close());
-  if ($('closeModalCross')) $('closeModalCross').addEventListener('click', () => modal.close());
-
-  const form = $('submissionForm');
-  if (form) {
-    for (const id of ['subWebsite', 'subLinkedin']) {
-      $(id).addEventListener('input', () => {
-        $('subWebsite').setCustomValidity('');
-        $('subLinkedin').setCustomValidity('');
-      });
-    }
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      const btn = $('submitBtn');
-      const msg = $('submitMsg');
-      if (btn?.disabled) return;
-
-      // Keep link validation local so neither field must be individually required.
-      const website = $('subWebsite');
-      const linkedin = $('subLinkedin');
-      website.setCustomValidity('');
-      linkedin.setCustomValidity('');
-      if (!website.value.trim() && !linkedin.value.trim()) {
-        website.setCustomValidity('Provide an organisation website or LinkedIn page.');
-      }
-      if (linkedin.value.trim()) {
-        try {
-          const url = new URL(linkedin.value.trim());
-          if (!['https:', 'http:'].includes(url.protocol) ||
-              !['linkedin.com', 'www.linkedin.com'].includes(url.hostname) ||
-              !/^\/(company|school|showcase)\/[^/]+/.test(url.pathname)) throw Error();
-        } catch {
-          linkedin.setCustomValidity('Use an organisation LinkedIn page, such as https://www.linkedin.com/company/example/.');
-        }
-      }
-      if (website.value.trim() && !/^https?:\/\//i.test(website.value.trim())) {
-        website.setCustomValidity('Use a website address starting with https:// or http://.');
-      }
-      if (!form.reportValidity()) return;
-
-      // Acknowledge the publication and privacy terms.
-      if (!$('subGdpr').checked) {
-        if (msg) {
-          msg.textContent = 'Please accept the privacy terms to submit.';
-          msg.style.color = '#c53030';
-          msg.hidden = false;
-        }
-        return;
-      }
-
-      if (btn) { btn.disabled = true; btn.textContent = 'Submitting…'; }
-
-      const newEntry = {
-        name: $('subName') ? $('subName').value.trim() : '',
-        type: $('subType') ? $('subType').value : 'Startup',
-        stage: $('subStage') ? $('subStage').value : '',
-        city: $('subCity') ? $('subCity').value.trim() : '',
-        country: $('subCountry') ? $('subCountry').value.trim() : '',
-        website: $('subWebsite') ? $('subWebsite').value.trim() : '',
-        clinical_focus: $('subFocus') ? $('subFocus').value.trim() : '',
-        address: $('subAddress').value.trim(),
-        postal_code: $('subPostcode').value.trim(),
-        linkedin_url: linkedin.value.trim(),
-        description: $('subDescription').value.trim(),
-        source_url: $('subSource').value.trim(),
-        status: 'pending'
-      };
-
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/submissions`, {
-          method: 'POST',
-          headers: {
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-            'Content-Type': 'application/json',
-            'Prefer': 'return=minimal'
-          },
-          body: JSON.stringify(newEntry)
-        });
-
-        if (!res.ok) throw Error('HTTP ' + res.status);
-
-        if (msg) {
-          msg.textContent = 'Thank you. Your suggestion is awaiting human review by The Child Lens. It is not published on the map yet.';
-          msg.style.color = '#007074';
-          msg.hidden = false;
-        }
-        form.reset();
-
-      } catch (err) {
-        console.error('Submission error:', err);
-        if (msg) {
-          msg.textContent = 'Your suggestion could not be submitted. Please try again, or email map@thechildlens.com.';
-          msg.style.color = '#c53030';
-          msg.hidden = false;
-        }
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = 'Send suggestion'; }
-      }
-    });
-  }
-}
-
 if ($('search')) $('search').addEventListener('input', () => filter());
 if ($('type')) $('type').addEventListener('change', () => filter());
 if ($('country')) $('country').addEventListener('change', () => filter());
@@ -1285,8 +1166,3 @@ if ($('map')) {
     init();
   }, { once: true });
 } else init();
-
-// Open the existing review submission form from the profile affiliation search.
-if (new URLSearchParams(location.search).get('suggest') === 'organisation') {
-  document.getElementById('openSubmitModal')?.click();
-}
