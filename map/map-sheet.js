@@ -120,10 +120,8 @@
       content.querySelector('.popup-card-header')?.remove();
       content.querySelector('.popup-meta')?.remove();
       const primary = node('div', 'sheet-primary-links');
-      const links = content.querySelector('.popup-links');
-      if (links) [...links.querySelectorAll('a')].filter(a => /^(View organisation profile|Open in directory|Website|Public source)/.test(a.textContent)).forEach(a => primary.append(a));
-      const locationNote = node('p', 'sheet-location-note', 'Map location may be approximate.');
-      body.replaceChildren(primary, content, locationNote); body.scrollTop = 0;
+      primary.append(...content.querySelectorAll('[data-map-sheet-primary]'));
+      body.replaceChildren(primary, content); body.scrollTop = 0;
       sheet.hidden = false; root.classList.add('has-organisation-sheet');
       setState(wasOpen ? state : 'detail');
       if (options.focus) heading.focus({ preventScroll: true });

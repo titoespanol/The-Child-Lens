@@ -15,18 +15,18 @@
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
 <script defer src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 
-<script defer src="map-sheet.js?v=20261128-map-controls"></script>
+<script defer src="map-sheet.js?v=20261130-copy"></script>
 <script defer src="organisation-logos.js"></script>
-<script defer src="organisation-team.js?v=20261128-profile-links"></script>
+<script defer src="organisation-team.js?v=20261130-copy"></script>
 <script defer src="/map/published-profiles.js?v=e0eb71244374"></script>
 <script defer src="/map/measurement.js?v=d21ece72ce7a"></script>
 <link rel="stylesheet" href="/map/measurement.css">
 <meta name="referrer" content="strict-origin">
 <script defer src="organisation-model.js?v=20261128-map-controls"></script>
-<script defer src="app.js?v=20261129-onboarding"></script>
-<script defer src="filter-bar.js?v=20261128-map-controls"></script>
+<script defer src="app.js?v=20261130-copy"></script>
+<script defer src="filter-bar.js?v=20261130-copy"></script>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="brand-system.css?v=20261129-onboarding"><script defer src="app-shell.js?v=20261129-onboarding"></script><link rel="canonical" href="https://thechildlens.com/map/">
+<link rel="stylesheet" href="brand-system.css?v=20261130-copy"><script defer src="app-shell.js?v=20261129-onboarding"></script><link rel="canonical" href="https://thechildlens.com/map/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://thechildlens.com/map/"><meta property="og:title" content="Children’s health innovation map | The Child Lens"><meta property="og:description" content="Explore hospitals, startups, research organisations and venture builders advancing children’s health. Browse the map and directory by The Child Lens."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Children’s health innovation map | The Child Lens"><meta name="twitter:description" content="Explore hospitals, startups, research organisations and venture builders advancing children’s health. Browse the map and directory by The Child Lens.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Children’s health innovation map | The Child Lens","description":"Explore hospitals, startups, research organisations and venture builders advancing children’s health. Browse the map and directory by The Child Lens.","url":"https://thechildlens.com/map/","isPartOf":{"@type":"WebSite","name":"Mapping Children’s Health","url":"https://thechildlens.com/map/"},"publisher":{"@type":"Organization","name":"The Child Lens","url":"https://thechildlens.com/"}}</script>
 </head>
@@ -59,7 +59,7 @@
       </div>
       <div id="mapAreaResults" class="map-area-results" hidden>
         <p id="mapAreaCount" role="status"></p>
-        <a href="directory.html" data-ecosystem-view="directory">Open results in Directory</a>
+        <a href="directory.html" data-ecosystem-view="directory">View in Directory</a>
         <button id="clearMapArea" type="button">Clear area</button>
       </div>
       <button id="mapHelpPrompt" class="btn-secondary" type="button" aria-haspopup="dialog" hidden>How to explore</button>
@@ -73,7 +73,7 @@
     <!-- Map Colour Key / Legend -->
     <details class="map-legend" aria-label="Ecosystem map legend"><summary>Map key & filters</summary>
       <div class="legend-items">
-        <p class="map-cluster-key">Select a numbered group to zoom in. Outlined groups share a location. Select one to choose an organisation.</p>
+        <p class="map-cluster-key">Numbered pins show a group. An outline means the organisations share a location.</p>
         <button type="button" class="legend-item" data-type="Children's hospital">
           <span class="legend-dot dot-hospital"></span> Hospital
         </button>
@@ -89,12 +89,11 @@
         <button type="button" class="legend-item" id="legendTcl">
           <span class="legend-dot dot-tcl"></span> The Child Lens
         </button>
-        <button type="button" id="clearKeyFilters" class="legend-clear">Clear all filters</button>
       </div>
       <div class="map-filter-fields"><label for="type">Organisation type<select id="type" multiple aria-label="Choose one or more organisation types"></select></label>
         <label for="search">Search organisations<input type="search" id="search" placeholder="Name, place or keyword"></label>
         <label for="focus">Paediatric specialty<select id="focus" multiple aria-label="Choose one or more specialties"></select></label>
-        <label for="technology">Product / innovation sector<select id="technology" multiple aria-label="Choose one or more sectors"></select></label>
+        <label for="technology">Technology<select id="technology" multiple aria-label="Choose one or more sectors"></select></label>
         <label for="country">Country<select id="country" multiple aria-label="Choose one or more countries"></select></label>
         <label for="stage">Startup stage<select id="stage" multiple aria-label="Choose one or more stages"></select></label>
       </div>
@@ -102,7 +101,7 @@
 
     <div id="mapFilterResults" class="map-filter-results" hidden>
       <p id="mapFilterResultText">Loading organisations…</p>
-      <a id="mapFilterDirectory" class="text-link" href="directory.html" data-ecosystem-view="directory" hidden>View matching listings in the directory</a>
+      <a id="mapFilterDirectory" class="text-link" href="directory.html" data-ecosystem-view="directory" hidden>View in Directory</a>
     </div>
     <div class="sr-only" id="mapNote" role="status"></div>
     <div class="map-fallback" id="mapFallback" hidden>
@@ -131,15 +130,16 @@
     <h2 id="mapHelpTitle">How to explore the map</h2>
     <button class="modal-close" aria-label="Close map guide" autofocus>&times;</button>
   </form>
-  <p>Find children’s health organisations by name, type or location. You can explore without an account.</p>
+  <p>You can explore without an account.</p>
   <ul>
-    <li><strong>Choose a numbered group</strong> to zoom in and see its organisations. Select a pin for details.</li>
-    <li><strong>Search this area</strong> to find organisations in the part of the map you’re viewing.</li>
-    <li><strong>Open results in Directory</strong> to browse the same organisations as a list.</li>
+    <li><strong>Choose a numbered pin</strong> to zoom into a group. Select a single pin for details.</li>
+    <li><strong>Search this area</strong> to find organisations in your current view.</li>
+    <li><strong>View in Directory</strong> to browse your results as a list.</li>
   </ul>
+  <p>Pins show approximate locations.</p>
   <div class="map-help-actions">
     <button id="mapHelpSearch" type="button" class="btn-primary">Search organisations</button>
-    <a class="btn-secondary" href="directory.html" data-ecosystem-view="directory">Go to Directory</a>
+    <a class="btn-secondary" href="directory.html" data-ecosystem-view="directory">Browse the Directory</a>
   </div>
 </dialog>
 <dialog id="submitModal" class="tcl-modal" aria-labelledby="submitTitle">
@@ -147,16 +147,13 @@
     <h2 id="submitTitle">Suggest an organisation</h2>
     <button type="button" id="closeModalCross" class="modal-close" aria-label="Close dialog">&times;</button>
   </div>
-<p class="modal-sub">Members can suggest an organisation for human review. Sign in to submit; your suggestion is not published automatically.</p>
-  <div class="suggestion-paused" role="status" aria-live="polite">
-    <h3>Submit as a member</h3>
-    <p><a class="btn-primary" href="./?account=1&amp;memberSuggestion=1">Sign in to suggest an organisation</a></p>
-    <p>Email the team with the organisation name, its website and a public link showing its children’s-health work. We’ll review suggestions before adding them to the directory.</p>
+<p class="modal-sub">We review suggestions before adding them to the map.</p>
+  <div class="suggestion-paused">
+    <p><a class="btn-primary" href="./?account=1&amp;memberSuggestion=1">Sign in to suggest</a></p>
+    <p>If you email us, include the organisation’s name, website and a link to its work in children’s health.</p>
     <p>Please don’t send patient information, private contact details or confidential material.</p>
     <p><a class="btn-primary" href="mailto:map@thechildlens.com?subject=Mapping%20Children%E2%80%99s%20Health%20suggestion">Email a suggestion</a></p>
-    <div class="form-actions"><button type="button" id="closeModal" class="btn-secondary">Close</button></div>
   </div>
-  <p class="map-involvement"><a href="about.html">About the map and its listings</a></p>
 </dialog>
 <!-- Profile interface is rendered with DOM APIs by profiles.js. -->
 <dialog id="authModal" class="tcl-modal" aria-labelledby="authTitle"></dialog>

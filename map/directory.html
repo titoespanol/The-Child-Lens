@@ -13,16 +13,16 @@
 
 <!-- MapLibre -->
 <script defer src="organisation-logos.js"></script>
-<script defer src="organisation-team.js?v=20261128-profile-links"></script>
+<script defer src="organisation-team.js?v=20261130-copy"></script>
 <script defer src="/map/published-profiles.js?v=e0eb71244374"></script>
 <script defer src="/map/measurement.js?v=d21ece72ce7a"></script>
 <link rel="stylesheet" href="/map/measurement.css">
 <meta name="referrer" content="strict-origin">
 <script defer src="organisation-model.js?v=20261128-map-controls"></script>
-<script defer src="app.js?v=20261129-onboarding"></script>
-<script defer src="filter-bar.js?v=20261127-area-search"></script>
+<script defer src="app.js?v=20261130-copy"></script>
+<script defer src="filter-bar.js?v=20261130-copy"></script>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="brand-system.css?v=20261129-onboarding"><script defer src="app-shell.js?v=20261119-view-filters"></script><link rel="canonical" href="https://thechildlens.com/directory/">
+<link rel="stylesheet" href="brand-system.css?v=20261130-copy"><script defer src="app-shell.js?v=20261119-view-filters"></script><link rel="canonical" href="https://thechildlens.com/directory/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://thechildlens.com/directory/"><meta property="og:title" content="Children’s health organisation directory | The Child Lens"><meta property="og:description" content="Find organisations working in children’s health by specialty, technology, country and organisation type. Explore public listings and their sources."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Children’s health organisation directory | The Child Lens"><meta name="twitter:description" content="Find organisations working in children’s health by specialty, technology, country and organisation type. Explore public listings and their sources.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Children’s health organisation directory | The Child Lens","description":"Find organisations working in children’s health by specialty, technology, country and organisation type. Explore public listings and their sources.","url":"https://thechildlens.com/directory/","isPartOf":{"@type":"WebSite","name":"Mapping Children’s Health","url":"https://thechildlens.com/map/"},"publisher":{"@type":"Organization","name":"The Child Lens","url":"https://thechildlens.com/"}}</script>
 </head>
@@ -43,13 +43,12 @@
 </header>
 <main class="directory-layout">
   <aside id="directory" tabindex="-1" aria-label="Organisation directory">
-    <div class="eyebrow">Explore the ecosystem</div>
-    <h1>Find organisations<br><em>aligned to your work.</em></h1>
+    <h1>Children’s health directory</h1>
     <a id="updatesBtn" class="directory-updates text-link" href="/map/?updates=1" aria-haspopup="dialog">Get email updates</a>
 
-    <p class="status" id="status" role="status">Loading ecosystem directory…</p>
+    <p class="status" id="status" role="status">Loading directory…</p>
 
-    <label for="search">Search the ecosystem</label>
+    <label for="search">Search organisations</label>
     <input id="search" type="search" placeholder="Search organisations, places, specialties or technology…" autocomplete="off">
 
     <details class="filter-panel"><summary>Filters <span id="filterCount"></span></summary><div class="filters">
@@ -64,7 +63,7 @@
         </select>
       </div>
       <div>
-        <label for="technology">Product / innovation sector</label>
+        <label for="technology">Technology</label>
         <select id="technology" multiple aria-label="Choose one or more sectors"></select>
       </div>
       <div>
@@ -80,7 +79,7 @@
     </details>
 
     <div id="directoryAreaFilter" class="directory-area-filter" hidden>
-      <span id="directoryAreaLabel">Filtered to the area you searched on the map</span>
+      <span id="directoryAreaLabel">Area from the map</span>
       <button id="clearDirectoryArea" class="btn-secondary" type="button">Clear area</button>
     </div>
 
@@ -274,10 +273,7 @@
 <article class="card"><h2><a href="/map/organisations/research-zarminali/">Zarminali Pediatrics</a></h2><p>Startup · Washington · United States</p><p>Builds coordinated paediatric primary, urgent, virtual and specialty care services for children and families.</p><p><a href="https://zarminali.com/our-story">Public source for Zarminali Pediatrics</a></p></article>
 <article class="card"><h2><a href="/map/organisations/hospital-zentrum-fur-kinderheilkunde-und-jugendmedizin-universitatsklinikum-gieen-de/">Zentrum für Kinderheilkunde und Jugendmedizin, Universitätsklinikum Gießen</a></h2><p>Paediatric department · Giessen · Germany</p><p>University medical hospital campus in Hesse, Germany, housing the Zentrum für Kinderheilkunde und Jugendmedizin for tertiary paediatric and adolescent care.</p><p><a href="https://www.ukgm.de/">Public source for Zentrum für Kinderheilkunde und Jugendmedizin, Universitätsklinikum Gießen</a></p></article></div>
 
-    <footer><p><a href="about.html">About the map and its public listings</a></p><p><a href="terms.html">Terms of use</a> · <a href="privacy.html">Privacy notice</a> · <a href="contribute.html">Contribution guidelines</a></p>
-      <h2>Help build the picture.</h2>
-      <p>This directory is evolving. Share an organisation or help us correct a record.</p>
-      <a class="text-link" href="mailto:map@thechildlens.com?subject=Mapping%20Children%E2%80%99s%20Health%3A%20correction">Suggest a correction</a>
+    <footer><a href="contribute.html">Contribution guidelines</a> · <a class="text-link" href="mailto:map@thechildlens.com?subject=Mapping%20Children%E2%80%99s%20Health%3A%20correction">Suggest a correction</a>
     </footer>
   </aside>
 </main>
@@ -287,16 +283,13 @@
     <h2 id="submitTitle">Suggest an organisation</h2>
     <button type="button" id="closeModalCross" class="modal-close" aria-label="Close dialog">&times;</button>
   </div>
-<p class="modal-sub">Members can suggest an organisation for human review. Sign in to submit; your suggestion is not published automatically.</p>
-  <div class="suggestion-paused" role="status" aria-live="polite">
-    <h3>Submit as a member</h3>
-    <p><a class="btn-primary" href="./?account=1&amp;memberSuggestion=1">Sign in to suggest an organisation</a></p>
-    <p>Email the team with the organisation name, its website and a public link showing its children’s-health work. We’ll review suggestions before adding them to the directory.</p>
+<p class="modal-sub">We review suggestions before adding them to the map.</p>
+  <div class="suggestion-paused">
+    <p><a class="btn-primary" href="./?account=1&amp;memberSuggestion=1">Sign in to suggest</a></p>
+    <p>If you email us, include the organisation’s name, website and a link to its work in children’s health.</p>
     <p>Please don’t send patient information, private contact details or confidential material.</p>
     <p><a class="btn-primary" href="mailto:map@thechildlens.com?subject=Mapping%20Children%E2%80%99s%20Health%20suggestion">Email a suggestion</a></p>
-    <div class="form-actions"><button type="button" id="closeModal" class="btn-secondary">Close</button></div>
   </div>
-  <p class="map-involvement">Want to get involved in the future development of the map? Email <a href="mailto:map@thechildlens.com">map@thechildlens.com</a>.</p>
 </dialog>
 <!-- Profile interface is rendered with DOM APIs by profiles.js. -->
 <dialog id="authModal" class="tcl-modal" aria-labelledby="authTitle"></dialog>

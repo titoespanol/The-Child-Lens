@@ -112,15 +112,25 @@ const isVenture = org =>
 const normalise = value =>
   String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-function externalLink(label, value) {
-  const url = safeUrl(value);
-  if (!url) return null;
-  const link = el('a', 'text-link', label.replace(' ↗',''));
-  link.href = url;
-  link.rel = 'noopener noreferrer';
-  if (label.startsWith('Website')) link.dataset.usage = 'website_open';
-  if (label.startsWith('Public source')) link.dataset.usage = 'source_open';
-  return link;
+function appendOrganisationLinks(links, org) {
+  const added = new Set();
+  for (const [label, value, event] of [
+    ['Website', org.website, 'website_open'],
+    ['LinkedIn', org.linkedin_url],
+    ['Source', org.sourceUrl, 'source_open']
+  ]) {
+    const url = safeUrl(value);
+    if (!url || added.has(url)) continue;
+    added.add(url);
+    const link = el('a', 'text-link', label);
+    link.href = url;
+    link.rel = 'noopener noreferrer';
+    if (event) {
+      link.dataset.usage = event;
+      link.dataset.mapSheetPrimary = '';
+    }
+    links.append(link);
+  }
 }
 
 function publicListingUrl(org) {
@@ -135,9 +145,10 @@ function publicListingUrl(org) {
 
 function appendProfileLink(links, org) {
   if (!window.MCHPublishedProfiles?.has(org.id)) return;
-  const link = el('a', 'text-link', 'View organisation profile');
+  const link = el('a', 'text-link', 'View profile');
   link.href = publicListingUrl(org);
   link.dataset.usage = 'profile_open';
+  link.dataset.mapSheetPrimary = '';
   links.append(link);
 }
 
@@ -165,7 +176,7 @@ function shareListing(org) {
   const url = publicListingUrl(org);
 
   const group = el('div', 'listing-share');
-  const button = el('button', 'map-link', 'Copy listing link');
+  const button = el('button', 'map-link', 'Copy link');
   button.type = 'button';
   const status = el('span', 'listing-share-status');
   status.setAttribute('role', 'status');
@@ -174,7 +185,7 @@ function shareListing(org) {
   field.readOnly = true;
   field.hidden = true;
   field.value = url;
-  field.setAttribute('aria-label', 'Shareable listing link');
+  field.setAttribute('aria-label', 'Listing URL');
   group.append(button, status, field);
 
   button.addEventListener('click', async () => {
@@ -185,7 +196,7 @@ function shareListing(org) {
       status.textContent = 'Link copied';
       window.MCHMeasure?.('listing_link_copy');
     } catch {
-      status.textContent = 'Copy the link below';
+      status.textContent = 'Copy this link';
       field.hidden = false;
       field.focus();
       field.select();
@@ -196,7 +207,7 @@ function shareListing(org) {
 
 function viewPortfolioButton(org) {
   if (!org.portfolio || !org.portfolio.length) return null;
-  const button = el('button', 'portfolio-btn', 'View ' + org.portfolio.length + ' portfolio companies on map');
+  const button = el('button', 'portfolio-btn', 'Show portfolio on map');
   button.type = 'button';
   button.addEventListener('click', e => {
     e.stopPropagation();
@@ -236,7 +247,7 @@ function popup(org) {
   }
   card.append(topRow);
 
-  const metaText = [org.type, org.city, org.country].filter(Boolean).join(' | ');
+  const metaText = [org.type, org.city, org.country].filter(Boolean).join(' · ');
   card.append(el('p', 'popup-meta', metaText));
   appendFoundingYear(card,org);
   if (org.address) card.append(el('p', 'popup-meta', [org.address, org.postal_code].filter(Boolean).join(', ')));
@@ -260,18 +271,16 @@ function popup(org) {
 
   const links = el('div', 'popup-links');
   appendProfileLink(links, org);
-  const directoryLink = el('a', 'text-link', 'Open in directory');
+  const directoryLink = el('a', 'text-link', 'Find in Directory');
   const listingFilters = shown.some(item => item.id === org.id)
     ? window.MCHOrganisationModel.toSearch(filterState) : new URLSearchParams();
   directoryLink.href = ecosystemUrl('directory', listingFilters, org.id);
   directoryLink.dataset.rememberMap = '';
+  directoryLink.dataset.mapSheetPrimary = '';
   links.append(directoryLink);
-  for (const [label, url] of [['Website ↗', org.website], ['LinkedIn ↗', org.linkedin_url], ['Public source ↗', org.sourceUrl]]) {
-    const link = externalLink(label, url);
-    if (link) links.append(link);
-  }
+  appendOrganisationLinks(links, org);
 
-  const workspace = el('a', 'text-link', 'Associations & sharing');
+  const workspace = el('a', 'text-link', 'Manage listing');
   workspace.href = 'organisation-management.html?org=' + encodeURIComponent(org.id);
   links.append(workspace);
   if(window.MCHOrganisationLogos)links.append(window.MCHOrganisationLogos.managementLink(org));
@@ -387,14 +396,17 @@ let clusterRequest = 0;
 function updateMarkers() {
   const pins = shown.filter(located);
   const fit = $('fitMap');
-  if (fit) fit.hidden = fit.disabled = !map || !pins.length;
+  if (fit) {
+    fit.hidden = fit.disabled = !map || !pins.length;
+    fit.textContent = window.MCHOrganisationModel.toSearch(filterState).size ? 'Fit to results' : 'Fit all pins';
+  }
   if ($('mapNote')) $('mapNote').textContent = '';
   const resultText = $('mapFilterResultText');
   if (resultText && all.length) {
     const missingLocations = pins.length < shown.length;
-    resultText.textContent = !shown.length ? 'No organisations match your search.'
-      : !pins.length ? 'These results are available in the Directory.' : missingLocations
-      ? 'The Directory also shows results without a map location.' : '';
+    resultText.textContent = !shown.length ? 'No matching organisations.'
+      : !pins.length ? 'No pins for these results.' : missingLocations
+      ? 'Some results don’t have a pin.' : '';
     $('mapFilterDirectory').hidden = !missingLocations;
   }
 
@@ -484,7 +496,7 @@ async function zoomToCluster(button, properties, coordinates) {
     moveMap(camera, { regionResults: { zoom: camera.zoom, group, revision: clusterRevision } });
   } catch {
     if (request === clusterRequest && properties.revision === clusterRevision) {
-      $('mapNote').textContent = 'This group could not be zoomed. Try selecting it again.';
+      $('mapNote').textContent = 'Couldn’t open this group. Try again.';
     }
   }
 }
@@ -551,7 +563,7 @@ function openSharedLocations(button, organisations) {
       if (!row.hidden) matches++;
     }
     list.scrollTop = 0;
-    status.textContent = !words.length ? '' : matches === 0 ? 'No organisations in this group match your search.'
+    status.textContent = !words.length ? '' : matches === 0 ? 'No matches in this group.'
       : '';
   };
   status.textContent = '';
@@ -664,7 +676,7 @@ function render(preserveExpanded = false) {
 
   if (!shown.length) {
     const empty = el('div', 'empty-state');
-    empty.append(el('p', '', 'No organisations match your search.'));
+    empty.append(el('p', '', 'No matching organisations.'));
     if (window.MCHOrganisationModel.toSearch(filterState).size) {
       const clear = el('button', 'btn-secondary', 'Clear search and filters');
       clear.type = 'button';
@@ -696,7 +708,7 @@ function render(preserveExpanded = false) {
 
     head.firstChild.setAttribute('aria-hidden', 'true');
     card.append(summary, body);
-    summary.append(head, el('p', 'meta', [org.type, org.city || 'Location under review', org.country].filter(Boolean).join(' | ')));
+    summary.append(head, el('p', 'meta', [org.type, org.city, org.country].filter(Boolean).join(' · ')));
     appendFoundingYear(summary,org);
     const affordance = el('span', 'entry-disclosure-label');
     affordance.setAttribute('aria-hidden', 'true');
@@ -731,20 +743,22 @@ function render(preserveExpanded = false) {
       body.append(list);
     }
 
-    if (org.verification && !/^verified$/i.test(org.verification)) body.append(el('p', 'verification', 'Review status: ' + org.verification));
+    if (org.verification && !/^verified$/i.test(org.verification)) {
+      const review = org.verification === 'Needs review (location pin missing)' ? 'Map location still to be confirmed.'
+        : org.verification === 'Needs review (incomplete record)' ? 'Some details still need checking.'
+        : 'Listing needs review.';
+      body.append(el('p', 'verification', review));
+    }
 
     const pBtn = viewPortfolioButton(org);
     if (pBtn) body.append(pBtn);
 
     const links = el('div', 'card-links');
     appendProfileLink(links, org);
-    for (const [label, url] of [['Website ↗', org.website], ['LinkedIn ↗', org.linkedin_url], ['Public source ↗', org.sourceUrl]]) {
-      const link = externalLink(label, url);
-      if (link) links.append(link);
-    }
+    appendOrganisationLinks(links, org);
 
     if (!safeUrl(org.sourceUrl)) {
-      body.append(el('p', 'verification', 'Supporting source not yet recorded.'));
+      body.append(el('p', 'verification', 'No source listed.'));
     }
 
     if (located(org)) {
@@ -760,7 +774,7 @@ function render(preserveExpanded = false) {
     }
 
     if(window.MCHOrganisationTeam)body.append(window.MCHOrganisationTeam.card(org, card));
-    const workspace = el('a', 'text-link', 'Associations & sharing');
+    const workspace = el('a', 'text-link', 'Manage listing');
     workspace.href = 'organisation-management.html?org=' + encodeURIComponent(org.id);
     links.append(workspace);
     if(window.MCHOrganisationLogos)links.append(window.MCHOrganisationLogos.managementLink(org));
@@ -835,13 +849,13 @@ function filter(syncUrl = true) {
   }
   if ($('directoryAreaFilter')) {
     $('directoryAreaFilter').hidden = !scope;
-    $('directoryAreaLabel').textContent = scope === 'group' ? 'Filtered to the group you selected on the map'
-      : 'Filtered to the area you searched on the map';
+    $('directoryAreaLabel').textContent = scope === 'group' ? 'Group from the map'
+      : 'Area from the map';
     $('clearDirectoryArea').textContent = scope === 'group' ? 'Clear group' : 'Clear area';
   }
   if ($('filteredDirectory')) {
     $('filteredDirectory').hidden = !hasFilters;
-    $('filteredDirectory').textContent = 'Open results in Directory';
+    $('filteredDirectory').textContent = 'View in Directory';
   }
 
   const active = [type,country,focus,technology,stage].reduce((sum,value)=>sum+(Array.isArray(value)?value.length:Number(Boolean(value))),0);
@@ -1015,7 +1029,7 @@ function applyOrganisationData(data, source) {
   }
   linkedOrganisationResolved = Boolean(organisation);
   if ($('status')) {
-    $('status').textContent = source === 'local snapshot' ? 'Showing a saved directory copy. Some details may have changed.' : '';
+    $('status').textContent = source === 'local snapshot' ? 'Showing a saved copy. Some details may be out of date.' : '';
   }
   return true;
 }
@@ -1042,7 +1056,7 @@ async function init() {
     if ($('mapFilterResultText')) $('mapFilterResultText').textContent = 'Organisation data is unavailable right now.';
   }
   else if (!linkedOrganisationResolved && new URLSearchParams(location.search).get('organisation') && $('status')) {
-    $('status').textContent = 'This listing could not be found. You can search for another organisation.';
+    $('status').textContent = 'Listing not found.';
   }
 }
 
@@ -1276,5 +1290,3 @@ if ($('map')) {
 if (new URLSearchParams(location.search).get('suggest') === 'organisation') {
   document.getElementById('openSubmitModal')?.click();
 }
-
-$('clearKeyFilters')?.addEventListener('click', clearAllFilters);

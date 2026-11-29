@@ -94,10 +94,10 @@
       const label = node('span', '');
       if (member.profileUrl) {
         label.append(node('a', member.name, {href: member.profileUrl, rel: 'noopener noreferrer'}));
-        if (member.role) label.append(document.createTextNode(member.role));
+        if (member.role) label.append(document.createTextNode(' ' + member.role));
       } else label.textContent = [member.name, member.role].filter(Boolean).join(' · ');
       if (member.affiliation) label.append(node('small', member.affiliation));
-      if (member.sourceUrl) label.append(node('a', 'Public source', {href: member.sourceUrl}));
+      if (member.sourceUrl) label.append(node('a', 'Source', {href: member.sourceUrl}));
       row.append(label);
       list.append(row);
       showAvatar(row, member);
