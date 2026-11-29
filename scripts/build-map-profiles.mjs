@@ -59,6 +59,16 @@ function render(org) {
   const source = httpsUrl(org.sourceUrl);
   const website = httpsUrl(org.website);
   const founded = model.foundingLabel(org);
+  const foundingSource = founded ? httpsUrl(org.founding_year_source_url) : undefined;
+  const facts = [
+    org.type && escape(org.type),
+    place && escape(place),
+    foundingSource && link(foundingSource, founded, 'source_open')
+  ].filter(Boolean);
+  const distinctSource = source && source !== website && source !== foundingSource;
+  const review = org.verification === 'Needs review (incomplete record)' ? 'Some details still need checking.'
+    : org.verification === 'Needs review (location pin missing)' ? 'Map location still to be confirmed.'
+    : org.verification && !/^verified$/i.test(org.verification) ? 'Listing needs review.' : '';
   const entity = {
     '@type': org.type === "Children's hospital" ? 'Hospital' : 'Organization',
     '@id': url + '#organisation', name: org.name, description: org.description || undefined,
@@ -70,19 +80,17 @@ function render(org) {
     description, mainEntity: entity, citation: source, isPartOf: { '@id': site + '/#website' },
     publisher: { '@id': site + '/#org' },
     breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Organisation directory', item: site + '/directory/' },
+      { '@type': 'ListItem', position: 1, name: 'Directory', item: site + '/directory/' },
       { '@type': 'ListItem', position: 2, name: org.name, item: url }
     ] } };
   const details = [
-    ['Organisation type', org.type], ['Location', place], ['Stage', org.stage],
-    ['Paediatric specialties', org.focus?.join(', ')], ['Technology', org.technology?.join(', ')],
-    ['Review status', org.verification]
+    ['Stage', org.stage], ['Specialties', org.focus?.join(', ')], ['Technology', org.technology?.join(', ')]
   ].filter(([, value]) => value).map(([label, value]) =>
     `<dt>${label}</dt><dd>${escape(value)}</dd>`).join('\n');
   const nearby = org.city && org.country ? rows.filter(other => other.id !== org.id &&
     other.city === org.city && other.country === org.country).slice(0, 4) : [];
   const correction = 'mailto:map@thechildlens.com?subject=' + encodeURIComponent('Listing correction for ' + org.name) +
-    '&body=' + encodeURIComponent([org.name, url, '', 'Suggested correction', '', 'Public source (if available)', ''].join('\r\n'));
+    '&body=' + encodeURIComponent([org.name, url, '', 'Suggested correction', '', 'Source link (if you have one)', ''].join('\r\n'));
   const located = Number.isFinite(org.lat) && Number.isFinite(org.lng) && Math.abs(org.lat) <= 90 && Math.abs(org.lng) <= 180;
   return `<!doctype html>
 ${marker}
@@ -102,22 +110,22 @@ ${marker}
 </head><body class="organisation-profile">
 <a class="skip-link" href="#profile">Skip to organisation</a>
 <main class="policy-page" id="profile" tabindex="-1">
-<nav aria-label="Breadcrumb"><a href="/directory/">Organisation directory</a></nav>
+<nav aria-label="Breadcrumb"><a href="/directory/">Directory</a></nav>
 <h1>${escape(org.name)}</h1>
-<p>${escape(description)}</p>
-<dl>${details}</dl>
-${founded ? '<p>' + link(org.founding_year_source_url, founded + ' (source)', 'source_open') + '</p>' : ''}
-${source ? '<p>Public source · ' + link(source, new URL(source).hostname, 'source_open') + '</p>' : '<p>Supporting source not yet recorded.</p>'}
-<nav class="profile-actions" aria-label="Organisation links">
-${website ? link(website, 'Visit organisation website', 'website_open') : ''}
+${facts.length ? '<p class="profile-facts">' + facts.join(' · ') + '</p>' : ''}
+${org.description?.trim() ? '<p>' + escape(org.description) + '</p>' : ''}
+${website || located || distinctSource ? `<nav class="profile-actions" aria-label="Organisation links">
 ${located ? link('/map/?organisation=' + org.id, 'Show on map', 'profile_to_map') : ''}
-</nav>
+${website ? link(website, 'Website', 'website_open') : ''}
+${distinctSource ? link(source, 'Source', 'source_open') : ''}
+</nav>` : ''}
+${details ? '<dl>' + details + '</dl>' : ''}
+${review ? '<p class="profile-review">' + review + '</p>' : ''}
 <section class="profile-team" aria-labelledby="profile-team-title" data-profile-team="${escape(org.id)}" hidden>
-<h2 id="profile-team-title">Team</h2>
-${link('/map/team.html?org=' + org.id, 'View team page')}
+<h2 id="profile-team-title">${link('/map/team.html?org=' + org.id, 'Team')}</h2>
 </section>
 ${nearby.length ? `<section class="profile-nearby" aria-labelledby="nearby-title">
-<h2 id="nearby-title">More organisations in ${escape(org.city)}</h2>
+<h2 id="nearby-title">Also in ${escape(org.city)}</h2>
 <ul>${nearby.map(other => '<li>' + link(pathFor(other), other.name) +
   (other.type ? '<span>' + escape(other.type) + '</span>' : '') + '</li>').join('')}</ul>
 </section>` : ''}

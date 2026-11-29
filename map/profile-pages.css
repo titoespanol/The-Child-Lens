@@ -1,16 +1,31 @@
 .organisation-profile .policy-page { width: min(100%, 54rem); box-sizing: border-box; }
-.organisation-profile h1 { margin-top: 1.4rem; overflow-wrap: anywhere; }
-.organisation-profile dl { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: .5rem 1rem; border-block: 1px solid var(--border-subtle); padding-block: 1rem; }
-.organisation-profile dt { font-weight: bold; }
-.organisation-profile dd { margin: 0; }
-.organisation-profile .profile-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-.profile-actions a { border: 1px solid currentColor; border-radius: 2rem; padding: .5rem 1rem; }
-@media (max-width: 32rem) {
-  .organisation-profile dl { display: block; }
-  .organisation-profile dd { margin-bottom: .7rem; }
+.organisation-profile .policy-page > h1 {
+  max-width: none;
+  margin: 1.25rem 0 .5rem;
+  overflow-wrap: anywhere;
 }
-
-.organisation-profile .policy-page > h1 { max-width: none; }
+.organisation-profile .profile-facts { color: var(--text-secondary); margin-bottom: 1rem; }
+.organisation-profile dl {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 4fr);
+  gap: .4rem 1rem;
+  border-block: 1px solid var(--border-subtle);
+  padding-block: .75rem;
+  margin-block: 1.25rem;
+}
+.organisation-profile dt { font-weight: bold; }
+.organisation-profile dd { margin: 0; overflow-wrap: anywhere; }
+.organisation-profile .profile-actions { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.profile-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.profile-actions a:first-child[data-usage="profile_to_map"] {
+  border: 1px solid currentColor;
+  border-radius: 2rem;
+  padding: .25rem 1rem;
+}
 .profile-team, .profile-nearby { margin-top: 2.25rem; border-top: 1px solid var(--border-subtle); }
 .profile-team h2, .profile-nearby h2 { margin-bottom: .5rem; }
 .profile-nearby ul { margin-top: 0; padding-left: 1.25rem; }
@@ -30,6 +45,6 @@ body.organisation-profile.child-lens {
   border-radius: 1.5rem;
   box-shadow: 0 .5rem 2rem #051d2314;
 }
-.organisation-profile.child-lens .profile-actions a {
+.organisation-profile.child-lens .profile-actions a[data-usage="profile_to_map"] {
   background: #f9f6f0;
 }
