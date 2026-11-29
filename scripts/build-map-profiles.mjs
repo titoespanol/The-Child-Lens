@@ -163,7 +163,7 @@ for (const file of ['directory/index.html', 'map/directory.html']) {
   update(file, html.replace(region, (_, start, end) => start + cards + end));
 }
 // GitHub Pages caches static assets. Update every entry point when the consent script changes.
-for (const file of ['map/index.html', 'map/directory.html', 'directory/index.html', 'map/cookies.html', 'map/team.html']) {
+for (const file of ['map/index.html', 'map/directory.html', 'directory/index.html', 'map/cookies.html', 'map/team.html', 'map/organisation-management.html']) {
   const page = readFileSync(file, 'utf8');
   update(file, page.replace(/src="\/map\/published-profiles\.js(?:\?v=[a-f0-9]+)?"/g,
     'src="/map/published-profiles.js?v=' + profileIndexVersion + '"').replace(/src="\/map\/measurement\.js(?:\?v=[a-f0-9]+)?"/g, 'src="' + measurementScript + '"'));

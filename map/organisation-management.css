@@ -291,37 +291,10 @@
 .sharing header p {
   margin: 0;
 }
-.sharing__preview {
-  display: grid;
-  gap: .65rem;
-}
-.sharing__preview legend {
-  font-weight: 600;
-  margin-bottom: .65rem;
-}
 .sharing__actions {
   display: flex;
   gap: .65rem;
   flex-wrap: wrap;
-}
-.sharing__preview-choice {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  min-height: 44px;
-  padding: .25rem .8rem;
-  border: 1px solid #738f88;
-  border-radius: 2rem;
-  cursor: pointer;
-}
-.sharing__preview-choice:has(input:checked) {
-  background: #e6efea;
-  border-color: #419EBF;
-}
-.sharing__preview-choice input {
-  width: 20px;
-  height: 20px;
-  accent-color: #419EBF;
 }
 .sharing__tabs {
   display: flex;
@@ -437,3 +410,16 @@
     gap: .65rem;
   }
 }
+
+.sharing__save {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-block: 1rem;
+}
+.sharing__save p { margin: 0; }
+.sharing__save p:empty { padding: 0; }
+#organisation-logo-editor p[role="status"]:empty { margin: 0; }
+
+.sharing__row small { display: block; font-weight: 400; }

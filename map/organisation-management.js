@@ -27159,7 +27159,7 @@
     ["accelerated_by", "Accelerator programmes"],
     ["spun_out_of", "Spun out of"],
     ["team", "Team"],
-    ["contact_programmes", "Contact/programmes"],
+    ["contact_programmes", "Contact and programmes"],
     ["metrics", "Metrics"],
     ["documents", "Documents"]
   ];
@@ -27167,7 +27167,7 @@
     ["public", "Public"],
     ["members", "Members"],
     ["verified_investors", "Verified investors"],
-    ["trusted_orgs", "Trusted orgs"],
+    ["trusted_orgs", "Trusted organisations"],
     ["only_team", "Only our team"]
   ];
   var PREVIEW_ROLES = [["visitor", "Visitor"], ["member", "Member"], ["investor", "Investor"]];
@@ -27189,10 +27189,10 @@
   async function sharingRpc(supabase, name, args, signal) {
     const { data, error } = await supabase.rpc(name, args).abortSignal(signal || AbortSignal.timeout(2e4));
     if (error) {
-      if (error.code === "42501") throw new Error("You do not have permission for this action. Please sign in or refresh your organisation access.");
-      if (error.code === "40001") throw Object.assign(new Error("These settings changed elsewhere. Reload the latest settings before saving."), { conflict: true });
+      if (error.code === "42501") throw Object.assign(new Error("You don’t have access to change these settings."), { permissionDenied: true });
+      if (error.code === "40001") throw Object.assign(new Error("Someone else changed these settings. Reload before saving."), { conflict: true });
       if (error.code === "P0001") throw new Error(error.message);
-      throw new Error("We could not complete this action. Please retry.");
+      throw new Error("Couldn’t confirm the change. Refresh to check.");
     }
     return data;
   }
@@ -27268,7 +27268,7 @@
       }).catch((failure) => {
         if (current) {
           setLogError("We could not record this section view. Please retry.");
-          if (/permission/.test(failure.message)) setBlocked(true);
+          if (failure.permissionDenied) setBlocked(true);
         }
       });
       return () => {
@@ -27342,7 +27342,7 @@
       });
       return () => controller.abort();
     }, [supabase, org.id, userId]);
-    return /* @__PURE__ */ import_react4.default.createElement("section", { className: "onboarding", "aria-label": "Organisation relationships" }, /* @__PURE__ */ import_react4.default.createElement("h2", null, "Organisation relationships"), canManage && /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "onboarding__primary", onClick: () => setOpen(true) }, "Add relationship"), /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react4.default.createElement("section", { className: "onboarding", "aria-label": "Organisation relationships" }, /* @__PURE__ */ import_react4.default.createElement("h2", null, "Relationships"), canManage && /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "onboarding__primary", onClick: () => setOpen(true) }, "Add relationship"), /* @__PURE__ */ import_react4.default.createElement(
       OrganisationSections,
       {
         supabase,
@@ -27389,11 +27389,13 @@
     const id = (0, import_react5.useId)();
     const [snapshot, setSnapshot] = (0, import_react5.useState)(null);
     const [settings, setSettings] = (0, import_react5.useState)(completeSettings());
+    const [permissionDenied, setPermissionDenied] = (0, import_react5.useState)(false);
     const [error, setError] = (0, import_react5.useState)("");
     const [notice, setNotice] = (0, import_react5.useState)("");
     const [busy, setBusy] = (0, import_react5.useState)(false);
     const [attempt, setAttempt] = (0, import_react5.useState)(0);
     const [conflict, setConflict] = (0, import_react5.useState)(false);
+    const noticeRef = (0, import_react5.useRef)(null);
     const lock = (0, import_react5.useRef)(false);
     const alive = (0, import_react5.useRef)(true);
     (0, import_react5.useEffect)(() => {
@@ -27403,8 +27405,13 @@
       };
     }, []);
     (0, import_react5.useEffect)(() => {
+      if (notice) noticeRef.current?.focus();
+    }, [notice]);
+    (0, import_react5.useEffect)(() => {
+      if (!userId) return;
       const controller = new AbortController();
       setError("");
+      setPermissionDenied(false);
       setSnapshot(null);
       setConflict(false);
       getSettings(supabase, org.id, controller.signal).then((data) => {
@@ -27413,13 +27420,16 @@
           setSettings(completeSettings(data.settings));
         }
       }).catch((failure) => {
-        if (!controller.signal.aborted) setError(failure.message);
+        if (!controller.signal.aborted) {
+          setError(failure.message);
+          setPermissionDenied(Boolean(failure.permissionDenied));
+        }
       });
       return () => controller.abort();
     }, [supabase, org.id, userId, attempt]);
     async function save(event) {
       event.preventDefault();
-      if (lock.current || !snapshot) return;
+      if (lock.current || !snapshot || conflict || !settingsChanged(settings, snapshot.settings)) return;
       lock.current = true;
       setBusy(true);
       setError("");
@@ -27429,7 +27439,7 @@
         if (alive.current) {
           setSnapshot(data);
           setSettings(completeSettings(data.settings));
-          setNotice("Sharing settings saved.");
+          setNotice("Changes saved.");
         }
       } catch (failure) {
         if (alive.current) {
@@ -27441,11 +27451,55 @@
         if (alive.current) setBusy(false);
       }
     }
-    if (viewAs !== "actual") return /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("p", { className: "sharing__notice" }, "Preview uses saved settings for a generic ", viewAs, ". Personal grants, trusted affiliations, and team privileges are excluded. Other organisations\u2019 data remains capped by your actual access."), snapshot && settingsChanged(settings, snapshot.settings) && /* @__PURE__ */ import_react5.default.createElement("p", { role: "status" }, "You have unsaved changes. Exit preview and save to preview those changes."), /* @__PURE__ */ import_react5.default.createElement(OrganisationSections, { ...{ supabase, userId, viewAs }, orgId: org.id, revision: snapshot?.version || 0 }));
-    if (!snapshot) return /* @__PURE__ */ import_react5.default.createElement("div", null, error ? /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("p", { role: "alert" }, error), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", onClick: () => setAttempt((n) => n + 1) }, "Retry settings")) : /* @__PURE__ */ import_react5.default.createElement("p", { role: "status" }, "Loading sharing settings\u2026"));
-    return /* @__PURE__ */ import_react5.default.createElement("div", { className: "sharing__editor" }, /* @__PURE__ */ import_react5.default.createElement("form", { onSubmit: save }, /* @__PURE__ */ import_react5.default.createElement("h2", null, "Sharing settings"), /* @__PURE__ */ import_react5.default.createElement("p", null, "Choose who can see each section. A relationship is visible only when both organisations allow it. An approved access request can give a person temporary access."), /* @__PURE__ */ import_react5.default.createElement("p", { className: "sharing__notice" }, "Unset sections default to Only our team. Funded by also controls your portfolio relationships."), /* @__PURE__ */ import_react5.default.createElement("fieldset", { disabled: busy, className: "onboarding__fieldset" }, /* @__PURE__ */ import_react5.default.createElement("legend", { className: "sharing__sr-only" }, "Section audiences"), SECTIONS.map(([key, label]) => /* @__PURE__ */ import_react5.default.createElement("label", { key, className: "sharing__row", htmlFor: `${id}-${key}` }, /* @__PURE__ */ import_react5.default.createElement("span", null, label), /* @__PURE__ */ import_react5.default.createElement("select", { id: `${id}-${key}`, value: settings[key], onChange: (event) => setSettings((previous) => ({ ...previous, [key]: event.target.value })) }, AUDIENCES.map(([value, name]) => /* @__PURE__ */ import_react5.default.createElement("option", { key: value, value }, name)))))), error && /* @__PURE__ */ import_react5.default.createElement("p", { className: "onboarding__error", role: "alert" }, error), conflict && /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "onboarding__chip", onClick: () => setAttempt((n) => n + 1) }, "Reload latest settings (discard my edits)"), /* @__PURE__ */ import_react5.default.createElement("p", { role: "status" }, notice), /* @__PURE__ */ import_react5.default.createElement("button", { className: "onboarding__primary", type: "submit", disabled: busy || conflict || !settingsChanged(settings, snapshot.settings) }, busy ? "Saving\u2026" : "Save sharing settings")), /* @__PURE__ */ import_react5.default.createElement(AccessRequests, { supabase, requests: snapshot.requests, onReviewed: (updated) => {
-      setSnapshot((previous) => ({ ...previous, requests: previous.requests.map((row) => row.id === updated.id ? updated : row) }));
-    } }));
+    const h = import_react5.default.createElement;
+    if (viewAs !== "actual") return h(import_react5.default.Fragment, null,
+      h("p", { className: "sharing__notice" },
+        "This preview uses saved settings and leaves out personal access. You can only see other organisations’ data that you already have access to."),
+      snapshot && settingsChanged(settings, snapshot.settings) &&
+        h("p", { role: "status" }, "Save your changes to include them in the preview."),
+      h(OrganisationSections, { supabase, userId, viewAs, orgId: org.id, revision: snapshot?.version || 0 })
+    );
+    if (!userId) return h("p", null, h("a", { href: "/map/?account=1" }, "Sign in"), " to manage sharing.");
+    if (!snapshot) {
+      return error
+        ? h("div", null,
+            h("p", { role: "alert" }, permissionDenied ? error : "Couldn’t load sharing settings."),
+            !permissionDenied && h("button", { type: "button", className: "onboarding__chip", onClick: () => setAttempt(n => n + 1) }, "Try again"))
+        : h("p", { role: "status" }, "Loading sharing settings…");
+    }
+
+    return h("div", { className: "sharing__editor" },
+      h("form", { onSubmit: save },
+        h("h2", null, "Who can see each section?"),
+        h("p", null, "Both organisations must share a relationship for it to appear. Approved requests can give someone temporary access."),
+        h("fieldset", { disabled: busy, className: "onboarding__fieldset" },
+          h("legend", { className: "sharing__sr-only" }, "Section visibility"),
+          SECTIONS.map(([key, label]) =>
+            h("label", { key, className: "sharing__row", htmlFor: `${id}-${key}` },
+              h("span", null, label, key === "funded_by" && h("small", null, "Includes portfolio relationships")),
+              h("select", {
+                id: `${id}-${key}`,
+                value: settings[key],
+                onChange: event => {
+                  setNotice("");
+                  setSettings(previous => ({ ...previous, [key]: event.target.value }));
+                }
+              }, AUDIENCES.map(([value, name]) => h("option", { key: value, value }, name)))
+            )
+          )
+        ),
+        error && h("p", { className: "onboarding__error", role: "alert" }, error),
+        h("div", { className: "sharing__save" },
+          conflict
+            ? h("button", { type: "button", className: "onboarding__chip", onClick: () => setAttempt(n => n + 1) }, "Reload settings")
+            : h("button", { className: "onboarding__primary", type: "submit", disabled: busy || !settingsChanged(settings, snapshot.settings) }, busy ? "Saving…" : "Save changes"),
+          h("p", { role: "status", ref: noticeRef, tabIndex: -1 }, notice)
+        )
+      ),
+      h(AccessRequests, { supabase, requests: snapshot.requests, onReviewed: updated => {
+        setSnapshot(previous => ({ ...previous, requests: previous.requests.map(row => row.id === updated.id ? updated : row) }));
+      } })
+    );
   }
   function AccessRequests({ supabase, requests = [], onReviewed }) {
     const id = (0, import_react5.useId)();
@@ -27468,10 +27522,10 @@
       setError("");
       setNotice("");
       try {
-        const result = await reviewAccess(supabase, row.id, action, validateExpiry(days));
+        const result = await reviewAccess(supabase, row.id, action, action === "approve" ? validateExpiry(days) : 90);
         if (alive.current) {
           onReviewed(result);
-          setNotice(`Access request ${result.status}.`);
+          setNotice(action === "revoke" ? "Access removed." : action === "approve" ? "Access approved." : "Request declined.");
         }
       } catch (failure) {
         if (alive.current) setError(failure.message);
@@ -27481,7 +27535,7 @@
       }
     }
     const active = requests.filter((row) => row.status === "pending" || row.status === "approved" && new Date(row.expires_at).getTime() > Date.now());
-    return /* @__PURE__ */ import_react5.default.createElement("section", { "aria-labelledby": `${id}-heading` }, /* @__PURE__ */ import_react5.default.createElement("h2", { id: `${id}-heading` }, "Access requests"), /* @__PURE__ */ import_react5.default.createElement("label", { className: "sharing__row", htmlFor: `${id}-expiry` }, /* @__PURE__ */ import_react5.default.createElement("span", null, "Access duration (days)"), /* @__PURE__ */ import_react5.default.createElement("input", { id: `${id}-expiry`, type: "number", min: "1", max: "365", step: "1", value: days, disabled: !!busyId, onChange: (e) => setDays(e.target.value) })), /* @__PURE__ */ import_react5.default.createElement("p", null, "Approvals expire 90 days after approval by default. Revoking access takes effect on subsequent reads."), active.length === 0 ? /* @__PURE__ */ import_react5.default.createElement("p", null, "No pending requests or active grants.") : /* @__PURE__ */ import_react5.default.createElement("ul", { className: "sharing__requests" }, active.map((row) => /* @__PURE__ */ import_react5.default.createElement("li", { key: row.id }, /* @__PURE__ */ import_react5.default.createElement("p", null, /* @__PURE__ */ import_react5.default.createElement("strong", null, "Requester ", row.requester_profile_id)), /* @__PURE__ */ import_react5.default.createElement("p", null, row.sections.map((section) => SECTIONS.find(([key]) => key === section)?.[1] || section).join(", ")), row.status === "approved" ? /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("p", null, "Approved until ", /* @__PURE__ */ import_react5.default.createElement("time", { dateTime: row.expires_at }, formatUiDate(row.expires_at))), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "onboarding__chip", disabled: !!busyId, onClick: () => review(row, "revoke") }, "Revoke access")) : /* @__PURE__ */ import_react5.default.createElement("div", { className: "sharing__actions" }, /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "onboarding__chip", disabled: !!busyId, onClick: () => review(row, "approve") }, busyId === row.id ? "Updating\u2026" : "Approve access"), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "onboarding__chip", disabled: !!busyId, onClick: () => review(row, "reject") }, "Decline request"))))), error && /* @__PURE__ */ import_react5.default.createElement("p", { role: "alert", className: "onboarding__error" }, error), /* @__PURE__ */ import_react5.default.createElement("p", { role: "status" }, notice));
+    return /* @__PURE__ */ import_react5.default.createElement("section", { "aria-labelledby": `${id}-heading` }, /* @__PURE__ */ import_react5.default.createElement("h2", { id: `${id}-heading` }, "Access requests"), active.some(row => row.status === "pending") && /* @__PURE__ */ import_react5.default.createElement("label", { className: "sharing__row", htmlFor: `${id}-expiry` }, /* @__PURE__ */ import_react5.default.createElement("span", null, "Access duration (days)"), /* @__PURE__ */ import_react5.default.createElement("input", { id: `${id}-expiry`, type: "number", min: "1", max: "365", step: "1", value: days, disabled: !!busyId, onChange: (e) => setDays(e.target.value) })), active.length === 0 ? /* @__PURE__ */ import_react5.default.createElement("p", null, "No access requests or active approvals.") : /* @__PURE__ */ import_react5.default.createElement("ul", { className: "sharing__requests" }, active.map((row) => /* @__PURE__ */ import_react5.default.createElement("li", { key: row.id }, /* @__PURE__ */ import_react5.default.createElement("p", null, /* @__PURE__ */ import_react5.default.createElement("strong", null, "Requester ", row.requester_profile_id)), /* @__PURE__ */ import_react5.default.createElement("p", null, row.sections.map((section) => SECTIONS.find(([key]) => key === section)?.[1] || section).join(", ")), row.status === "approved" ? /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("p", null, "Approved until ", /* @__PURE__ */ import_react5.default.createElement("time", { dateTime: row.expires_at }, formatUiDate(row.expires_at))), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "onboarding__chip", disabled: !!busyId, onClick: () => review(row, "revoke") }, "Revoke access")) : /* @__PURE__ */ import_react5.default.createElement("div", { className: "sharing__actions" }, /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "onboarding__chip", disabled: !!busyId, onClick: () => review(row, "approve") }, busyId === row.id ? "Updating\u2026" : "Approve access"), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "onboarding__chip", disabled: !!busyId, onClick: () => review(row, "reject") }, "Decline request"))))), error && /* @__PURE__ */ import_react5.default.createElement("p", { role: "alert", className: "onboarding__error" }, error), /* @__PURE__ */ import_react5.default.createElement("p", { role: "status" }, notice));
   }
 
   // sharing/EditOrganisationPage.jsx
@@ -27492,7 +27546,32 @@
     const id = (0, import_react6.useId)();
     const [viewAs, setViewAs] = (0, import_react6.useState)("actual");
     const [tab, setTab] = (0, import_react6.useState)("sharing");
-    return /* @__PURE__ */ import_react6.default.createElement("main", { className: "onboarding sharing" }, /* @__PURE__ */ import_react6.default.createElement("header", null, /* @__PURE__ */ import_react6.default.createElement("p", { className: "onboarding__eyebrow" }, "Edit organisation"), /* @__PURE__ */ import_react6.default.createElement("h1", null, org.name), /* @__PURE__ */ import_react6.default.createElement("fieldset", { className: "onboarding__fieldset sharing__preview" }, /* @__PURE__ */ import_react6.default.createElement("legend", null, "Preview as:"), /* @__PURE__ */ import_react6.default.createElement("div", { className: "sharing__actions" }, PREVIEW_ROLES.map(([value, label]) => /* @__PURE__ */ import_react6.default.createElement("label", { className: "sharing__preview-choice", key: value }, /* @__PURE__ */ import_react6.default.createElement("input", { type: "radio", name: `${id}-preview`, value, checked: viewAs === value, onChange: () => setViewAs(value) }), label)))), viewAs !== "actual" && /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "onboarding__chip", onClick: () => setViewAs("actual") }, "Exit preview")), viewAs === "actual" && /* @__PURE__ */ import_react6.default.createElement("nav", { className: "sharing__tabs", "aria-label": "Organisation editor" }, children && /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", "aria-current": tab === "details" ? "page" : void 0, onClick: () => setTab("details") }, "Organisation details"), /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", "aria-current": tab === "sharing" ? "page" : void 0, onClick: () => setTab("sharing") }, "Sharing settings")), viewAs === "actual" && tab === "details" && /* @__PURE__ */ import_react6.default.createElement("section", { "aria-label": "Organisation details" }, children), /* @__PURE__ */ import_react6.default.createElement("div", { hidden: viewAs === "actual" && tab !== "sharing" }, /* @__PURE__ */ import_react6.default.createElement(SharingSettingsTab, { ...{ supabase, org, userId, viewAs } })));
+    const h = import_react6.default.createElement;
+    const hasProfile = window.MCHPublishedProfiles?.has(org.id);
+    const profile = hasProfile
+      ? "/map/organisations/" + encodeURIComponent(org.id) + "/"
+      : "/directory/?organisation=" + encodeURIComponent(org.id);
+    return h("section", { className: "onboarding sharing", "aria-labelledby": `${id}-name` },
+      h("header", null,
+        h("h1", { id: `${id}-name` }, org.name),
+        h("a", { href: profile }, hasProfile ? "View profile" : "Find in Directory"),
+        h("label", { className: "sharing__row sharing__preview", htmlFor: `${id}-preview` },
+          h("span", null, "View as"),
+          h("select", { id: `${id}-preview`, value: viewAs, onChange: event => setViewAs(event.target.value) },
+            h("option", { value: "actual" }, "Editor"),
+            PREVIEW_ROLES.map(([value, label]) => h("option", { key: value, value }, label))
+          )
+        )
+      ),
+      viewAs === "actual" && h("nav", { className: "sharing__tabs", "aria-label": "Manage listing" },
+        children && h("button", { type: "button", "aria-current": tab === "details" ? "page" : undefined, onClick: () => setTab("details") }, "Relationships"),
+        h("button", { type: "button", "aria-current": tab === "sharing" ? "page" : undefined, onClick: () => setTab("sharing") }, "Sharing")
+      ),
+      viewAs === "actual" && tab === "details" && children,
+      h("div", { hidden: viewAs === "actual" && tab !== "sharing" },
+        h(SharingSettingsTab, { supabase, org, userId, viewAs })
+      )
+    );
   }
 
   // organisation-management-entry.jsx
@@ -27522,7 +27601,7 @@
           setSession(data.session);
           subscription = supabase.auth.onAuthStateChange((_event, next) => active && setSession(next)).data.subscription;
         } catch {
-          if (active) setError("Organisation tools are unavailable. Please refresh to try again.");
+          if (active) setError("Couldn’t load this listing. Refresh to try again.");
         }
       }
       connect();
@@ -27531,9 +27610,9 @@
         subscription?.unsubscribe();
       };
     }, []);
-    if (!organisation) return /* @__PURE__ */ import_react7.default.createElement("main", { className: "onboarding" }, /* @__PURE__ */ import_react7.default.createElement("h1", null, "Organisation not found"), /* @__PURE__ */ import_react7.default.createElement("p", null, "Choose an organisation from the directory first."), /* @__PURE__ */ import_react7.default.createElement("a", { href: "index.html" }, "Return to the directory"));
-    if (error) return /* @__PURE__ */ import_react7.default.createElement("main", { className: "onboarding", role: "alert" }, /* @__PURE__ */ import_react7.default.createElement("p", null, error), /* @__PURE__ */ import_react7.default.createElement("a", { href: "index.html" }, "Return to the directory"));
-    if (!client) return /* @__PURE__ */ import_react7.default.createElement("main", { className: "onboarding", role: "status" }, /* @__PURE__ */ import_react7.default.createElement("p", null, "Connecting to organisation tools\u2026"));
+    if (!organisation) return /* @__PURE__ */ import_react7.default.createElement("section", { className: "onboarding" }, /* @__PURE__ */ import_react7.default.createElement("h1", null, "Organisation not found"), /* @__PURE__ */ import_react7.default.createElement("p", null, "Choose an organisation from the directory first."), /* @__PURE__ */ import_react7.default.createElement("a", { href: "index.html" }, "Return to the directory"));
+    if (error) return /* @__PURE__ */ import_react7.default.createElement("section", { className: "onboarding", role: "alert" }, /* @__PURE__ */ import_react7.default.createElement("p", null, error), /* @__PURE__ */ import_react7.default.createElement("a", { href: "index.html" }, "Return to the directory"));
+    if (!client) return /* @__PURE__ */ import_react7.default.createElement("section", { className: "onboarding", role: "status" }, /* @__PURE__ */ import_react7.default.createElement("p", null, "Loading listing…"));
     const userId = session?.user?.id;
     return /* @__PURE__ */ import_react7.default.createElement(EditOrganisationPage, { supabase: client, org: organisation, userId }, /* @__PURE__ */ import_react7.default.createElement(
       OrgRelationships,

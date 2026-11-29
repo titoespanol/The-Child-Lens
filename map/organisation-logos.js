@@ -68,24 +68,26 @@
  let client,revision=0,viewer=null;
  const add=(tag,text,parent=editor)=>{const n=document.createElement(tag);n.textContent=text||'';parent.append(n);return n;};
  async function render(){
-  const stamp=++revision;editor.replaceChildren();add('h2','Organisation logo');
-  const status=add('p','Checking logo permissions…');status.setAttribute('role','status');
+  const stamp=++revision;editor.replaceChildren();add('h2','Logo');
+  const status=add('p','Loading logo settings…');status.setAttribute('role','status');
   try{
-   const {data,error}=await client.auth.getUser();if(stamp!==revision)return;if(error||!data?.user){viewer=null;status.textContent='Sign in with an authorised organisation account to manage its logo.';return;}
+   const {data,error}=await client.auth.getUser();if(stamp!==revision)return;if(error||!data?.user){viewer=null;editor.replaceChildren();return;}
    viewer=data.user.id;
    const allowed=await query(client.rpc('can_manage_organisation_logo',{p_org:id}).abortSignal(AbortSignal.timeout(8000)));if(stamp!==revision)return;
-   if(!allowed){status.textContent='Only people affiliated with this organisation and moderators can change its logo.';return;}
-   status.textContent='Upload a logo you are authorised to use. It is visible wherever the organisation’s core details are public. Do not upload private or personal information.';
-   const label=add('label','Choose organisation logo');label.className='profile-field';const file=add('input','',label);file.type='file';file.accept='image/png,image/jpeg,image/webp';
-   add('p','PNG, JPEG or WebP, up to 2 MB. We preserve the full logo inside a transparent square and remove image metadata.');
-   const save=add('button','Save organisation logo');save.type='button';save.className='btn-primary';
-   const remove=add('button','Remove organisation logo');remove.type='button';remove.className='btn-secondary';
+   if(!allowed){status.textContent='You don’t have access to change this logo.';return;}
+   status.textContent='';
+   add('p','Use a logo you have permission to share. It appears wherever this listing is public.');
+   const label=add('label','Logo file');label.className='profile-field';const file=add('input','',label);file.type='file';file.accept='image/png,image/jpeg,image/webp';
+   add('p','PNG, JPEG or WebP up to 2 MB.');
+   const save=add('button','Save logo');save.type='button';save.className='btn-primary';
+   const remove=add('button','Remove logo');remove.type='button';remove.className='btn-secondary';
+   editor.append(status);
    async function change(deleting){
     if(save.disabled)return;save.disabled=remove.disabled=true;status.textContent=deleting?'Removing logo…':'Preparing logo…';
     try{
      if(deleting){await query(client.rpc('set_organisation_logo',{p_org:id,p_enabled:false}).abortSignal(AbortSignal.timeout(10000)));await query(client.storage.from('organisation-logos').remove([path(id)]));}
      else {const blob=await prepare(file.files?.[0]);if(stamp!==revision)return;await query(client.storage.from('organisation-logos').upload(path(id),blob,{contentType:'image/png',upsert:true,cacheControl:'0'}));await query(client.rpc('set_organisation_logo',{p_org:id,p_enabled:true}).abortSignal(AbortSignal.timeout(10000)));file.value='';}
-     if(stamp===revision)status.textContent=deleting?'Logo removed. Initials will appear instead.':'Logo saved. Refresh the map or directory to see the updated branding.';
+     if(stamp===revision)status.textContent=deleting?'Logo removed.':'Logo saved.';
     }catch(e){if(stamp===revision)status.textContent=/Choose/.test(e.message)?e.message:'We could not confirm the logo change. Refresh and check before retrying.';}
     finally{if(stamp===revision)save.disabled=remove.disabled=false;}
    }
