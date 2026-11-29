@@ -3,8 +3,8 @@
 (() => {
  const confirmed = new Set();
  const contactChoices = Object.freeze({
-  tcl: "The Child Lens may email me about opportunities in children's health.",
-  partner: "The Child Lens may email me opportunities from its partners and sponsors in children's health."
+  tcl: "Email me opportunities in children's health.",
+  partner: "Email me opportunities from partners and sponsors in children's health."
  });
  const add=(parent,tag,text,attrs={})=>{const node=document.createElement(tag);node.textContent=text||'';Object.assign(node,attrs);parent.append(node);return node;};
  const status=parent=>{const n=add(parent,'p','',{className:'form-msg'});n.setAttribute('role','status');return n;};
@@ -173,10 +173,10 @@
   if(client.storage) await query(client.storage.from('member-avatars').remove([`${user.id}/avatar.jpg`]));
  }
  async function mountPhoto(client,user,parent,picture,msg) {
-  add(parent,'p','Or upload your own picture. JPEG, PNG or WebP, up to 2 MB. We crop a square and remove image metadata.');
+  add(parent,'p','JPEG, PNG or WebP up to 2 MB. We crop it to a square and remove image metadata.');
   const label=add(parent,'label','Choose a photo',{className:'profile-field'});
   const file=add(label,'input','',{type:'file',accept:'image/jpeg,image/png,image/webp'});
-  const upload=add(parent,'button','Save uploaded photo',{type:'button',className:'btn-secondary'});
+  const upload=add(parent,'button','Upload photo',{type:'button',className:'btn-secondary'});
   let photoUrl;
   async function show(path){const blob=await query(client.storage.from('member-avatars').download(path));if(!picture.isConnected)return;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(blob);picture.src=photoUrl;picture.hidden=false;}
   if(typeof MutationObserver!=='undefined'){const watcher=new MutationObserver(()=>{if(!picture.isConnected){if(photoUrl)URL.revokeObjectURL(photoUrl);watcher.disconnect();}});watcher.observe(document.body,{childList:true,subtree:true});}
@@ -186,7 +186,7 @@
     const blob=await prepareAvatar(file.files?.[0]);const path=`${user.id}/avatar.jpg`;
     await query(client.storage.from('member-avatars').upload(path,blob,{upsert:true,contentType:'image/jpeg',cacheControl:'0'}));
     await query(client.rpc('save_member_photo',{p_path:path}).abortSignal(AbortSignal.timeout(10000)));
-    await show(path);file.value='';msg.textContent='Your uploaded photo is saved.';
+    await show(path);file.value='';msg.textContent='Photo saved.';
    }catch(error){msg.textContent=error instanceof Error&&/Choose/.test(error.message)?error.message:'Your photo could not be confirmed saved. Reopen your profile to check before retrying.';}
    finally{upload.disabled=false;}
   };
@@ -200,8 +200,8 @@
     .abortSignal(AbortSignal.timeout(5000)).maybeSingle());
   } catch { return; }
   if (!parent.isConnected) return;
-  const choice = checkbox(parent, 'Show my saved picture on public Team listings', saved?.team_photo_public === true);
-  add(parent, 'p', 'Anyone can see your picture next to your approved public Team entries when this is on. You can switch it off here at any time.');
+  const choice = checkbox(parent, 'Show my photo on public Team pages', saved?.team_photo_public === true);
+  add(parent, 'p', 'Your photo appears only on Team pages where your affiliation is public.');
   const msg = status(parent);
   choice.onchange = async () => {
    const publish = choice.checked;
@@ -211,8 +211,8 @@
     await query(client.rpc('set_member_team_photo_visibility', {p_public: publish})
      .abortSignal(AbortSignal.timeout(8000)));
     msg.textContent = publish
-     ? 'Your picture visibility is set to public for approved Team entries.'
-     : 'Your picture visibility is set to private.';
+     ? 'Photo sharing is on.'
+     : 'Photo sharing is off.';
    } catch (error) {
     choice.checked = !publish;
     msg.textContent = error?.code === '22023'
@@ -223,25 +223,25 @@
  }
 
  async function mountAffiliations(client,user,parent,selected,organisations) {
-  const root=add(parent,'section','',{className:'public-affiliation-settings'});add(root,'h3','Choose which affiliations to share');
-  add(root,'p','Choose which affiliations to share after saving your private profile. Approved affiliations show your professional name, role and organisation in Team, labelled self-reported. A picture appears only if you also choose to share it.');
+  const root=add(parent,'section','',{className:'public-affiliation-settings'});add(root,'h3','Public affiliations');
+  add(root,'p','Save your profile before sharing. After review, your name and role appear on the organisation’s Team page as a self-reported affiliation.');
   const msg=status(root);let saved=[];
   try {saved=await query(client.from('member_public_affiliations').select('organisation_id,status').eq('user_id',user.id).abortSignal(AbortSignal.timeout(5000)))||[];}
-  catch{msg.textContent='Public affiliation choices could not be loaded. Your existing choices have not been changed.';return;}
+  catch{msg.textContent='Couldn’t load your sharing choices.';return;}
   for(const id of selected){
    const org=organisations.find(o=>String(o.id)===id);const row=add(root,'div');
    const existing=saved.find(a=>a.organisation_id===id);const label=add(row,'label','',{className:'profile-choice'});
    const toggle=add(label,'input','',{type:'checkbox',checked:['pending','public'].includes(existing?.status)});
-   add(label,'span',`Make my affiliation with ${org?.name||id} public`);
+   add(label,'span',`Share affiliation with ${org?.name || 'this organisation'}`);
    const result=add(row,'p',existing?.status==='public'?'Public · self-reported':existing?.status==='pending'?'Awaiting review':'Private',{className:'field-help'});
    toggle.onchange=async()=>{
     const requested=toggle.checked;toggle.disabled=true;
-    try {const value=await query(client.rpc('set_public_affiliation',{p_org:id,p_public:requested}).abortSignal(AbortSignal.timeout(10000)));result.textContent=value.status==='pending'?'Awaiting review. You can withdraw at any time.':'Private. Removed from public display.';msg.textContent='Affiliation visibility saved.';}
+    try {const value=await query(client.rpc('set_public_affiliation',{p_org:id,p_public:requested}).abortSignal(AbortSignal.timeout(10000)));result.textContent=value.status==='pending'?'Awaiting review':'Private';msg.textContent='Sharing choice saved.';}
     catch{toggle.checked=!requested;msg.textContent='Visibility could not be saved. Save your profile with this affiliation first, then try again.';}
     finally{toggle.disabled=false;}
    };
   }
-  if(!selected.size)add(root,'p','Add and save an affiliation to choose whether to share it.');
+  if(!selected.size)add(root,'p','Add an affiliation to share it.');
  }
  window.MCHAccountExtras={ensureEligible,contactChoices,mountPhoto,mountPhotoSharing,clearPhoto,mountAffiliations,prepareAvatar};
 })();

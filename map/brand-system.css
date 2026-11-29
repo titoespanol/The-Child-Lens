@@ -15,9 +15,9 @@ button,input,select,textarea{font-family:var(--font-body)}input:not([type=checkb
 .entry{background:var(--bg-card);border-radius:20px;padding:22px;box-shadow:none}.name{font-size:18px;font-weight:500}.logo-fallback{border-radius:50%;background:#e6f2f5;color:#419EBF}.tag{border-radius:999px;background:#f2efe8}.map-tools button,.map-note,.map-legend{background:var(--bg-card)}.map-tools button{border-radius:999px;box-shadow:0 3px 12px #051D2308}.map-note{border-radius:20px}.maplibregl-popup-content{background:var(--bg-card);border-radius:22px}.network-shell{max-width:1100px;padding:48px 36px}.network-shell h1{font-size:48px;font-weight:500}.network-cta{background:#051D23;border:0;border-radius:28px;padding:32px;color:#f8f5ee}.network-cta h2,.network-cta p,.network-cta a{color:#f8f5ee}.network-tabs{background:transparent;border-bottom:1px solid var(--border-subtle);border-radius:0;padding:0}.network-tabs button{border-radius:0}.network-tabs button[aria-pressed=true]{box-shadow:none;border-color:transparent;border-bottom:2px solid #419EBF;background:transparent}
 .app-rail{display:flex;flex-direction:column;gap:7px;background:var(--bg-card);border-right:1px solid var(--border-subtle);padding:24px 12px;width:154px}.app-rail .rail-label{padding:0 12px;margin:6px 0 12px;font-size:11px;color:var(--text-secondary);letter-spacing:.08em;text-transform:uppercase}.app-rail a,.app-rail button{display:block;border:0;background:transparent;text-align:left;text-decoration:none;color:var(--text-secondary);padding:12px;border-radius:999px;font-size:12px;min-height:44px}.app-rail a:hover,.app-rail button:hover,.app-rail [aria-current=page]{background:#e6f2f5;color:#419EBF}.rail-credit{margin-top:auto;padding:24px 12px 4px;font-size:11px;line-height:1.7;color:var(--text-secondary)}.rail-credit a{padding:0;font-size:11px}
 body.has-app-rail .app-rail{position:fixed;left:0;top:90px;bottom:0;z-index:10}body.has-app-rail{padding-left:154px}body.has-app-rail>header{margin-left:-154px}.map-page.has-app-rail .layout{grid-template-columns:310px minmax(0,1fr)}
-dialog.tcl-modal{background:var(--bg-card);border-radius:28px;padding:30px}#authModal{width:min(940px,calc(100% - 40px));padding-right:360px;min-height:520px}#authModal::before{content:'Children’s Health.\A Further. Faster. Forward.\A\A Connecting the people moving children’s health forward.';white-space:pre-line;position:absolute;right:0;top:0;bottom:0;width:320px;background:#051D23;color:#f8f5ee;padding:230px 30px 40px;font:500 27px/1.2 var(--font-heading);border-radius:0 27px 27px 0;pointer-events:none}#authModal::after{content:'';position:absolute;right:210px;top:60px;width:60px;height:60px;border-radius:50%;background:#419EBF;box-shadow:0 85px #419EBF,75px 42px #9C4A79;pointer-events:none}
-@media(max-width:1000px){body>header{padding:18px 20px}body>header nav{gap:4px}body>header nav a,body>header nav button{font-size:12px;padding:9px}.app-rail{width:124px;padding:20px 8px}body.has-app-rail{padding-left:124px}body.has-app-rail>header{margin-left:-124px}.map-page.has-app-rail .layout{grid-template-columns:290px minmax(0,1fr)}#authModal{padding-right:290px}#authModal::before{width:260px;font-size:24px;padding-left:24px;padding-right:24px}}
-@media(max-width:760px){body.has-app-rail{padding-left:0}body.has-app-rail>header{margin-left:0}body.has-app-rail .app-rail{position:static;width:auto;flex-direction:row;flex-wrap:wrap;padding:8px 14px;gap:4px;border-right:0;border-bottom:1px solid var(--border-subtle)}.app-rail .rail-label,.rail-credit{display:none}.app-rail a,.app-rail button{font-size:12px;padding:10px}.mission-banner{padding:10px 18px}.network-shell{padding:30px 20px}.network-shell h1{font-size:36px}#authModal{width:calc(100% - 24px);padding:24px;min-height:0}#authModal::before,#authModal::after{display:none}aside#directory{padding:26px 20px}.entry{padding:20px}body>header nav{flex-wrap:wrap}}
+dialog.tcl-modal{background:var(--bg-card);border-radius:28px;padding:30px}
+@media(max-width:1000px){body>header{padding:18px 20px}body>header nav{gap:4px}body>header nav a,body>header nav button{font-size:12px;padding:9px}.app-rail{width:124px;padding:20px 8px}body.has-app-rail{padding-left:124px}body.has-app-rail>header{margin-left:-124px}.map-page.has-app-rail .layout{grid-template-columns:290px minmax(0,1fr)}}
+@media(max-width:760px){body.has-app-rail{padding-left:0}body.has-app-rail>header{margin-left:0}body.has-app-rail .app-rail{position:static;width:auto;flex-direction:row;flex-wrap:wrap;padding:8px 14px;gap:4px;border-right:0;border-bottom:1px solid var(--border-subtle)}.app-rail .rail-label,.rail-credit{display:none}.app-rail a,.app-rail button{font-size:12px;padding:10px}.mission-banner{padding:10px 18px}.network-shell{padding:30px 20px}.network-shell h1{font-size:36px}aside#directory{padding:26px 20px}.entry{padding:20px}body>header nav{flex-wrap:wrap}}
 .bookmark-button{margin-top:14px;border:1px solid #bdcac2;background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:12px;color:#006d70}.bookmark-button[aria-pressed=true]{background:#e9eeea}.app-rail button[aria-pressed=true]{background:#e9eeea;color:#006d70}
 
 /* Floating navigation and warm neutral surfaces mirror the main site. */
@@ -96,7 +96,8 @@ body.directory-page aside#directory{padding-top:18px}
 .nav-more:not([open])>.nav-more-actions{display:none}
 body>header nav .nav-more-actions :is(a,button){display:block;text-align:left;min-height:44px;font-size:14px;padding:10px 14px}
 #authModal .account-actions{margin:0 0 14px;justify-content:space-between}
-#authModal .account-actions>.form-msg:empty{display:none}
+#authModal .form-msg:empty{margin:0;padding:0}
+#authModal .account-summary:empty,#authModal .account-affiliation-names:empty{display:none}
 #authModal .account-overview{display:grid;gap:16px}
 #authModal .account-affiliations{padding:16px;background:var(--bg-page);border-radius:16px}
 #authModal .account-affiliations h3{font-size:16px;margin:0 0 10px}
@@ -239,11 +240,10 @@ body>header nav .nav-more-actions :is(a,button){font-size:1.067rem;line-height:1
 @media(max-width:360px){body>header nav>a,body>header nav>button,.nav-more>summary{font-size:.94rem;padding-left:5px;padding-right:5px}}
 @media(min-width:841px) and (max-width:1100px){body>header{gap:2px;padding:6px}body>header .brand{padding-right:3px}body>header nav>a,body>header nav>button,.nav-more>summary{padding-left:9px;padding-right:9px}}
 
-/* Keep the scroll within the form column, away from the decorative panel. */
-#authModal{height:min(760px,calc(100dvh - 32px));min-height:0;padding:0;overflow:hidden}
-#authModal .account-modal-scroll{width:calc(100% - 320px);height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9badae transparent;scrollbar-gutter:stable;padding:28px;min-width:0}
+/* Keep the close button available as the form scrolls. */
+#authModal{width:min(38rem,calc(100% - 24px));min-height:0;max-height:calc(100dvh - 24px);padding:0;overflow:hidden}
+#authModal .account-modal-scroll{width:100%;max-height:min(760px,calc(100dvh - 26px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9badae transparent;scrollbar-gutter:stable;padding:28px;min-width:0}
 #authModal .account-modal-scroll .modal-header{position:sticky;top:-28px;z-index:2;background:var(--bg-card);padding-top:12px}
-@media(max-width:1000px){#authModal .account-modal-scroll{width:calc(100% - 260px)}}
 @media(max-width:760px){#authModal .account-modal-scroll{width:100%;padding:20px}#authModal .account-modal-scroll .modal-header{top:-20px}}
 .site-footer{flex:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 18px;padding:16px 20px;background:var(--bg-card);border-top:1px solid var(--border-subtle);font-size:14px}
 .site-footer a{display:inline-flex;align-items:center;min-height:44px;color:#246a80}
@@ -576,5 +576,4 @@ body.directory-page #directory{scroll-margin-top:175px}
 #mapHelp li + li { margin-top: .65rem; }
 #mapHelp .map-help-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 #mapHelp .map-help-actions > * { min-height: 44px; }
-#authModal .account-guest { min-height: 44px; margin-top: 12px; }
 .has-discovery-filters .results-head:has(#count[hidden]) { display: none; }
