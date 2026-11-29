@@ -1,47 +1,194 @@
 'use strict';
-// URL contains only a view intent. Identity and all saved data come from the signed-in account.
+// The URL selects the view. The signed-in account supplies the saved listings.
 (() => {
- const results=document.getElementById('results');if(!results)return;
- let client,user=null,ids=new Set(),revision=0,showing=new URLSearchParams(location.search).get('saved')==='1',ready=false;
- const busy=new Set();
- const toggle=document.createElement('button');toggle.type='button';toggle.className='saved-toggle';
- const status=document.createElement('p');status.className='field-help';status.setAttribute('role','status');
- const retry=document.createElement('button');retry.type='button';retry.textContent='Retry saved organisations';retry.hidden=true;
- document.querySelector('.results-head')?.insertBefore(toggle,document.getElementById('reset'));
- document.querySelector('.results-head')?.after(status,retry);
- function signIn(){document.getElementById('authBtn')?.click();}
- function paint(){
-  toggle.textContent=showing?'Show all organisations':'Saved organisations';toggle.setAttribute('aria-pressed',String(showing));
-  let visible=0;
-  results.querySelectorAll('.entry').forEach(card=>{
-   const id=card.id.replace(/^card-/,'');const name=card.querySelector('.name')?.textContent?.trim();if(!id||!name)return;
-   let button=card.querySelector('[data-bookmark]');
-   if(!button){button=document.createElement('button');button.type='button';button.dataset.bookmark=id;button.className='bookmark-button';card.append(button);button.addEventListener('click',()=>save(id));}
-   button.textContent=!user?'Sign in to save':ids.has(id)?'Saved':'Save';button.setAttribute('aria-label',`${ids.has(id)?'Remove saved organisation':'Save organisation'}: ${name}`);
-   button.setAttribute('aria-pressed',String(ids.has(id)));button.disabled=!!user&&(!ready||busy.has(id));
-   card.hidden=showing&&(!user||!ready||!ids.has(id));if(!card.hidden)visible++;
+  const results = document.getElementById('results');
+  if (!results) return;
+
+  let client;
+  let user = null;
+  let state = 'checking';
+  let revision = 0;
+  let ids = new Set();
+  let failedSave = false;
+  let showing = new URLSearchParams(location.search).get('saved') === '1';
+  const busy = new Set();
+  const make = (tag, text, attrs = {}) => {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    return Object.assign(element, attrs);
+  };
+
+  const toolbar = make('div', '', { className: 'saved-list-toolbar' });
+  const heading = make('h2', 'Saved organisations', { hidden: true });
+  const toggle = make('button', '', { type: 'button', className: 'saved-toggle' });
+  toggle.setAttribute('aria-controls', 'results');
+  toolbar.append(heading, toggle);
+
+  const empty = make('div', '', { className: 'empty-state saved-list-empty', hidden: true });
+  const emptyText = make('p', '');
+  const signInButton = make('button', 'Sign in', { type: 'button', className: 'btn-primary', hidden: true });
+  empty.append(emptyText, signInButton);
+
+  const problem = make('div', '', { className: 'saved-list-problem', hidden: true });
+  const problemText = make('p', '');
+  const retry = make('button', 'Reload saved list', { type: 'button', className: 'btn-secondary' });
+  problem.append(problemText, retry);
+
+  const announcement = make('p', '', { className: 'sr-only' });
+  announcement.setAttribute('role', 'status');
+  results.before(toolbar, empty, problem, announcement);
+
+  function signIn() {
+    document.getElementById('authBtn')?.click();
+  }
+  signInButton.addEventListener('click', signIn);
+
+  function paint() {
+    heading.hidden = !showing;
+    toggle.textContent = showing ? 'Browse Directory' : 'Saved organisations';
+    results.querySelectorAll(':scope > .card, :scope > .empty-state').forEach(item => { item.hidden = showing; });
+
+    let visible = 0;
+    for (const card of results.querySelectorAll('.entry')) {
+      const id = card.id.replace(/^card-/, '');
+      const name = card.querySelector('.name')?.textContent?.trim();
+      if (!id || !name) continue;
+      const saved = ids.has(id);
+      let button = card.querySelector('[data-bookmark]');
+      if (!button) {
+        button = make('button', '', { type: 'button', className: 'bookmark-button' });
+        button.dataset.bookmark = id;
+        button.addEventListener('click', event => {
+          event.stopPropagation();
+          save(id, name, button);
+        });
+      }
+      const target = card.querySelector(showing ? '.entry-summary' : '.entry-body') || card;
+      if (button.parentElement !== target) target.append(button);
+      button.textContent = showing ? 'Remove' : saved ? 'Saved' : 'Save';
+      button.setAttribute('aria-label', showing ? `Remove ${name} from saved organisations`
+        : saved ? `Saved: ${name}. Remove from saved organisations`
+        : user ? `Save ${name}` : `Save ${name} (sign in)`);
+      button.title = saved && !showing ? 'Remove from saved organisations' : '';
+      button.setAttribute('aria-disabled', String(state === 'checking' || state === 'unavailable' ||
+        Boolean(user) && (state !== 'ready' || failedSave || busy.has(id))));
+      card.hidden = showing && (state !== 'ready' || !saved);
+      if (!card.hidden) visible++;
+    }
+
+    problem.hidden = state !== 'error' && !failedSave;
+    problemText.textContent = failedSave ? 'Couldn’t confirm that change. Reload your saved list to check.'
+      : state === 'error' ? 'Couldn’t load your saved list.' : '';
+    signInButton.hidden = state !== 'guest';
+    if (!showing || state === 'error' || (state === 'ready' && visible)) {
+      empty.hidden = true;
+      emptyText.textContent = '';
+      return;
+    }
+    empty.hidden = false;
+    const filters = window.MCHOrganisationModel.fromSearch(location.search);
+    emptyText.textContent = state === 'guest' ? 'Sign in to see your saved organisations.'
+      : state === 'unavailable' ? 'Can’t connect to your account. Refresh to try again.'
+      : state !== 'ready' || ids.size && results.querySelector(':scope > .card') ? 'Loading saved organisations…'
+      : !ids.size ? 'Nothing saved yet. Open a listing in the Directory and choose Save.'
+      : window.MCHOrganisationModel.toSearch(filters).size ? 'No saved organisations match these filters.'
+      : 'Your saved listings aren’t available in the Directory right now.';
+  }
+
+  async function load(nextUser) {
+    const stamp = ++revision;
+    user = nextUser;
+    ids = new Set();
+    busy.clear();
+    failedSave = false;
+    state = user ? 'loading' : 'guest';
+    paint();
+    if (!user) return;
+    try {
+      const result = await client.from('member_saved_organisations').select('organisation_id')
+        .eq('user_id', user.id).abortSignal(AbortSignal.timeout(8000));
+      if (stamp !== revision) return;
+      if (result.error) throw result.error;
+      ids = new Set((result.data || []).map(row => String(row.organisation_id)));
+      state = 'ready';
+    } catch {
+      if (stamp !== revision) return;
+      state = 'error';
+    }
+    paint();
+  }
+
+  async function save(id, name, button) {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    if (!user) { signIn(); return; }
+
+    const stamp = revision;
+    const requested = !ids.has(id);
+    busy.add(id);
+    paint();
+    try {
+      const result = await client.rpc('set_saved_organisation', { p_org: id, p_saved: requested })
+        .abortSignal(AbortSignal.timeout(10000));
+      if (stamp !== revision) return;
+      if (result.error) throw result.error;
+      if (requested) ids.add(id);
+      else ids.delete(id);
+      const focusNext = showing && !requested && document.activeElement === button;
+      if (focusNext) {
+        paint();
+        (results.querySelector('.entry:not([hidden]) [data-bookmark]') || toggle).focus();
+      }
+      announcement.textContent = requested ? `Saved ${name}.` : `Removed ${name} from saved organisations.`;
+    } catch {
+      if (stamp !== revision) return;
+      failedSave = true;
+      announcement.textContent = 'Couldn’t confirm that change.';
+    } finally {
+      if (stamp === revision) {
+        busy.delete(id);
+        paint();
+      }
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    showing = !showing;
+    const url = new URL(location.href);
+    if (showing) url.searchParams.set('saved', '1');
+    else url.searchParams.delete('saved');
+    history.replaceState(null, '', url);
+    paint();
   });
-  if(showing)status.textContent=!user?'Sign in to see your saved organisations. This link only opens your own saved list.':!ready?'Loading your saved organisations…':`${visible} saved organisation${visible===1?'':'s'} ${visible===1?'matches':'match'} these filters. Saves are private to your account.`;
- }
- async function load(next){
-  const stamp=++revision;user=next;ids=new Set();busy.clear();ready=false;retry.hidden=true;status.textContent='';paint();if(!user)return;
-  try{const r=await client.from('member_saved_organisations').select('organisation_id').eq('user_id',user.id).abortSignal(AbortSignal.timeout(8000));if(stamp!==revision)return;if(r.error)throw r.error;ids=new Set((r.data||[]).map(x=>x.organisation_id));ready=true;paint();}
-  catch{if(stamp!==revision)return;paint();status.textContent='Saved organisations could not be loaded. Your saved list has not been changed.';retry.hidden=false;}
- }
- async function save(id){
-  if(!user){signIn();return;}if(!ready||busy.has(id))return;
-  const stamp=revision;const requested=!ids.has(id);let notice='';busy.add(id);paint();
-  try{const r=await client.rpc('set_saved_organisation',{p_org:id,p_saved:requested}).abortSignal(AbortSignal.timeout(10000));if(stamp!==revision)return;if(r.error)throw r.error;requested?ids.add(id):ids.delete(id);notice=requested?'Saved to your private account.':'Removed from your saved organisations.';}
-  catch{if(stamp===revision){notice='We could not confirm the change. Retry loading your saved list before trying again.';retry.hidden=false;}}
-  finally{if(stamp===revision){busy.delete(id);paint();if(notice)status.textContent=notice;}}
- }
- toggle.addEventListener('click',()=>{if(!user){signIn();return;}showing=!showing;const url=new URL(location.href);showing?url.searchParams.set('saved','1'):url.searchParams.delete('saved');history.replaceState(null,'',url);paint();});
- retry.addEventListener('click',()=>load(user));new MutationObserver(paint).observe(results,{childList:true});paint();
- async function start(){
-  try{client=await window.MCHAccountClient.getClient();const stamp=revision;
-   client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||session?.user?.id!==user?.id){user=null;ids.clear();ready=false;revision++;paint();setTimeout(()=>load(session?.user||null),0);}});
-   const result=await client.auth.getUser();if(revision===stamp)await load(result.error?null:result.data?.user||null);
-  }catch{status.textContent='Sign-in is unavailable. You can keep exploring and try again later.';}
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+  retry.addEventListener('click', async () => {
+    const restoreFocus = document.activeElement === retry;
+    await load(user);
+    if (restoreFocus && document.activeElement === document.body) (problem.hidden ? toggle : retry).focus();
+  });
+  new MutationObserver(paint).observe(results, { childList: true });
+  paint();
+
+  async function start() {
+    try {
+      client = await window.MCHAccountClient.getClient();
+      const stamp = revision;
+      client.auth.onAuthStateChange((event, session) => {
+        if (event !== 'SIGNED_OUT' && session?.user?.id === user?.id) return;
+        const change = ++revision;
+        user = null;
+        ids.clear();
+        state = 'checking';
+        paint();
+        setTimeout(() => {
+          if (change === revision) load(session?.user || null);
+        }, 0);
+      });
+      const result = await client.auth.getUser();
+      if (revision === stamp) await load(result.error ? null : result.data?.user || null);
+    } catch {
+      state = 'unavailable';
+      paint();
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
 })();
