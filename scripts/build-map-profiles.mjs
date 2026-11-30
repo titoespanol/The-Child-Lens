@@ -231,8 +231,8 @@ for (const file of htmlPages()) {
   if (file.startsWith('./map/') || file.startsWith('./directory/')) {
     page = page.replace(/<script defer src="\/map\/(?:published-profiles|organisation-display)\.js(?:\?v=[^"]+)?"><\/script>/g, '');
     page = page.replace(/<head([^>]*)>/, '<head$1><script defer src="/map/published-profiles.js?v=' + profileIndexVersion + '"></script><script defer src="' + displayScript + '"></script>');
+    page = page.replace(/^[ \t]+$/gm, '');
   }
-  page = page.replace(/^[ \t]+$/gm, '');
   update(file, page.replace(/src="\/map\/published-profiles\.js(?:\?v=[a-f0-9]+)?"/g,
     'src="/map/published-profiles.js?v=' + profileIndexVersion + '"').replace(/src="\/map\/measurement\.js(?:\?v=[a-f0-9]+)?"/g, 'src="' + measurementScript + '"').replace(/href="\/map\/measurement\.css(?:\?v=[^"]+)?"/g, 'href="' + measurementStylesheet + '"'));
 }
