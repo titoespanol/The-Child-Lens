@@ -26,8 +26,6 @@
   border-radius: 2rem;
   padding: .25rem 1rem;
 }
-.organisation-profile .profile-correction { margin: .75rem 0 0; }
-.profile-correction a { display: inline-flex; min-height: 44px; align-items: center; }
 .profile-team, .profile-nearby { margin-top: 2.25rem; border-top: 1px solid var(--border-subtle); }
 .profile-team h2, .profile-nearby h2 { margin-bottom: .5rem; }
 .profile-nearby ul { margin-top: 0; padding-left: 1.25rem; }
@@ -50,3 +48,7 @@ body.organisation-profile.child-lens {
 .organisation-profile.child-lens .profile-actions a[data-usage="profile_to_map"] {
   background: #f9f6f0;
 }
+
+.profile-affiliations{margin-top:2rem;border-top:1px solid var(--border-subtle)}
+.profile-affiliations ul{padding-left:1.25rem}
+.profile-affiliations li{padding-block:.35rem}

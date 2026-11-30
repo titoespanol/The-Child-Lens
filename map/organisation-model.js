@@ -44,7 +44,12 @@
   const filterKeys = Object.freeze(['q','type','country','focus','technology','stage','area','group']);
   const multiKeys = Object.freeze(['type','country','focus','technology','stage']);
   const normalise = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function presentation(org) {
+    return org.id === 'seed-1' ? {...org,
+      description: "The Child Lens is a Venture Builder and Advisory Firm advancing children’s health through venture building, strategic advice and collaborative initiatives."} : org;
+  }
   function foundingLabel(org) {
+    if (org.id === 'seed-1') return '';
     const year=org.founding_year;
     if(!Number.isInteger(year)||year<1000||year>new Date().getFullYear())return '';
     try{const source=new URL(org.founding_year_source_url);if(source.protocol!=='https:'||source.username||source.password)return '';}catch{return '';}
@@ -119,12 +124,12 @@
       'Could you update this listing?',
       listingUrl,
       '',
-      '[What should change? Add a source link if you have one.]',
+      '[What should change? Add a supporting link if you have one.]',
       '',
       'Thanks!'
     ].join('\r\n');
     return 'mailto:map@thechildlens.com?subject=' + encodeURIComponent(correctionSubject) +
       '&body=' + encodeURIComponent(correctionBody);
   }
-  return Object.freeze({publicFields,readPublicOrganisations,SUPABASE_URL,SUPABASE_ANON_KEY,filterKeys,multiKeys,fromSearch,toSearch,filterRows,readArea,areaFromBounds,categoryLabel,foundingLabel,correctionLinkLabel,correctionMailto});
+  return Object.freeze({presentation,publicFields,readPublicOrganisations,SUPABASE_URL,SUPABASE_ANON_KEY,filterKeys,multiKeys,fromSearch,toSearch,filterRows,readArea,areaFromBounds,categoryLabel,foundingLabel,correctionLinkLabel,correctionMailto});
 });

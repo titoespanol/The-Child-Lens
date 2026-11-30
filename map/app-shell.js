@@ -105,7 +105,7 @@
   if (credit) { credit.textContent = 'Learn more about The Child Lens'; actions.append(credit); }
   more.append(actions);
   if(document.body.classList.contains('map-page')){
-    document.querySelectorAll('.site-footer a').forEach(link=>actions.append(link.cloneNode(true)));
+    document.querySelectorAll('.site-footer a:not(.footer-correction)').forEach(link=>actions.append(link.cloneNode(true)));
   }
   nav.append(more);
   actions.addEventListener('click', () => { more.open = false; });

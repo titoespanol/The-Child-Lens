@@ -24193,7 +24193,7 @@
         }
       ));
     }
-    return /* @__PURE__ */ import_react5.default.createElement(ProfileModal, { title: "Add where you work", onClose, busy: pending }, saved ? /* @__PURE__ */ import_react5.default.createElement("div", { className: "onboarding__form", role: "status" }, /* @__PURE__ */ import_react5.default.createElement("p", null, saved === "suggestion" ? "Organisation suggested for review. It has not been added to your experience. Once approved, select it from the directory to add your role." : "Your experience has been saved as a self-reported affiliation."), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "onboarding__primary", onClick: onClose }, "Done"), error && /* @__PURE__ */ import_react5.default.createElement("p", null, error)) : /* @__PURE__ */ import_react5.default.createElement("form", { onSubmit: submit, className: "onboarding__form" }, /* @__PURE__ */ import_react5.default.createElement("fieldset", { disabled: pending, className: "onboarding__fieldset onboarding__form" }, /* @__PURE__ */ import_react5.default.createElement("legend", null, "Organisation and role"), demo && /* @__PURE__ */ import_react5.default.createElement("p", null, "Demo search results. Connect the dashboard\u2019s organisation directory to save an existing organisation."), /* @__PURE__ */ import_react5.default.createElement("label", { className: "onboarding__field", htmlFor: `${id}-search` }, "Search organisations", /* @__PURE__ */ import_react5.default.createElement(
+    return /* @__PURE__ */ import_react5.default.createElement(ProfileModal, { title: "Add where you work", onClose, busy: pending }, saved ? /* @__PURE__ */ import_react5.default.createElement("div", { className: "onboarding__form", role: "status" }, /* @__PURE__ */ import_react5.default.createElement("p", null, saved === "suggestion" ? "Organisation suggested for review. It has not been added to your experience. Once approved, select it from the directory to add your role." : "Your experience has been saved."), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "onboarding__primary", onClick: onClose }, "Done"), error && /* @__PURE__ */ import_react5.default.createElement("p", null, error)) : /* @__PURE__ */ import_react5.default.createElement("form", { onSubmit: submit, className: "onboarding__form" }, /* @__PURE__ */ import_react5.default.createElement("fieldset", { disabled: pending, className: "onboarding__fieldset onboarding__form" }, /* @__PURE__ */ import_react5.default.createElement("legend", null, "Organisation and role"), demo && /* @__PURE__ */ import_react5.default.createElement("p", null, "Demo search results. Connect the dashboard\u2019s organisation directory to save an existing organisation."), /* @__PURE__ */ import_react5.default.createElement("label", { className: "onboarding__field", htmlFor: `${id}-search` }, "Search organisations", /* @__PURE__ */ import_react5.default.createElement(
       "input",
       {
         id: `${id}-search`,
@@ -27674,14 +27674,14 @@
         supabase,
         profile,
         organisations: organisations_default,
-        onExperienceSaved: () => setActionMessage("Your role was added as a self-reported affiliation."),
+        onExperienceSaved: () => setActionMessage("Your role has been added."),
         onSuggestionSaved: () => setActionMessage("Your organisation suggestion was sent for review."),
         onProfileSaved: (row) => {
           setProfile((current) => ({ ...current, ...row }));
           setActionMessage("Your LinkedIn profile link was saved.");
         }
       }
-    ), /* @__PURE__ */ import_react8.default.createElement("button", { className: "onboarding__chip", type: "button", disabled: true }, "Invite a colleague (not connected yet)")), actionMessage && /* @__PURE__ */ import_react8.default.createElement("p", { role: "status" }, actionMessage), /* @__PURE__ */ import_react8.default.createElement("p", null, "Affiliations are self-reported. They do not verify employment or give organisation access."), /* @__PURE__ */ import_react8.default.createElement("p", null, "Inviting colleagues will be available after invitation delivery is connected."));
+    ), /* @__PURE__ */ import_react8.default.createElement("button", { className: "onboarding__chip", type: "button", disabled: true }, "Invite a colleague (not connected yet)")), actionMessage && /* @__PURE__ */ import_react8.default.createElement("p", { role: "status" }, actionMessage), /* @__PURE__ */ import_react8.default.createElement("p", null, "Adding a role does not verify employment or give organisation access."), /* @__PURE__ */ import_react8.default.createElement("p", null, "Inviting colleagues will be available after invitation delivery is connected."));
   }
 
   // onboarding/OnboardingFlow.jsx

@@ -1,11 +1,11 @@
 'use strict';
 
-const { SUPABASE_URL, SUPABASE_ANON_KEY, readPublicOrganisations, correctionLinkLabel, correctionMailto } = window.MCHOrganisationModel;
+const { SUPABASE_URL, SUPABASE_ANON_KEY, readPublicOrganisations } = window.MCHOrganisationModel;
 const filterState = window.MCHOrganisationModel.fromSearch(location.search);
 
 const $ = id => document.getElementById(id);
 let all = [], shown = [], map = null, markers = new Map(), activePopup = null, activeRelation = null;
-let registry = { terms: new Map(), assignments: new Map(), links: new Map() };
+let registry = { terms: new Map(), assignments: new Map() };
 
 const el = (tag, cls, text) => {
   const node = document.createElement(tag);
@@ -13,38 +13,6 @@ const el = (tag, cls, text) => {
   if (text !== undefined) node.textContent = text;
   return node;
 };
-
-function appendRegistryDetails(parent, org) {
-  const rows = registry.assignments.get(org.id) || [];
-  const terms = rows.map(row => registry.terms.get(row.term_id)).filter(Boolean);
-  const badges = [...new Set(terms.filter(term => ['coverage', 'support'].includes(term.facet)).map(term => term.label))];
-  if (badges.length) {
-    const group = el('div', 'registry-badges');
-    badges.forEach(label => group.append(el('span', 'registry-badge', label)));
-    parent.append(group);
-  }
-  const relations = registry.links.get(org.id) || [];
-  if (relations.length) {
-    const relation = el('p', 'registry-relation');
-    let memberHeadingShown = false;
-    for (const row of relations) {
-      const target = row.target_org_id && all.find(item => item.id === row.target_org_id);
-      const label = target?.name || row.target_name;
-      if (!label) continue;
-      if (relation.childNodes.length) relation.append(document.createTextNode(' · '));
-      const taskforceId = 'coalition-child-lens-taskforce-gb';
-      const isTaskforceMember = org.id === taskforceId && row.relationship === 'affiliated_with';
-      const relationLabel = row.target_org_id === taskforceId ? 'Representatives are members of ' :
-        isTaskforceMember ? (memberHeadingShown ? '' : 'Member representatives from: ') :
-        row.relationship === 'part_of' ? 'Part of ' : 'Affiliated with ';
-      if (isTaskforceMember) memberHeadingShown = true;
-      const targetLabel = el(target ? 'a' : 'span', '', label);
-      if (target) targetLabel.href = publicListingUrl(target);
-      relation.append(el('span', 'registry-relation-kind', relationLabel), targetLabel);
-    }
-    if (relation.childNodes.length) parent.append(relation);
-  }
-}
 
 async function loadPublicRegistry() {
   const headers = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` };
@@ -63,21 +31,15 @@ async function loadPublicRegistry() {
     }
   };
   try {
-    const [terms, assignments, links] = await Promise.all([
+    const [terms, assignments] = await Promise.all([
       read('taxonomy_terms', 'id,label,facet,parent_id'),
-      read('organisation_terms', 'org_id,term_id,facet,kind,context,review_status'),
-      read('organisation_links', 'source_org_id,target_org_id,target_name,relationship,review_status')
+      read('organisation_terms', 'org_id,term_id,facet,kind,context,review_status')
     ]);
-    registry = { terms: new Map(terms.map(term => [term.id, term])), assignments: new Map(), links: new Map() };
+    registry = { terms: new Map(terms.map(term => [term.id, term])), assignments: new Map() };
     for (const row of assignments) {
       if (!['source_verified', 'curator_reviewed'].includes(row.review_status)) continue;
       const values = registry.assignments.get(row.org_id) || [];
       values.push(row); registry.assignments.set(row.org_id, values);
-    }
-    for (const row of links) {
-      if (!['source_verified', 'curator_reviewed'].includes(row.review_status)) continue;
-      const values = registry.links.get(row.source_org_id) || [];
-      values.push(row); registry.links.set(row.source_org_id, values);
     }
     return true;
   } catch (error) {
@@ -97,9 +59,7 @@ const safeUrl = value => {
 
 function appendFoundingYear(parent,org){
   const label=window.MCHOrganisationModel.foundingLabel(org);if(!label)return;
-  const row=el('p','meta');const link=el('a','',label);
-  link.href=org.founding_year_source_url;link.setAttribute('aria-label',`${label}: source for ${org.name}`);
-  row.append(link);parent.append(row);
+  parent.append(el('p', 'meta', label));
 }
 
 const located = org =>
@@ -116,8 +76,7 @@ function appendOrganisationLinks(links, org) {
   const added = new Set();
   for (const [label, value, event] of [
     ['Website', org.website, 'website_open'],
-    ['LinkedIn', org.linkedin_url],
-    ['Source', org.sourceUrl, 'source_open']
+    ['LinkedIn', org.linkedin_url]
   ]) {
     const url = safeUrl(value);
     if (!url || added.has(url)) continue;
@@ -150,14 +109,6 @@ function appendProfileLink(links, org) {
   link.dataset.usage = 'profile_open';
   link.dataset.mapSheetPrimary = '';
   links.append(link);
-}
-
-function suggestListingCorrection(org) {
-  const url = new URL(publicListingUrl(org));
-  if (url.hostname === 'www.thechildlens.com') url.hostname = 'thechildlens.com';
-  const link = el('a', 'text-link', correctionLinkLabel);
-  link.href = correctionMailto(org.name, url.href);
-  return link;
 }
 
 function shareListing(org) {
@@ -253,7 +204,6 @@ function popup(org) {
     card.append(tagList);
   }
 
-  appendRegistryDetails(card, org);
   const pBtn = viewPortfolioButton(org);
   if (pBtn) card.append(pBtn);
 
@@ -272,7 +222,7 @@ function popup(org) {
   workspace.href = 'organisation-management.html?org=' + encodeURIComponent(org.id);
   links.append(workspace);
   if(window.MCHOrganisationLogos)links.append(window.MCHOrganisationLogos.managementLink(org));
-  links.append(shareListing(org), suggestListingCorrection(org));
+  links.append(shareListing(org));
   card.append(links);
 
   if(window.MCHOrganisationTeam)card.append(window.MCHOrganisationTeam.card(org));
@@ -375,6 +325,7 @@ function show(org, scrollCard = true, keyboard = false, returnFocus, preserveCam
   }
 }
 
+const markerOffsets = new WeakMap();
 const clusterSourceId = 'organisation-points';
 let pointGroups = new Map();
 let clusterRevision = 0;
@@ -572,26 +523,27 @@ function renderMapMarkers() {
   const tcl = all.find(org => org.id === 'seed-1');
   const tclCoordinates = tcl && located(tcl) ? [tcl.lng, tcl.lat] : null;
   const tclPoint = tclCoordinates ? pointInView(tclCoordinates) : null;
-  let raiseTclPin = false;
+  const occupied = [];
   for (const { geometry, properties } of features) {
     if (properties.revision !== clusterRevision) continue;
     const point = pointInView(geometry.coordinates);
     if (!point) continue;
     const org = pointGroups.get(properties.group)?.[0];
     if (properties.count === 1 && (org?.id === selectedMapOrganisation?.id || (tclPoint && org?.id === tcl.id))) continue;
-    if (tclPoint && properties.count > 1) {
-      const { x, y } = point;
-      if (Math.hypot(tclPoint.x - x, tclPoint.y - y) < 42) raiseTclPin = true;
-    }
+    occupied.push({x: point.x, y: point.y, radius: 22});
     const key = properties.cluster ? 'cluster:' + properties.cluster_id : 'group:' + properties.group;
     renderMarker(key, geometry.coordinates, properties, org);
   }
   if (tclPoint && selectedMapOrganisation?.id !== tcl.id) {
-    renderMarker(raiseTclPin ? 'featured:raised' : 'featured', tclCoordinates, { count: 1 }, tcl, raiseTclPin ? [0, -40] : [0, 0]);
+    const offset = window.MCHPinLayout.offset(tclPoint, occupied, clientWidth, clientHeight);
+    renderMarker('featured', tclCoordinates, { count: 1 }, tcl, offset);
+    occupied.push({x: tclPoint.x + offset[0], y: tclPoint.y + offset[1], radius: 22});
   }
   if (selectedMapOrganisation) {
     const org = selectedMapOrganisation;
-    renderMarker('selected:' + org.id, [org.lng, org.lat], { count: 1 }, org);
+    const point = pointInView([org.lng, org.lat]);
+    if (point) renderMarker('selected:' + org.id, [org.lng, org.lat], { count: 1 }, org,
+      window.MCHPinLayout.offset(point, occupied, clientWidth, clientHeight));
   }
   for (const [key, marker] of markers) {
     if (visible.has(key)) continue;
@@ -608,7 +560,16 @@ function renderMapMarkers() {
     key = clusterRevision + ':' + key;
     if (visible.has(key)) return;
     visible.add(key);
-    if (markers.has(key)) return;
+    if (markers.has(key)) {
+      const marker = markers.get(key);
+      const next = offset || [0, 0];
+      const previous = markerOffsets.get(marker);
+      if (!previous || previous[0] !== next[0] || previous[1] !== next[1]) {
+        marker.setOffset(next);
+        markerOffsets.set(marker, next);
+      }
+      return;
+    }
     const group = properties.count > 1;
     if (!group && !org) return;
     const button = group ? el('button', 'map-cluster', String(properties.count)) : organisationPin(org);
@@ -626,6 +587,7 @@ function renderMapMarkers() {
     if (group) button.removeAttribute('aria-pressed');
     else button.setAttribute('aria-pressed', String(org.id === selectedMapOrganisation?.id));
     if (!group && org.id === selectedMapOrganisation?.id) button.classList.add('is-selected');
+    markerOffsets.set(marker, offset || [0, 0]);
     markers.set(key, marker);
   }
 }
@@ -704,7 +666,6 @@ function render(preserveExpanded = false) {
 
     if (org.address) body.append(el('p', 'meta', [org.address, org.postal_code].filter(Boolean).join(', ')));
     if (org.description) body.append(el('p', 'desc', org.description));
-    appendRegistryDetails(body, org);
 
     const tags = [...(org.focus || []), ...(org.technology || [])];
     if (tags.length) {
@@ -745,10 +706,6 @@ function render(preserveExpanded = false) {
     appendProfileLink(links, org);
     appendOrganisationLinks(links, org);
 
-    if (!safeUrl(org.sourceUrl)) {
-      body.append(el('p', 'verification', 'No source listed.'));
-    }
-
     if (located(org)) {
       if (map) {
         const button = el('button', 'map-link', 'Show on map');
@@ -767,7 +724,7 @@ function render(preserveExpanded = false) {
     links.append(workspace);
     if(window.MCHOrganisationLogos)links.append(window.MCHOrganisationLogos.managementLink(org));
 
-    links.append(shareListing(org), suggestListingCorrection(org));
+    links.append(shareListing(org));
     body.append(links);
     root.append(card);
     if (card.id === focusedId) summary.focus({preventScroll: true});
@@ -971,7 +928,7 @@ let fitInitialFilters = !savedCamera && !initialView.has('organisation') && wind
 
 function applyOrganisationData(data, source) {
   if (!Array.isArray(data) || !data.length) return false;
-  all = data.map(org => ({ ...org, registryTechnology: (registry.assignments.get(org.id) || [])
+  all = data.map(window.MCHOrganisationModel.presentation).map(org => ({ ...org, registryTechnology: (registry.assignments.get(org.id) || [])
     .map(row => registry.terms.get(row.term_id)).filter(term => term?.facet === 'technology').map(term => term.label) }));
   all.sort((a, b) => (a.id === 'seed-1' ? -1 : b.id === 'seed-1' ? 1 : a.name.localeCompare(b.name)));
 

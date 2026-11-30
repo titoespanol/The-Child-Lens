@@ -597,3 +597,14 @@ body.directory-page #directory{scroll-margin-top:175px}
 .saved-list-empty, .saved-list-problem { margin-bottom: 16px; }
 .saved-list-empty p:last-child { margin: 0; }
 .bookmark-button[aria-disabled="true"] { opacity: .6; cursor: default; }
+
+/* Consistent view-switch states: scope both fill and label colour together. */
+body>header.ecosystem-header .ecosystem-switch a{background:transparent;color:#051d23;text-decoration:none;transition:background-color .15s ease,color .15s ease;transform:none;box-shadow:none}
+body>header.ecosystem-header .ecosystem-switch a:hover{background:#d9f8f4;color:#051d23;text-decoration:none}
+body>header.ecosystem-header .ecosystem-switch a[aria-current="page"]{background:#051d23;color:#fff}
+body>header.ecosystem-header .ecosystem-switch a[aria-current="page"]:hover{background:#226b6b;color:#fff}
+.map-pin.tcl-pin{background:#fff url('/map/child-lens-map-pin.png') center/75% auto no-repeat;box-shadow:0 0 0 1px #051d2333,0 2px 6px #051d2326;z-index:3}
+.map-pin.tcl-pin::before{inset:-5px}
+.site-footer .footer-correction{font-size:.8125rem;color:var(--text-secondary)}
+@media(max-width:840px){body.map-page .site-footer{display:flex;padding:0 12px;gap:0 12px}body.map-page .site-footer a{min-height:44px}}
+@media(prefers-reduced-motion:reduce){body>header.ecosystem-header .ecosystem-switch a{transition:none}}

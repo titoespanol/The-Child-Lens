@@ -224,7 +224,7 @@
 
  async function mountAffiliations(client,user,parent,selected,organisations) {
   const root=add(parent,'section','',{className:'public-affiliation-settings'});add(root,'h3','Public affiliations');
-  add(root,'p','Save your profile before sharing. After review, your name and role appear on the organisation’s Team page as a self-reported affiliation.');
+  add(root,'p','Save your profile before sharing. After review, your name and role appear on the organisation’s Team page.');
   const msg=status(root);let saved=[];
   try {saved=await query(client.from('member_public_affiliations').select('organisation_id,status').eq('user_id',user.id).abortSignal(AbortSignal.timeout(5000)))||[];}
   catch{msg.textContent='Couldn’t load your sharing choices.';return;}
@@ -233,7 +233,7 @@
    const existing=saved.find(a=>a.organisation_id===id);const label=add(row,'label','',{className:'profile-choice'});
    const toggle=add(label,'input','',{type:'checkbox',checked:['pending','public'].includes(existing?.status)});
    add(label,'span',`Share affiliation with ${org?.name || 'this organisation'}`);
-   const result=add(row,'p',existing?.status==='public'?'Public · self-reported':existing?.status==='pending'?'Awaiting review':'Private',{className:'field-help'});
+   const result=add(row,'p',existing?.status==='public'?'Public':existing?.status==='pending'?'Awaiting review':'Private',{className:'field-help'});
    toggle.onchange=async()=>{
     const requested=toggle.checked;toggle.disabled=true;
     try {const value=await query(client.rpc('set_public_affiliation',{p_org:id,p_public:requested}).abortSignal(AbortSignal.timeout(10000)));result.textContent=value.status==='pending'?'Awaiting review':'Private';msg.textContent='Sharing choice saved.';}

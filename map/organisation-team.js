@@ -61,7 +61,7 @@
       members.push(member);
     }
     return members.concat(remaining.map(row => ({
-      name: row.name, role: row.role, affiliation: 'Self-reported affiliation',
+      name: row.name, role: row.role,
       photoPath: row.photoPath, photoUrl: row.photoUrl, profileUrl: profileLinks.get(key(row.name))
     })));
   }
@@ -96,8 +96,6 @@
         label.append(node('a', member.name, {href: member.profileUrl, rel: 'noopener noreferrer'}));
         if (member.role) label.append(document.createTextNode(' ' + member.role));
       } else label.textContent = [member.name, member.role].filter(Boolean).join(' · ');
-      if (member.affiliation) label.append(node('small', member.affiliation));
-      if (member.sourceUrl) label.append(node('a', 'Source', {href: member.sourceUrl}));
       row.append(label);
       list.append(row);
       showAvatar(row, member);
