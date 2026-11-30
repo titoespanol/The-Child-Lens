@@ -43,3 +43,15 @@ Directory cards now share the map card renderer: linked logo and company name, d
 Save/Remove is available on the company profile using the existing saved-organisation service. The Directory's Saved organisations filter remains available and does not add controls inside its cards. Existing saved IDs and permissions are unchanged. Guest Save opens the existing sign-in flow with a named organisation reference.
 
 Validation: desktop logo and mobile name navigation, mobile layout, guest Save/sign-in entry and the saved-list guest state were checked in the browser. Card checks cover both map and Directory renderers. Mocked account checks verify saved filtering and company-page Save/Remove with the original database ID, without writing live account data. All 184 generated profiles, named-URL checks and all 38 existing website checks pass.
+
+
+## Company profile release — 1 December 2026
+
+- Reorganised all 184 company profiles with a clear identity/description header, section navigation, separate location/details/team/affiliations panels and grouped claim/manage actions.
+- Added explicit affiliation loading, empty and retry states. Links to related organisations use published company-name URLs only.
+- Retained save/remove behaviour, copy-link actions, existing claims pause and management permissions.
+- Public street addresses are limited to hospitals, universities and research centres. Other organisations show city and country only, including structured data.
+- Applied 12 independently checked registered-office records, including the responsible legal organisation and building-level map coordinates. For departments, these use the parent legal organisation’s registered office as requested.
+- Supporting address and coordinate evidence was appended to the existing private SQL audit under `registered-offices-2026-12-01`. No existing database records, IDs, grants or permissions were changed.
+- Registered-office audit is **not complete**: 93 of the 105 eligible institutional listings remain to be verified. Their profiles retain city/country with an explicit confirmation-pending message; existing map coordinates are retained until a registered-office replacement is verified.
+- Verified desktop and phone layouts in Adult Lens and Child Lens; checked populated/empty team and affiliation panels, claim destination, all profile URLs, minimal card layouts, saved organisations and all 38 site metadata checks.

@@ -41,11 +41,20 @@
     return rows;
   }
 
+  const offices = typeof module === 'object' && module.exports ? require('./data/registered-offices.json') : (globalThis.window?.MCHRegisteredOffices || {});
   const display = () => typeof window === 'object' ? window.MCHOrganisationDisplay : null;
   const filterKeys = Object.freeze(['q','type','country','focus','technology','stage','area','group']);
   const multiKeys = Object.freeze(['type','country','focus','technology','stage']);
   const normalise = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  // Street addresses are published only for hospitals, universities and research centres.
+  // Broad institution/health-system labels alone must not reveal a street address.
+  function isInstitutional(org) {
+    return ["Children's hospital", 'Paediatric department', 'Research group', 'Research infrastructure', 'University'].includes(org.type) ||
+      ['research-medicines-discovery-institute-gb', 'research-institute-child-health-ireland'].includes(org.id);
+  }
   function presentation(org) {
+    const office = isInstitutional(org) && offices[org.id];
+    if (office) org = {...org, city: office.city, country: office.country, lat: office.lat, lng: office.lng};
     return org.id === 'seed-1' ? {...org,
       description: "The Child Lens is a Venture Builder and Advisory Firm advancing children’s health through venture building, strategic advice and collaborative initiatives."} : org;
   }
@@ -132,5 +141,5 @@
     return 'mailto:map@thechildlens.com?subject=' + encodeURIComponent(correctionSubject) +
       '&body=' + encodeURIComponent(correctionBody);
   }
-  return Object.freeze({presentation,publicFields,readPublicOrganisations,SUPABASE_URL,SUPABASE_ANON_KEY,filterKeys,multiKeys,fromSearch,toSearch,filterRows,readArea,areaFromBounds,categoryLabel,foundingLabel,correctionLinkLabel,correctionMailto});
+  return Object.freeze({isInstitutional,presentation,publicFields,readPublicOrganisations,SUPABASE_URL,SUPABASE_ANON_KEY,filterKeys,multiKeys,fromSearch,toSearch,filterRows,readArea,areaFromBounds,categoryLabel,foundingLabel,correctionLinkLabel,correctionMailto});
 });
