@@ -110,5 +110,21 @@
     const names = {"Children's hospital":['hospital','hospitals'],Startup:['startup','startups'],Investor:['investor','investors'],hub:['hub / accelerator','hubs / accelerators'],'Innovation hub':['innovation hub','innovation hubs'],Accelerator:['accelerator','accelerators']};
     return (names[type] || ['organisation','organisations'])[count === 1 ? 0 : 1];
   }
-  return Object.freeze({publicFields,readPublicOrganisations,SUPABASE_URL,SUPABASE_ANON_KEY,filterKeys,multiKeys,fromSearch,toSearch,filterRows,readArea,areaFromBounds,categoryLabel,foundingLabel});
+  const correctionLinkLabel = 'Email a correction';
+  function correctionMailto(name, listingUrl) {
+    const correctionSubject = 'Correction for ' + name.replace(/\s+/g, ' ').trim();
+    const correctionBody = [
+      'Hi The Child Lens team,',
+      '',
+      'Could you update this listing?',
+      listingUrl,
+      '',
+      '[What should change? Add a source link if you have one.]',
+      '',
+      'Thanks!'
+    ].join('\r\n');
+    return 'mailto:map@thechildlens.com?subject=' + encodeURIComponent(correctionSubject) +
+      '&body=' + encodeURIComponent(correctionBody);
+  }
+  return Object.freeze({publicFields,readPublicOrganisations,SUPABASE_URL,SUPABASE_ANON_KEY,filterKeys,multiKeys,fromSearch,toSearch,filterRows,readArea,areaFromBounds,categoryLabel,foundingLabel,correctionLinkLabel,correctionMailto});
 });

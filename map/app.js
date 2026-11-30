@@ -1,6 +1,6 @@
 'use strict';
 
-const { SUPABASE_URL, SUPABASE_ANON_KEY, readPublicOrganisations } = window.MCHOrganisationModel;
+const { SUPABASE_URL, SUPABASE_ANON_KEY, readPublicOrganisations, correctionLinkLabel, correctionMailto } = window.MCHOrganisationModel;
 const filterState = window.MCHOrganisationModel.fromSearch(location.search);
 
 const $ = id => document.getElementById(id);
@@ -153,22 +153,10 @@ function appendProfileLink(links, org) {
 }
 
 function suggestListingCorrection(org) {
-  const name = org.name.replace(/[\r\n]+/g, ' ').trim();
-  const subject = encodeURIComponent(`Listing correction for ${name}`);
-  const body = [
-    'Hello The Child Lens team,',
-    '',
-    'I’d like to suggest a correction to this listing.',
-    name,
-    publicListingUrl(org),
-    '',
-    'Suggested correction',
-    '',
-    'Public source (if available)',
-    ''
-  ].join('\r\n');
-  const link = el('a', 'text-link', 'Suggest a correction');
-  link.href = `mailto:map@thechildlens.com?subject=${subject}&body=${encodeURIComponent(body)}`;
+  const url = new URL(publicListingUrl(org));
+  if (url.hostname === 'www.thechildlens.com') url.hostname = 'thechildlens.com';
+  const link = el('a', 'text-link', correctionLinkLabel);
+  link.href = correctionMailto(org.name, url.href);
   return link;
 }
 

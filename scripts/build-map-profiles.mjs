@@ -89,19 +89,6 @@ function render(org) {
     `<dt>${label}</dt><dd>${escape(value)}</dd>`).join('\n');
   const nearby = org.city && org.country ? rows.filter(other => other.id !== org.id &&
     other.city === org.city && other.country === org.country).slice(0, 4) : [];
-  const correctionSubject = 'Correction for ' + org.name.replace(/\s+/g, ' ').trim();
-  const correctionBody = [
-    'Hi The Child Lens team,',
-    '',
-    'Could you update this listing?',
-    url,
-    '',
-    '[What should change? Add a source link if you have one.]',
-    '',
-    'Thanks!'
-  ].join('\r\n');
-  const correction = 'mailto:map@thechildlens.com?subject=' + encodeURIComponent(correctionSubject) +
-    '&body=' + encodeURIComponent(correctionBody);
   const located = Number.isFinite(org.lat) && Number.isFinite(org.lng) && Math.abs(org.lat) <= 90 && Math.abs(org.lng) <= 180;
   return `<!doctype html>
 ${marker}
@@ -132,7 +119,7 @@ ${distinctSource ? link(source, 'Source', 'source_open') : ''}
 </nav>` : ''}
 ${details ? '<dl>' + details + '</dl>' : ''}
 ${review ? '<p class="profile-review">' + review + '</p>' : ''}
-<p class="profile-correction">${link(correction, 'Email a correction')}</p>
+<p class="profile-correction">${link(model.correctionMailto(org.name, url), model.correctionLinkLabel)}</p>
 <section class="profile-team" aria-labelledby="profile-team-title" data-profile-team="${escape(org.id)}" hidden>
 <h2 id="profile-team-title">${link('/map/team.html?org=' + org.id, 'Team')}</h2>
 </section>
