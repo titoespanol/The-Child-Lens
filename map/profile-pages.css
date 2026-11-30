@@ -52,3 +52,11 @@ body.organisation-profile.child-lens {
 .profile-affiliations{margin-top:2rem;border-top:1px solid var(--border-subtle)}
 .profile-affiliations ul{padding-left:1.25rem}
 .profile-affiliations li{padding-block:.35rem}
+
+.profile-heading{display:flex;align-items:center;gap:1rem;margin:1.25rem 0 .5rem}
+.profile-heading h1{margin:0;overflow-wrap:anywhere}
+.profile-heading .organisation-logo{width:64px;height:64px;border:1px solid var(--border-subtle)}
+.profile-management{margin-top:2rem;padding-top:.5rem;border-top:1px solid var(--border-subtle)}
+.profile-actions .profile-copy-link{min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
+.profile-copy-status:empty,.profile-team-status:empty{display:none}
+@media(max-width:600px){.profile-heading{align-items:flex-start}.profile-heading h1{font-size:2rem}.profile-heading .organisation-logo{width:52px;height:52px}}

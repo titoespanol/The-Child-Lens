@@ -180,10 +180,15 @@
 
   const profileTeam = document.querySelector('[data-profile-team]');
   if (profileTeam) {
-    load(profileTeam.dataset.profileTeam).then(({members}) => {
-      if (!members.length) return;
-      profileTeam.querySelector('h2').after(list(members));
+    load(profileTeam.dataset.profileTeam).then(({members, complete}) => {
+      const status = profileTeam.querySelector('.profile-team-status');
+      if (members.length) profileTeam.append(list(members));
+      if (status) status.textContent = complete ? (members.length ? '' : 'No team members listed yet.')
+        : 'Couldn’t load the full team. Refresh to try again.';
       profileTeam.hidden = false;
+    }).catch(() => {
+      const status = profileTeam.querySelector('.profile-team-status');
+      if (status) status.textContent = 'Couldn’t load the team. Refresh to try again.';
     });
   }
 

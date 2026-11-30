@@ -21,7 +21,11 @@ function update(file, content) {
   stale.push(file);
 }
 const measurementVersion = createHash('sha256').update(readFileSync('map/measurement.js')).digest('hex').slice(0, 12);
+const measurementStyleVersion = createHash('sha256').update(readFileSync('map/measurement.css')).digest('hex').slice(0, 12);
+const measurementStylesheet = '/map/measurement.css?v=' + measurementStyleVersion;
 const profileStyleVersion = createHash('sha256').update(readFileSync('map/profile-pages.css')).digest('hex').slice(0, 12);
+const logoScriptVersion = createHash('sha256').update(readFileSync('map/organisation-logos.js')).digest('hex').slice(0, 12);
+const profileScriptVersion = createHash('sha256').update(readFileSync('map/organisation-profile.js')).digest('hex').slice(0, 12);
 const teamScriptVersion = createHash('sha256').update(readFileSync('map/organisation-team.js')).digest('hex').slice(0, 12);
 const teamScript = '/map/organisation-team.js?v=' + teamScriptVersion;
 const measurementScript = '/map/measurement.js?v=' + measurementVersion;
@@ -81,6 +85,7 @@ function render(org) {
       { '@type': 'ListItem', position: 2, name: org.name, item: url }
     ] } };
   const details = [
+    ['Location', [org.address, org.postal_code, org.city, org.country].filter(Boolean).join(', ')],
     ['Stage', org.stage], ['Specialties', org.focus?.join(', ')], ['Technology', org.technology?.join(', ')]
   ].filter(([, value]) => value).map(([label, value]) =>
     `<dt>${label}</dt><dd>${escape(value)}</dd>`).join('\n');
@@ -97,28 +102,37 @@ ${marker}
 <meta property="og:type" content="website"><meta property="og:url" content="${url}">
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}">
 <meta name="twitter:card" content="summary">
-<meta name="referrer" content="strict-origin"><link rel="stylesheet" href="/map/measurement.css?v=20261130-cookies-sitewide">
+<meta name="referrer" content="strict-origin"><link rel="stylesheet" href="${measurementStylesheet}">
 <link rel="icon" href="/map/favicon.svg"><link rel="stylesheet" href="/map/styles.css">
-<link rel="stylesheet" href="/map/brand-system.css?v=20261130-priorities"><link rel="stylesheet" href="/map/profile-pages.css?v=${profileStyleVersion}">
-<script defer src="/map/app-shell.js?v=20261130-priorities"></script><script defer src="/map/organisation-affiliations.js?v=20261130-priorities"></script><script defer src="${teamScript}"></script><script defer src="${measurementScript}"></script>
+<link rel="stylesheet" href="/map/brand-system.css?v=20261130-simple-cards"><link rel="stylesheet" href="/map/profile-pages.css?v=${profileStyleVersion}">
+<script defer src="/map/app-shell.js?v=20261130-priorities"></script><script defer src="/map/organisation-affiliations.js?v=20261130-priorities"></script><script defer src="/map/organisation-logos.js?v=${logoScriptVersion}"></script><script defer src="/map/organisation-profile.js?v=${profileScriptVersion}"></script><script defer src="${teamScript}"></script><script defer src="${measurementScript}"></script>
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 </head><body class="organisation-profile">
 <a class="skip-link" href="#profile">Skip to organisation</a>
 <main class="policy-page" id="profile" tabindex="-1">
 <nav aria-label="Breadcrumb"><a href="/directory/">Directory</a></nav>
-<h1>${escape(org.name)}</h1>
+<div class="profile-heading" data-profile-identity="${escape(org.id)}" data-profile-name="${escape(org.name)}" data-logo-enabled="${org.logo_enabled === true}"><span data-profile-logo></span><h1>${escape(org.name)}</h1></div>
 ${facts.length ? '<p class="profile-facts">' + facts.join(' · ') + '</p>' : ''}
 ${org.description?.trim() ? '<p>' + escape(org.description) + '</p>' : ''}
 ${website || located ? `<nav class="profile-actions" aria-label="Organisation links">
 ${located ? link('/map/?organisation=' + org.id, 'Show on map', 'profile_to_map') : ''}
 ${website ? link(website, 'Website', 'website_open') : ''}
+${httpsUrl(org.linkedin_url) ? link(httpsUrl(org.linkedin_url), 'LinkedIn') : ''}
+<button type="button" class="profile-copy-link">Copy link</button><span class="profile-copy-status" role="status"></span>
 </nav>` : ''}
 ${details ? '<dl>' + details + '</dl>' : ''}
 ${review ? '<p class="profile-review">' + review + '</p>' : ''}
 <section class="profile-affiliations" data-organisation-affiliations="${escape(org.id)}" hidden><h2>Affiliations</h2></section>
-<section class="profile-team" aria-labelledby="profile-team-title" data-profile-team="${escape(org.id)}" hidden>
-<h2 id="profile-team-title">${link('/map/team.html?org=' + org.id, 'Team')}</h2>
+<section class="profile-team" aria-labelledby="profile-team-title" data-profile-team="${escape(org.id)}">
+<h2 id="profile-team-title">Team</h2><p class="profile-team-status" role="status">Loading team…</p>
 </section>
+<section class="profile-management" aria-labelledby="profile-management-title">
+<h2 id="profile-management-title">Your organisation</h2>
+<nav class="profile-actions" aria-label="Manage this organisation">
+${link('/map/team.html?org=' + org.id + '#claimTitle', 'Claim this organisation')}
+${link('/map/organisation-management.html?org=' + org.id, 'Manage listing')}
+${link('/map/organisation-management.html?org=' + org.id + '#organisation-logo-editor', 'Manage logo')}
+</nav></section>
 ${nearby.length ? `<section class="profile-nearby" aria-labelledby="nearby-title">
 <h2 id="nearby-title">Also in ${escape(org.city)}</h2>
 <ul>${nearby.map(other => '<li>' + link(pathFor(other), other.name) +
@@ -157,10 +171,17 @@ for (const file of ['directory/index.html', 'map/directory.html']) {
   update(file, html.replace(region, (_, start, end) => start + cards + end));
 }
 // GitHub Pages caches static assets. Update every entry point when the consent script changes.
-for (const file of ['map/index.html', 'map/directory.html', 'directory/index.html', 'map/cookies.html', 'map/team.html', 'map/organisation-management.html']) {
+function htmlPages(dir = '.') {
+  return readdirSync(dir, {withFileTypes: true}).flatMap(entry => {
+    if (entry.name.startsWith('.') || ['_next', 'assets', 'fonts', 'organisations'].includes(entry.name)) return [];
+    const path = dir + '/' + entry.name;
+    return entry.isDirectory() ? htmlPages(path) : entry.name.endsWith('.html') ? [path] : [];
+  });
+}
+for (const file of htmlPages()) {
   const page = readFileSync(file, 'utf8');
   update(file, page.replace(/src="\/map\/published-profiles\.js(?:\?v=[a-f0-9]+)?"/g,
-    'src="/map/published-profiles.js?v=' + profileIndexVersion + '"').replace(/src="\/map\/measurement\.js(?:\?v=[a-f0-9]+)?"/g, 'src="' + measurementScript + '"'));
+    'src="/map/published-profiles.js?v=' + profileIndexVersion + '"').replace(/src="\/map\/measurement\.js(?:\?v=[a-f0-9]+)?"/g, 'src="' + measurementScript + '"').replace(/href="\/map\/measurement\.css(?:\?v=[^"]+)?"/g, 'href="' + measurementStylesheet + '"'));
 }
 const mapPages = ['/map/', '/map/network.html', '/map/about.html', ...rows.map(pathFor)];
 function sitemap(paths) {

@@ -1,6 +1,7 @@
 'use strict';
 // Logos are organisation branding. No remote third-party logo lookup or member data in public images.
 (() => {
+ const assetBase = new URL('.', document.currentScript.src);
  const base='https://zbhvwduyohpiiksyjqba.supabase.co';
  const key='sb_publishable_P_gC6PJRohYkXn1nMBGC4A_bHKkQmef';
  const valid=id=>/^[A-Za-z0-9_-]{1,160}$/.test(String(id));
@@ -27,7 +28,7 @@
   if(org.id==='seed-1'&&org.name==='The Child Lens'){
    const image=document.createElement('img');image.alt='';image.width=48;image.height=48;
    image.onload=()=>{fallback.hidden=true;};image.onerror=()=>{image.remove();fallback.hidden=false;};
-   image.src='child-lens-map-pin.png';root.append(image);return root;
+   image.src=new URL('child-lens-map-pin.png', assetBase).href;root.append(image);return root;
   }
   // An authorised hosted upload takes precedence over a bundled default.
   const bundled=Object.hasOwn(bundledLogos,String(org.id))?bundledLogos[org.id]:null;
@@ -35,7 +36,7 @@
    const image=document.createElement('img');image.alt='';image.width=48;image.height=48;
    image.onload=()=>{fallback.hidden=true;root.style.backgroundColor=bundled.background;};
    image.onerror=()=>{image.remove();fallback.hidden=false;root.style.backgroundColor='';};
-   image.src=bundled.file;root.append(image);return root;
+   image.src=new URL(bundled.file, assetBase).href;root.append(image);return root;
   }
   if(org.logo_enabled===true&&valid(org.id)){
    fetch(`${base}/storage/v1/object/authenticated/organisation-logos/${encodeURIComponent(org.id)}/logo.png`,{headers:{apikey:key},signal:AbortSignal.timeout(5000),cache:'no-store'})

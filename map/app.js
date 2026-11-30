@@ -176,56 +176,28 @@ function filterByPortfolio(investor) {
 
 function popup(org) {
   const card = el('div', 'map-card-popup');
-
   const topRow = el('div', 'popup-card-header');
-  if(window.MCHOrganisationLogos)topRow.append(window.MCHOrganisationLogos.badge(org));
-  topRow.append(el('h3', 'popup-title', org.name));
-
-  if (org.stage) {
-    topRow.append(el('span', 'stage-badge', org.stage));
-  }
+  const profileUrl = publicListingUrl(org);
+  const logoLink = el('a', 'company-logo-link');
+  logoLink.href = profileUrl;
+  logoLink.setAttribute('aria-label', `Open ${org.name} company page`);
+  logoLink.dataset.usage = 'profile_open';
+  logoLink.append(window.MCHOrganisationLogos?.badge(org) ||
+    el('span', 'logo-fallback', org.name.split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase()));
+  const heading = el('h3', 'popup-title');
+  const nameLink = el('a', 'company-name-link', org.name);
+  nameLink.href = profileUrl;
+  nameLink.dataset.usage = 'profile_open';
+  heading.append(nameLink);
+  topRow.append(logoLink, heading);
   card.append(topRow);
-
-  const metaText = [org.type, org.city, org.country].filter(Boolean).join(' · ');
-  card.append(el('p', 'popup-meta', metaText));
-  appendFoundingYear(card,org);
-  if (org.address) card.append(el('p', 'popup-meta', [org.address, org.postal_code].filter(Boolean).join(', ')));
-
-  if (org.description) {
-    card.append(el('p', 'popup-desc', org.description));
-  }
-
-  const tags = [...(org.focus || []), ...(org.technology || [])];
+  if (org.description) card.append(el('p', 'popup-desc', org.description));
+  const tags = [...new Set([org.stage, ...(org.focus || []), ...(org.technology || [])].filter(Boolean))];
   if (tags.length) {
-    const tagList = el('div', 'popup-tags');
-    [...new Set(tags)].slice(0, 4).forEach(tag => {
-      tagList.append(el('span', 'tag', tag));
-    });
-    card.append(tagList);
+    const list = el('div', 'popup-tags');
+    tags.forEach(tag => list.append(el('span', 'tag', tag)));
+    card.append(list);
   }
-
-  const pBtn = viewPortfolioButton(org);
-  if (pBtn) card.append(pBtn);
-
-  const links = el('div', 'popup-links');
-  appendProfileLink(links, org);
-  const directoryLink = el('a', 'text-link', 'Find in Directory');
-  const listingFilters = shown.some(item => item.id === org.id)
-    ? window.MCHOrganisationModel.toSearch(filterState) : new URLSearchParams();
-  directoryLink.href = ecosystemUrl('directory', listingFilters, org.id);
-  directoryLink.dataset.rememberMap = '';
-  directoryLink.dataset.mapSheetPrimary = '';
-  links.append(directoryLink);
-  appendOrganisationLinks(links, org);
-
-  const workspace = el('a', 'text-link', 'Manage listing');
-  workspace.href = 'organisation-management.html?org=' + encodeURIComponent(org.id);
-  links.append(workspace);
-  if(window.MCHOrganisationLogos)links.append(window.MCHOrganisationLogos.managementLink(org));
-  links.append(shareListing(org));
-  card.append(links);
-
-  if(window.MCHOrganisationTeam)card.append(window.MCHOrganisationTeam.card(org));
   return card;
 }
 

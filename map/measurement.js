@@ -67,11 +67,16 @@
   heading.className = 'measurement-choice-title';
   heading.textContent = 'Cookies';
   const message = document.createElement('p');
-  message.textContent = 'Optional Google Analytics cookies help us understand visits across The Child Lens website. They stay off unless you allow them.';
+  message.textContent = 'Optional cookies help us understand visits across The Child Lens website.';
   const notice = document.createElement('a');
   notice.href = '/map/cookies.html';
-  notice.textContent = 'Cookie details';
-  panel.append(heading, message);
+  notice.textContent = 'Learn about how we use Cookies';
+  const content = document.createElement('div');
+  content.className = 'measurement-choice-content';
+  content.append(heading, message);
+  const actions = document.createElement('div');
+  actions.className = 'measurement-choice-actions';
+  panel.append(content, actions);
   for (const [label, choice] of [['Accept cookies','yes'], ['Reject cookies','no']]) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -83,14 +88,14 @@
       else revoke();
       render(choice);
     });
-    panel.append(button);
+    actions.append(button);
   }
-  panel.append(notice);
+  actions.append(notice);
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
   function render(choice) {
     panel.hidden = !settings && ['yes','no'].includes(choice);
-  status.textContent = choice === 'yes' ? 'Optional analytics cookies are allowed.' : 'Optional analytics cookies are off.';
+  status.textContent = choice === 'yes' ? 'Optional cookies are allowed.' : 'Optional cookies are off.';
   }
   if (settings) {
     document.getElementById('measurement-settings').append(status, panel);

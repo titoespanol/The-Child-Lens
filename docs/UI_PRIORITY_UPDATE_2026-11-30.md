@@ -11,3 +11,13 @@ The TCL marker uses the existing original logo artwork on white. Collision spaci
 Map/Directory controls now have explicit matching background and label colours for inactive hover and active hover. Reduced motion is respected. Malformed existing consent script and stylesheet tags were repaired.
 
 Validation: 184 regenerated company pages pass the generator consistency check. Pin-layout regression checks cover collisions and viewport edges, filter compatibility, preserved original data, profile footer placement and structured metadata. All 38 existing website checks pass. Browser checks covered Barcelona clusters, the mobile TCL card, map-to-directory filters, an expanded directory card, Adult Lens/Child Lens, and the ABPI Taskforce relationship on its company page.
+
+## Cookie banner and map card follow-up
+
+The shared cookie banner says “Optional cookies help us understand visits across The Child Lens website.” Its dark information link reads “Learn about how we use Cookies”. The message is above the controls; Accept and Reject remain together, with the information link below on phones. Consent behaviour is unchanged. Both consent assets now use content-based versions across all public entry points, including regenerated profiles.
+
+Map cards now contain only linked company logo and name, description and all specialty/technology/stage tags. Both identity links open the company profile. The mobile sheet follows the same content rule and retains its close and resize controls. Company profiles include their logo, location, team, website, copy-link action, affiliations and claim/management entry points. Bundled logo paths work on nested profile URLs. Team empty/error states remain visible.
+
+Existing limits: the public dataset supplies city/country, with no street-address fields exposed to this client; database access has not been expanded. The claim entry point retains the existing paused work-email verification flow.
+
+Validation: desktop logo click and mobile name click open the company page. Mobile cards omit metadata/actions/team, while the company page renders branding and details. Cookie controls align and Reject dismisses the banner. Map-card regression checks verify both identity links, all tags, and the absence of extra actions or team loads.

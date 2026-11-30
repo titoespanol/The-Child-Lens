@@ -27,10 +27,9 @@
   button('×', 'Close organisation card', () => close(true));
   header.style.touchAction = 'none';
   header.append(heading, actions);
-  const meta = node('p', 'sheet-meta');
   const body = node('div', 'sheet-body'); body.id = 'organisationSheetContent';
   handle.setAttribute('aria-controls', body.id);
-  sheet.append(handle, header, meta, body); root.append(sheet);
+  sheet.append(handle, header, body); root.append(sheet);
   let pendingFrame;
   function notify() {
     cancelAnimationFrame(pendingFrame);
@@ -65,7 +64,7 @@
     if (next) { event.preventDefault(); setState(next); }
   });
   function startDrag(event) {
-    if (event.target?.closest?.('.sheet-actions')) return;
+    if (event.target?.closest?.('a, button')) return;
     if (event.button !== 0) return;
     delete handle.dataset.dragged;
     drag = { y: event.clientY, height: sheet.getBoundingClientRect().height, moved: false, id: event.pointerId };
@@ -113,15 +112,13 @@
       if (!mobile.matches) return false;
       const wasOpen = active;
       callbacks = options; active = true;
-      heading.textContent = org.name;
-      header.querySelector?.('.organisation-logo')?.remove();
-      if(window.MCHOrganisationLogos)header.prepend(window.MCHOrganisationLogos.badge(org));
-      meta.textContent = [org.type, org.city, org.country, org.stage].filter(Boolean).join(' · ');
+      const nameLink = content.querySelector('.company-name-link');
+      heading.replaceChildren(nameLink || document.createTextNode(org.name));
+      header.querySelector('.company-logo-link')?.remove();
+      const logoLink = content.querySelector('.company-logo-link');
+      if (logoLink) header.prepend(logoLink);
       content.querySelector('.popup-card-header')?.remove();
-      content.querySelector('.popup-meta')?.remove();
-      const primary = node('div', 'sheet-primary-links');
-      primary.append(...content.querySelectorAll('[data-map-sheet-primary]'));
-      body.replaceChildren(primary, content); body.scrollTop = 0;
+      body.replaceChildren(content); body.scrollTop = 0;
       sheet.hidden = false; root.classList.add('has-organisation-sheet');
       setState(wasOpen ? state : 'detail');
       if (options.focus) heading.focus({ preventScroll: true });
