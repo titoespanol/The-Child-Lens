@@ -70,15 +70,7 @@ VP Pediatric Clinical Development, ICON. Leads ICON's global pediatric center of
 
 AI & Digital Products. Designs and develops digital health products, from early concept to scalable product.
 
-## Brand & Design Resources
-
-### Brand Book
-
-The Child Lens Brand Book defines the complete brand identity: philosophy ("Learn More, Scroll Less"), design principles (clarity, calm, safety, agency, evidence), audience framework (children vs. caregivers), tone matrix, reading-level guidelines, naming conventions, copy guidelines, neurodiversity considerations, and the Learn Better Loop methodology.
-
-Available at: https://thechildlens.com/brand-book/
-
-### Design System
+## Design System
 
 The Design System provides the full component library: typography scale (Lenia Sans, weights 300–700), colour palettes with semantic tokens, spacing scale, elevation system, interactive components (buttons, cards, tabs, dropdowns, story navigation, scroll-snap viewers), accessibility features (reduce-motion, high-contrast, font-size controls), and responsive breakpoints.
 
@@ -116,7 +108,6 @@ For academic or structured citations:
 - [Homepage](https://thechildlens.com/)
 - [Children’s health organisation directory](https://thechildlens.com/directory/): Public profiles in the Mapping Children’s Health project, with organisation details and available source links.
 - [About Us](https://thechildlens.com/about/)
-- [Brand Book](https://thechildlens.com/brand-book/)
 - [Design System](https://thechildlens.com/design-system/)
 - [llms.txt](https://thechildlens.com/llms.txt)
 - [LinkedIn](https://www.linkedin.com/company/the-child-lens)

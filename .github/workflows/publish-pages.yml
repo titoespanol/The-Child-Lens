@@ -50,6 +50,7 @@ jobs:
           node scripts/refresh-map-organisations.mjs
           node scripts/build-map-profiles.mjs
           node scripts/build-map-profiles.mjs --check
+          rm -rf brand-book
           rm -rf .github scripts
       - name: Upload the website
         if: steps.source.outputs.workflow_source == 'true'

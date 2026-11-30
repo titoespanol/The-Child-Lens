@@ -173,7 +173,7 @@ function sitemap(paths) {
     paths.map(path => '  <url><loc>' + site + path + '</loc></url>').join('\n') + '\n</urlset>\n';
 }
 update('map/sitemap.xml', sitemap(mapPages));
-update('sitemap.xml', sitemap(['/', '/about/', '/directory/', '/brand-book/', '/design-system/', ...mapPages]));
+update('sitemap.xml', sitemap(['/', '/about/', '/directory/', '/design-system/', ...mapPages]));
 if (stale.length) {
   console.error(`Profile release files are out of date (${stale.length}): ${stale.slice(0, 8).join(', ')}`);
   process.exitCode = 1;

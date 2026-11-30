@@ -159,10 +159,10 @@ async function checkLlmsFullTxt() {
     return true;
   });
 
-  await check('Contains Brand Book and Design System links', async () => {
+  await check('Contains the Design System link without exposing the Brand Book', async () => {
     const hasBB = text.includes('https://thechildlens.com/brand-book/');
     const hasDS = text.includes('https://thechildlens.com/design-system/');
-    if (!hasBB) return 'Missing Brand Book link';
+    if (hasBB) return 'Brand Book link is still public';
     if (!hasDS) return 'Missing Design System link';
     return true;
   });
