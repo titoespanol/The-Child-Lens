@@ -25,4 +25,9 @@ for (const org of rows) {
   assert(html.includes('rel="canonical"'));
   assert(html.includes('application/ld+json'));
 }
+for (const page of ['directory/index.html','map/directory.html']) {
+  const html = fs.readFileSync(new URL('../'+page, 'file://' + __filename),'utf8');
+  assert(!html.includes('Suggest a correction'));
+  assert(html.indexOf('Email a correction') > html.indexOf('<footer class="site-footer"'));
+}
 console.log('PASS: pin clearance and bounds, filter compatibility, preserved data and all profile pages');
