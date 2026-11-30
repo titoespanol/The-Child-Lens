@@ -94,7 +94,7 @@ function appendOrganisationLinks(links, org) {
 
 function publicListingUrl(org) {
   if (window.MCHPublishedProfiles?.has(org.id)) {
-    return new URL('/map/organisations/' + encodeURIComponent(org.id) + '/', location.origin).href;
+    return new URL(window.MCHProfilePaths?.[org.id] || '/map/organisations/' + encodeURIComponent(org.id) + '/', location.origin).href;
   }
   const mainSite = ['thechildlens.com', 'www.thechildlens.com'].includes(location.hostname);
   const url = new URL(mainSite ? 'https://thechildlens.com/directory/' : 'directory.html', document.baseURI);

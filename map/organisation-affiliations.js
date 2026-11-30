@@ -27,7 +27,7 @@
       const published = typeof row.target_org_id === 'string' && /^[a-z0-9][a-z0-9_-]*$/.test(row.target_org_id);
       const label = document.createElement(published ? 'a' : 'span');
       label.textContent = row.target_name;
-      if (published) label.href = '/map/organisations/' + encodeURIComponent(row.target_org_id) + '/';
+      if (published) label.href = window.MCHProfilePaths?.[row.target_org_id] || '/map/organisations/' + encodeURIComponent(row.target_org_id) + '/';
       item.append(label);
       list.append(item);
     }

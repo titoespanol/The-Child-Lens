@@ -43,7 +43,39 @@ rows.sort((a, b) => a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.i
 const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[ch]);
-const pathFor = org => '/' + folder + '/' + org.id + '/';
+// Keep public addresses independent of internal import IDs and stable on later refreshes.
+let slugs = {};
+try { slugs = JSON.parse(readFileSync('map/profile-slugs.json', 'utf8')); }
+catch (error) { if (error.code !== 'ENOENT') throw error; }
+const reserved = new Set(ids);
+for (const slug of Object.values(slugs)) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || reserved.has(slug)) {
+    throw new Error('Invalid or duplicate company address: ' + slug);
+  }
+  reserved.add(slug);
+}
+function slugify(value) {
+  return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+for (const org of rows) {
+  if (slugs[org.id]) continue;
+  const base = slugify(org.name);
+  if (!base) throw new Error('Missing company name for address: ' + org.id);
+  const candidates = [base, slugify(base + '-' + org.city), slugify(base + '-' + org.city + '-' + org.country)];
+  let slug = candidates.find(value => !reserved.has(value));
+  for (let suffix = 2; !slug; suffix++) if (!reserved.has(base + '-' + suffix)) slug = base + '-' + suffix;
+  slugs[org.id] = slug;
+  reserved.add(slug);
+}
+slugs = Object.fromEntries(Object.entries(slugs).sort(([a], [b]) => a.localeCompare(b)));
+update('map/profile-slugs.json', JSON.stringify(slugs, null, 2) + '\n');
+const pathFor = org => '/' + folder + '/' + slugs[org.id] + '/';
+const paths = Object.fromEntries(rows.map(org => [org.id, pathFor(org)]));
+const profileIndex = 'window.MCHPublishedProfiles = new Set(' + JSON.stringify([...ids].sort(), null, 2) + ');\n' +
+  'window.MCHProfilePaths = Object.freeze(' + JSON.stringify(paths, null, 2) + ');\n';
+const profileIndexVersion = createHash('sha256').update(profileIndex).digest('hex').slice(0, 12);
+update('map/published-profiles.js', profileIndex);
 function httpsUrl(value) {
   try {
     const url = new URL(value);
@@ -105,7 +137,7 @@ ${marker}
 <meta name="referrer" content="strict-origin"><link rel="stylesheet" href="${measurementStylesheet}">
 <link rel="icon" href="/map/favicon.svg"><link rel="stylesheet" href="/map/styles.css">
 <link rel="stylesheet" href="/map/brand-system.css?v=20261130-simple-cards"><link rel="stylesheet" href="/map/profile-pages.css?v=${profileStyleVersion}">
-<script defer src="/map/app-shell.js?v=20261130-priorities"></script><script defer src="/map/organisation-affiliations.js?v=20261130-priorities"></script><script defer src="/map/organisation-logos.js?v=${logoScriptVersion}"></script><script defer src="/map/organisation-profile.js?v=${profileScriptVersion}"></script><script defer src="${teamScript}"></script><script defer src="${measurementScript}"></script>
+<script defer src="/map/published-profiles.js?v=${profileIndexVersion}"></script><script defer src="/map/app-shell.js?v=20261130-priorities"></script><script defer src="/map/organisation-affiliations.js?v=20261130-company-names"></script><script defer src="/map/organisation-logos.js?v=${logoScriptVersion}"></script><script defer src="/map/organisation-profile.js?v=${profileScriptVersion}"></script><script defer src="${teamScript}"></script><script defer src="${measurementScript}"></script>
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 </head><body class="organisation-profile">
 <a class="skip-link" href="#profile">Skip to organisation</a>
@@ -143,13 +175,29 @@ ${nearby.length ? `<section class="profile-nearby" aria-labelledby="nearby-title
 </body></html>\n`;
 }
 
-for (const org of rows) {
-  if (!check) mkdirSync(folder + '/' + org.id, { recursive: true });
-  update(folder + '/' + org.id + '/index.html', render(org));
+function legacyRedirect(org) {
+  const path = pathFor(org);
+  return `<!doctype html>
+${marker}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escape(org.name)} | The Child Lens</title><link rel="canonical" href="${site + path}">
+<meta http-equiv="refresh" content="0;url=${path}">
+<script>location.replace(${JSON.stringify(path)} + location.search + location.hash)</script>
+</head><body><p><a href="${path}">Continue to ${escape(org.name)}</a></p></body></html>\n`;
 }
+for (const org of rows) {
+  const canonicalFolder = folder + '/' + slugs[org.id];
+  if (!check) {
+    mkdirSync(canonicalFolder, { recursive: true });
+    mkdirSync(folder + '/' + org.id, { recursive: true });
+  }
+  update(canonicalFolder + '/index.html', render(org));
+  update(folder + '/' + org.id + '/index.html', legacyRedirect(org));
+}
+const publishedFolders = new Set([...ids, ...rows.map(org => slugs[org.id])]);
 // Remove only pages written by this generator after a public listing is withdrawn.
 for (const entry of readdirSync(folder, {withFileTypes: true})) {
-  if (!entry.isDirectory() || ids.has(entry.name)) continue;
+  if (!entry.isDirectory() || publishedFolders.has(entry.name)) continue;
   const dir = folder + '/' + entry.name;
   if (readdirSync(dir).join() !== 'index.html' || !readFileSync(dir + '/index.html','utf8').includes(marker)) continue;
   if (check) stale.push(dir + '/index.html');
@@ -158,9 +206,6 @@ for (const entry of readdirSync(folder, {withFileTypes: true})) {
     rmdirSync(dir);
   }
 }
-const profileIndex = 'window.MCHPublishedProfiles = new Set(' + JSON.stringify([...ids].sort(), null, 2) + ');\n';
-update('map/published-profiles.js', profileIndex);
-const profileIndexVersion = createHash('sha256').update(profileIndex).digest('hex').slice(0, 12);
 const cards = rows.map(org => {
   return `<article class="card"><h2>${link(pathFor(org), org.name)}</h2><p>${escape([org.type, org.city, org.country].filter(Boolean).join(' · '))}</p><p>${escape(org.description)}</p></article>`;
 }).join('\n');

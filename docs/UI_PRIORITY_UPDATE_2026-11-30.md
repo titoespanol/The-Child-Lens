@@ -21,3 +21,9 @@ Map cards now contain only linked company logo and name, description and all spe
 Existing limits: the public dataset supplies city/country, with no street-address fields exposed to this client; database access has not been expanded. The claim entry point retains the existing paused work-email verification flow.
 
 Validation: desktop logo click and mobile name click open the company page. Mobile cards omit metadata/actions/team, while the company page renders branding and details. Cookie controls align and Reject dismisses the banner. Map-card regression checks verify both identity links, all tags, and the absence of extra actions or team loads.
+
+## Company-name page addresses
+
+Company profiles use name-based addresses instead of import IDs such as kidsx-25. Riley Hospital for Children is now /map/organisations/riley-hospital-for-children/. The profile-slugs registry preserves assigned addresses across refreshes and disambiguates duplicate names. Internal database IDs and all organisation relationships remain unchanged.
+
+All 184 legacy addresses remain as redirects, preserving query strings and fragments in browsers. Map cards, directory pages, affiliation links, team return links, share URLs, canonical metadata and sitemaps use the named addresses. Regression checks cover unique addresses, all canonical pages, all legacy redirects and sitemap entries. Browser checks verified the Riley legacy redirect and the map-card-to-company round trip.

@@ -27,7 +27,7 @@
   document.title = title;
   const published = window.MCHPublishedProfiles?.has(id);
   const back = $('backOrganisation');
-  back.href = published ? '/map/organisations/' + encodeURIComponent(id) + '/' : '/directory/?organisation=' + encodeURIComponent(id);
+  back.href = published ? (window.MCHProfilePaths?.[id] || '/map/organisations/' + encodeURIComponent(id) + '/') : '/directory/?organisation=' + encodeURIComponent(id);
   back.textContent = published ? 'Organisation profile' : 'Find in Directory';
   $('teamBack').hidden = false;
   notice.closest('section').hidden = false;

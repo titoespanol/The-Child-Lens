@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const {offset} = require('../map/pin-layout.js');
 const model = require('../map/organisation-model.js');
 const rows = require('../map/data/organisations.json');
+const slugs = require('../map/profile-slugs.json');
 for (const point of [{x:195,y:340},{x:24,y:24},{x:366,y:556}]) {
   const obstacles = [{...point,radius:22}, {x:195,y:292,radius:22}];
   const [dx,dy] = offset(point,obstacles,390,580);
@@ -18,7 +19,7 @@ assert.equal(model.presentation(tcl).type,tcl.type); // Existing filters keep wo
 assert.equal(tcl.founding_year,2025);
 assert.ok(tcl.sourceUrl);
 for (const org of rows) {
-  const html = fs.readFileSync(new URL('../map/organisations/'+org.id+'/index.html', 'file://' + __filename),'utf8');
+  const html = fs.readFileSync(new URL('../map/organisations/'+slugs[org.id]+'/index.html', 'file://' + __filename),'utf8');
   assert(!html.includes('data-usage="source_open"'));
   assert(!html.includes('"citation":'));
   assert(html.indexOf('Email a correction') > html.indexOf('<footer'));
