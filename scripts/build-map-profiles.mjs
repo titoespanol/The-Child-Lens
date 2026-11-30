@@ -100,7 +100,7 @@ ${marker}
 <meta property="og:type" content="website"><meta property="og:url" content="${url}">
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}">
 <meta name="twitter:card" content="summary">
-<meta name="referrer" content="strict-origin"><link rel="stylesheet" href="/map/measurement.css">
+<meta name="referrer" content="strict-origin"><link rel="stylesheet" href="/map/measurement.css?v=20261130-cookies-sitewide">
 <link rel="icon" href="/map/favicon.svg"><link rel="stylesheet" href="/map/styles.css">
 <link rel="stylesheet" href="/map/brand-system.css"><link rel="stylesheet" href="/map/profile-pages.css?v=${profileStyleVersion}">
 <script defer src="/map/app-shell.js"></script><script defer src="${teamScript}"></script><script defer src="${measurementScript}"></script>

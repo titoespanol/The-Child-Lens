@@ -1,15 +1,15 @@
 'use strict';
 (() => {
   const gaId = 'G-QLRVCZBDF1';
-  const key = 'mch-optional-measurement-v1-' + gaId;
+  const key = 'mch-optional-measurement-v2-' + gaId;
   const profile = /^\/map\/organisations\/[a-z0-9_-]+\/$/.test(location.pathname);
   const settings = location.pathname === '/map/cookies.html';
   const discovery = ['/map/', '/map/index.html', '/directory', '/directory/', '/map/directory.html'].includes(location.pathname);
+  const sitePages = new Set(['/','/index.html','/about/','/about/index.html','/design-system/','/design-system/index.html',
+    '/map/about.html','/map/accessibility.html','/map/terms.html','/map/privacy.html','/map/contribute.html']);
   if (!['thechildlens.com', 'www.thechildlens.com'].includes(location.hostname)) return;
-  if (!profile && !settings && !discovery) return;
-  const publicParams = new Set(['organisation','q','country','focus','technology','stage','type','area','group']);
-  if (location.hash || [...new URLSearchParams(location.search).keys()].some(k => !publicParams.has(k))) return;
-  const canonical = document.querySelector('link[rel="canonical"]')?.href;
+  if (!profile && !settings && !discovery && !sitePages.has(location.pathname)) return;
+  const canonical = location.origin + location.pathname;
   function readChoice() {
     try { return localStorage.getItem(key); } catch { return null; }
   }
@@ -62,14 +62,17 @@
   }
   const panel = document.createElement('section');
   panel.className = 'measurement-choice';
-  panel.setAttribute('aria-label', 'Optional analytics');
+  panel.setAttribute('aria-label', 'Cookie choices');
+  const heading = document.createElement('strong');
+  heading.className = 'measurement-choice-title';
+  heading.textContent = 'Cookies';
   const message = document.createElement('p');
-  message.textContent = 'Allow Google Analytics to measure visits and interactions on the map, directory and organisation profiles?';
+  message.textContent = 'Optional Google Analytics cookies help us understand visits across The Child Lens website. They stay off unless you allow them.';
   const notice = document.createElement('a');
   notice.href = '/map/cookies.html';
-  notice.textContent = 'Cookie settings';
-  panel.append(message);
-  for (const [label, choice] of [['Allow analytics','yes'], ['Decline analytics','no']]) {
+  notice.textContent = 'Cookie details';
+  panel.append(heading, message);
+  for (const [label, choice] of [['Accept cookies','yes'], ['Reject cookies','no']]) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
@@ -87,7 +90,7 @@
   status.setAttribute('role', 'status');
   function render(choice) {
     panel.hidden = !settings && ['yes','no'].includes(choice);
-    status.textContent = choice === 'yes' ? 'Optional analytics are allowed.' : 'Optional analytics are off.';
+  status.textContent = choice === 'yes' ? 'Optional analytics cookies are allowed.' : 'Optional analytics cookies are off.';
   }
   if (settings) {
     document.getElementById('measurement-settings').append(status, panel);
