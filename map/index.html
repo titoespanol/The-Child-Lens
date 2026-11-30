@@ -38,7 +38,7 @@
   <nav aria-label="Main navigation">
     <div class="ecosystem-switch" role="group" aria-label="Explore by map or directory">
     <a href="./" data-ecosystem-view="map" aria-current="page">Map</a>
-    <a href="directory.html" data-ecosystem-view="directory">Directory</a>
+    <a href="/directory/" data-ecosystem-view="directory">Directory</a>
     </div>
     <button type="button" id="authBtn" class="btn-secondary">My account</button>
     <a id="updatesBtn" href="/map/?updates=1" aria-haspopup="dialog">Get email updates</a>
@@ -59,7 +59,7 @@
       </div>
       <div id="mapAreaResults" class="map-area-results" hidden>
         <p id="mapAreaCount" role="status"></p>
-        <a href="directory.html" data-ecosystem-view="directory">View in Directory</a>
+        <a href="/directory/" data-ecosystem-view="directory">View in Directory</a>
         <button id="clearMapArea" type="button">Clear area</button>
       </div>
       <button id="mapHelpPrompt" class="btn-secondary" type="button" aria-haspopup="dialog" hidden>How to explore</button>
@@ -67,7 +67,7 @@
 
     <div class="map-tools">
       <button id="fitMap" class="btn-secondary" type="button" disabled hidden>Fit map to results</button>
-      <a id="filteredDirectory" class="map-directory-link" href="directory.html" data-ecosystem-view="directory" hidden></a>
+      <a id="filteredDirectory" class="map-directory-link" href="/directory/" data-ecosystem-view="directory" hidden></a>
     </div>
 
     <!-- Map Colour Key / Legend -->
@@ -101,13 +101,13 @@
 
     <div id="mapFilterResults" class="map-filter-results" hidden>
       <p id="mapFilterResultText">Loading organisations…</p>
-      <a id="mapFilterDirectory" class="text-link" href="directory.html" data-ecosystem-view="directory" hidden>View in Directory</a>
+      <a id="mapFilterDirectory" class="text-link" href="/directory/" data-ecosystem-view="directory" hidden>View in Directory</a>
     </div>
     <div class="sr-only" id="mapNote" role="status"></div>
     <div class="map-fallback" id="mapFallback" hidden>
       <div>
         <p role="status">The map is unavailable right now.</p>
-        <a class="btn-primary" href="directory.html" data-ecosystem-view="directory">Open the directory</a>
+        <a class="btn-primary" href="/directory/" data-ecosystem-view="directory">Open the directory</a>
       </div>
     </div>
   </main>
@@ -139,7 +139,7 @@
   <p>Pins show approximate locations.</p>
   <div class="map-help-actions">
     <button id="mapHelpSearch" type="button" class="btn-primary">Search organisations</button>
-    <a class="btn-secondary" href="directory.html" data-ecosystem-view="directory">Browse the Directory</a>
+    <a class="btn-secondary" href="/directory/" data-ecosystem-view="directory">Browse the Directory</a>
   </div>
 </dialog>
 <!-- Profile interface is rendered with DOM APIs by profiles.js. -->
