@@ -2,7 +2,6 @@
 body > .measurement-choice { position:fixed; z-index:10000; bottom:max(.75rem,env(safe-area-inset-bottom)); left:.75rem; right:.75rem; margin:auto; width:fit-content; max-width:min(42rem,calc(100% - 1.5rem)); box-shadow:0 .25rem 1.5rem #051d2322; }
 .measurement-choice-title { color:#9c4a79; font:600 .9rem/1.3 "Helvetica Neue",Arial,sans-serif; }
 .measurement-choice p { flex:1 1 22rem; margin:0; font: .9375rem/1.4 "Helvetica Neue",Arial,sans-serif; }
-.measurement-choice button { min-height:44px; border:1px solid #051d23; border-radius:2rem; padding:.5rem .9rem; background:transparent; color:#051d23; cursor:pointer; font:500 .9rem/1.2 "Helvetica Neue",Arial,sans-serif; }
-.measurement-choice button:first-of-type { border-color:#9c4a79; background:#9c4a79; color:#fff; }
+.measurement-choice button { min-height:44px; border:1px solid #051d23; border-radius:2rem; padding:.5rem .9rem; background:#051d23; color:#fff; cursor:pointer; font:500 .9rem/1.2 "Helvetica Neue",Arial,sans-serif; }
 .measurement-choice button:focus-visible,.measurement-choice a:focus-visible { outline:3px solid #9c4a79; outline-offset:2px; }
 .measurement-choice a { color:#9c4a79; font:500 .9rem/1.3 "Helvetica Neue",Arial,sans-serif; }
