@@ -619,3 +619,12 @@ body>header.ecosystem-header .ecosystem-switch a[aria-current="page"]:hover{back
 .map-card-popup .tag{font-size:12px}
 .map-card-popup .popup-title{padding-right:12px}
 @media(max-width:840px){.sheet-header .company-logo-link{margin-top:4px}.sheet-title .company-name-link{display:block}.sheet-body .popup-desc{margin-top:10px}}
+
+/* Directory previews use the same content and links as map previews. */
+body.directory-page .directory-card .entry-top{display:flex;align-items:center;gap:12px;margin:0}
+body.directory-page .directory-card .name{margin:0;font-size:19px;line-height:1.35;overflow-wrap:anywhere}
+body.directory-page .directory-card .desc{font-size:16px;line-height:1.55;margin:14px 0}
+body.directory-page .directory-card .tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+body.directory-page .directory-card .tags .tag{font-size:12px;cursor:default}
+
+.company-logo-link,.company-logo-link:hover,.company-logo-link:visited{text-decoration:none}

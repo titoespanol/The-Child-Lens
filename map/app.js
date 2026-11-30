@@ -174,9 +174,10 @@ function filterByPortfolio(investor) {
   fitResults();
 }
 
-function popup(org) {
-  const card = el('div', 'map-card-popup');
-  const topRow = el('div', 'popup-card-header');
+function companyCard(org, directory = false) {
+  const card = el(directory ? 'article' : 'div', directory ? 'entry directory-card' : 'map-card-popup');
+  if (directory) card.setAttribute('aria-label', org.name);
+  const topRow = el('div', directory ? 'entry-top' : 'popup-card-header');
   const profileUrl = publicListingUrl(org);
   const logoLink = el('a', 'company-logo-link');
   logoLink.href = profileUrl;
@@ -184,22 +185,24 @@ function popup(org) {
   logoLink.dataset.usage = 'profile_open';
   logoLink.append(window.MCHOrganisationLogos?.badge(org) ||
     el('span', 'logo-fallback', org.name.split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase()));
-  const heading = el('h3', 'popup-title');
+  const heading = el(directory ? 'h2' : 'h3', directory ? 'name' : 'popup-title');
   const nameLink = el('a', 'company-name-link', org.name);
   nameLink.href = profileUrl;
   nameLink.dataset.usage = 'profile_open';
   heading.append(nameLink);
   topRow.append(logoLink, heading);
   card.append(topRow);
-  if (org.description) card.append(el('p', 'popup-desc', org.description));
+  if (org.description) card.append(el('p', directory ? 'desc' : 'popup-desc', org.description));
   const tags = [...new Set([org.stage, ...(org.focus || []), ...(org.technology || [])].filter(Boolean))];
   if (tags.length) {
-    const list = el('div', 'popup-tags');
+    const list = el('div', directory ? 'tags' : 'popup-tags');
     tags.forEach(tag => list.append(el('span', 'tag', tag)));
     card.append(list);
   }
   return card;
 }
+
+function popup(org) { return companyCard(org); }
 
 let selectedMapOrganisation = null;
 let previousClusterView;
@@ -584,10 +587,9 @@ function render(preserveExpanded = false) {
     updateMarkers();
     return;
   }
-  const expanded = preserveExpanded
-    ? new Set([...root.querySelectorAll('details.entry[open]')].map(card => card.id))
-    : new Set();
-  const focusedId = preserveExpanded ? document.activeElement?.closest('details.entry')?.id : null;
+  const focusedCard = preserveExpanded ? document.activeElement?.closest('.entry') : null;
+  const focusedId = focusedCard?.id;
+  const focusedLink = document.activeElement?.classList.contains('company-logo-link') ? '.company-logo-link' : '.company-name-link';
   root.replaceChildren();
 
   const resultContext = $('count');
@@ -612,94 +614,10 @@ function render(preserveExpanded = false) {
   }
 
   shown.forEach(org => {
-    const card = el('details', 'entry');
+    const card = companyCard(org, true);
     card.id = 'card-' + org.id;
-    card.open = expanded.has(card.id);
-
-    const summary = el('summary', 'entry-summary');
-    const body = el('div', 'entry-body');
-    const head = el('div', 'entry-top');
-    head.append(
-      window.MCHOrganisationLogos?.badge(org) || el('span', 'logo-fallback', org.name.split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase()),
-      el('h2', 'name', org.name)
-    );
-
-    if (org.stage) {
-      head.append(el('span', 'stage-badge', org.stage));
-    }
-
-    head.firstChild.setAttribute('aria-hidden', 'true');
-    card.append(summary, body);
-    summary.append(head, el('p', 'meta', [org.type, org.city, org.country].filter(Boolean).join(' · ')));
-    appendFoundingYear(summary,org);
-    const affordance = el('span', 'entry-disclosure-label');
-    affordance.setAttribute('aria-hidden', 'true');
-    summary.append(affordance);
-
-    if (org.address) body.append(el('p', 'meta', [org.address, org.postal_code].filter(Boolean).join(', ')));
-    if (org.description) body.append(el('p', 'desc', org.description));
-
-    const tags = [...(org.focus || []), ...(org.technology || [])];
-    if (tags.length) {
-      const list = el('div', 'tags');
-      [...new Set(tags)].forEach(tag => {
-        const badge = el('button', 'tag', tag);
-        badge.type = 'button';
-        badge.title = 'Filter by ' + tag;
-        badge.addEventListener('click', e => {
-          e.stopPropagation();
-          activeRelation = null;
-          if ($('focus') && [...$('focus').options].some(opt => opt.value === tag)) {
-            if ($('focus').multiple) [...$('focus').options].find(opt=>opt.value===tag).selected=true; else $('focus').value = tag;
-          } else if ($('technology') && [...$('technology').options].some(opt => opt.value === tag)) {
-            if ($('technology').multiple) [...$('technology').options].find(opt=>opt.value===tag).selected=true; else $('technology').value = tag;
-          } else if ($('search')) {
-            $('search').value = tag;
-          }
-          filter();
-          if ($('directory')) $('directory').scrollIntoView({ behavior: 'smooth' });
-        });
-        list.append(badge);
-      });
-      body.append(list);
-    }
-
-    if (org.verification && !/^verified$/i.test(org.verification)) {
-      const review = org.verification === 'Needs review (location pin missing)' ? 'Map location still to be confirmed.'
-        : org.verification === 'Needs review (incomplete record)' ? 'Some details still need checking.'
-        : 'Listing needs review.';
-      body.append(el('p', 'verification', review));
-    }
-
-    const pBtn = viewPortfolioButton(org);
-    if (pBtn) body.append(pBtn);
-
-    const links = el('div', 'card-links');
-    appendProfileLink(links, org);
-    appendOrganisationLinks(links, org);
-
-    if (located(org)) {
-      if (map) {
-        const button = el('button', 'map-link', 'Show on map');
-        button.addEventListener('click', () => show(org, false));
-        links.append(button);
-      } else {
-        const mapLink = el('a', 'text-link', 'Show on map');
-        mapLink.href = ecosystemUrl('map', window.MCHOrganisationModel.toSearch(filterState), org.id);
-        links.append(mapLink);
-      }
-    }
-
-    if(window.MCHOrganisationTeam)body.append(window.MCHOrganisationTeam.card(org, card));
-    const workspace = el('a', 'text-link', 'Manage listing');
-    workspace.href = 'organisation-management.html?org=' + encodeURIComponent(window.MCHOrganisationDisplay.reference(org.id));
-    links.append(workspace);
-    if(window.MCHOrganisationLogos)links.append(window.MCHOrganisationLogos.managementLink(org));
-
-    links.append(shareListing(org));
-    body.append(links);
     root.append(card);
-    if (card.id === focusedId) summary.focus({preventScroll: true});
+    if (card.id === focusedId) card.querySelector(focusedLink)?.focus({preventScroll: true});
   });
 
   updateMarkers();
@@ -912,7 +830,7 @@ function applyOrganisationData(data, source) {
 
   const params = new URLSearchParams(location.search);
   const linkedOrganisation = params.get('organisation') && window.MCHOrganisationDisplay.idFor(params.get('organisation'));
-  const wasOpen = linkedOrganisation && $('card-' + linkedOrganisation)?.open;
+  const wasOpen = linkedOrganisation && Boolean($('card-' + linkedOrganisation));
   const organisation = linkedOrganisation && all.find(org => String(org.id) === linkedOrganisation);
   filter(false);
   if (map && fitInitialFilters && (filterState.area || shown.some(located))) {
@@ -933,7 +851,6 @@ function applyOrganisationData(data, source) {
     if (firstOpen) show(organisation, true, false, null, Boolean(savedCamera));
     const card = $('card-' + linkedOrganisation);
     if (card) {
-      card.open = true;
       if (firstOpen) card.scrollIntoView({block: 'nearest'});
     }
   }

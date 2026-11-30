@@ -25,6 +25,8 @@ const measurementStyleVersion = createHash('sha256').update(readFileSync('map/me
 const measurementStylesheet = '/map/measurement.css?v=' + measurementStyleVersion;
 const displayVersion = createHash('sha256').update(readFileSync('map/organisation-display.js')).digest('hex').slice(0, 12);
 const displayScript = '/map/organisation-display.js?v=' + displayVersion;
+const savesScriptVersion = createHash('sha256').update(readFileSync('map/account-saves.js')).digest('hex').slice(0, 12);
+const modelScriptVersion = createHash('sha256').update(readFileSync('map/organisation-model.js')).digest('hex').slice(0, 12);
 const profileStyleVersion = createHash('sha256').update(readFileSync('map/profile-pages.css')).digest('hex').slice(0, 12);
 const logoScriptVersion = createHash('sha256').update(readFileSync('map/organisation-logos.js')).digest('hex').slice(0, 12);
 const profileScriptVersion = createHash('sha256').update(readFileSync('map/organisation-profile.js')).digest('hex').slice(0, 12);
@@ -139,8 +141,8 @@ ${marker}
 <meta name="twitter:card" content="summary">
 <meta name="referrer" content="strict-origin"><link rel="stylesheet" href="${measurementStylesheet}">
 <link rel="icon" href="/map/favicon.svg"><link rel="stylesheet" href="/map/styles.css">
-<link rel="stylesheet" href="/map/brand-system.css?v=20261130-simple-cards"><link rel="stylesheet" href="/map/profile-pages.css?v=${profileStyleVersion}">
-<script defer src="/map/published-profiles.js?v=${profileIndexVersion}"></script><script defer src="${displayScript}"></script><script defer src="/map/app-shell.js?v=20261130-priorities"></script><script defer src="/map/organisation-affiliations.js?v=20261130-company-names"></script><script defer src="/map/organisation-logos.js?v=${logoScriptVersion}"></script><script defer src="/map/organisation-profile.js?v=${profileScriptVersion}"></script><script defer src="${teamScript}"></script><script defer src="${measurementScript}"></script>
+<link rel="stylesheet" href="/map/brand-system.css?v=20261130-directory-cards"><link rel="stylesheet" href="/map/profile-pages.css?v=${profileStyleVersion}">
+<script defer src="/map/published-profiles.js?v=${profileIndexVersion}"></script><script defer src="${displayScript}"></script><script defer src="/map/app-shell.js?v=20261130-priorities"></script><script defer src="/map/organisation-affiliations.js?v=20261130-company-names"></script><script defer src="/map/organisation-logos.js?v=${logoScriptVersion}"></script><script defer src="/map/organisation-profile.js?v=${profileScriptVersion}"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script><script defer src="/map/organisation-model.js?v=${modelScriptVersion}"></script><script defer src="/map/account-saves.js?v=${savesScriptVersion}"></script><script defer src="${teamScript}"></script><script defer src="${measurementScript}"></script>
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 </head><body class="organisation-profile">
 <a class="skip-link" href="#profile">Skip to organisation</a>
@@ -210,7 +212,10 @@ for (const entry of readdirSync(folder, {withFileTypes: true})) {
   }
 }
 const cards = rows.map(org => {
-  return `<article class="card"><h2>${link(pathFor(org), org.name)}</h2><p>${escape([org.type, org.city, org.country].filter(Boolean).join(' · '))}</p><p>${escape(org.description)}</p></article>`;
+  const initials = org.name.split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+  const logo = org.id === 'seed-1' ? '<span class="organisation-logo"><img src="/map/child-lens-map-pin.png" alt="" width="48" height="48"></span>' : '<span class="logo-fallback" aria-hidden="true">' + escape(initials) + '</span>';
+  const tags = [...new Set([org.stage, ...(org.focus || []), ...(org.technology || [])].filter(Boolean))];
+  return `<article class="entry directory-card" id="card-${escape(org.id)}" aria-label="${escape(org.name)}"><header class="entry-top"><a class="company-logo-link" href="${pathFor(org)}" aria-label="Open ${escape(org.name)} company page">${logo}</a><h2 class="name"><a class="company-name-link" href="${pathFor(org)}">${escape(org.name)}</a></h2></header>${org.description ? '<p class="desc">' + escape(org.description) + '</p>' : ''}${tags.length ? '<p class="tags">' + tags.map(tag => '<span class="tag">' + escape(tag) + '</span>').join('') + '</p>' : ''}</article>`;
 }).join('\n');
 for (const file of ['directory/index.html', 'map/directory.html']) {
   const html = readFileSync(file, 'utf8');

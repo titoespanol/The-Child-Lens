@@ -35,3 +35,11 @@ Audited public HTML text and accessibility labels, map and directory links, comp
 Map, group, team, claim and management references use company names. Legacy references resolve to the original database ID before filtering, data lookup or requests. The generated registry supplies all 184 names. Account affiliation links and screen-reader labels no longer fall back to raw IDs. Detail displays resolve known organisation IDs to names and omit technical identifiers. Missing names use an unavailable message. Network cards no longer expose raw review-status values.
 
 Underlying IDs, SQL, saved affiliations, permissions, request arguments and original audit snapshots are unchanged. No account or moderation actions were submitted. Authenticated display cases were reviewed in code and checked with fixtures; public map, directory group filters, company-to-team navigation, organisation management and the guest account modal were checked in the browser. All 38 existing website checks, profile-generation checks and public-name compatibility regressions pass.
+
+## Simplified Directory cards
+
+Directory cards now share the map card renderer: linked logo and company name, description and all stage/specialty/technology tags. Cards are plain articles, with no accordion, location metadata, team, website, management links or Save controls. Both static fallback directories use the same content rule.
+
+Save/Remove is available on the company profile using the existing saved-organisation service. The Directory's Saved organisations filter remains available and does not add controls inside its cards. Existing saved IDs and permissions are unchanged. Guest Save opens the existing sign-in flow with a named organisation reference.
+
+Validation: desktop logo and mobile name navigation, mobile layout, guest Save/sign-in entry and the saved-list guest state were checked in the browser. Card checks cover both map and Directory renderers. Mocked account checks verify saved filtering and company-page Save/Remove with the original database ID, without writing live account data. All 184 generated profiles, named-URL checks and all 38 existing website checks pass.

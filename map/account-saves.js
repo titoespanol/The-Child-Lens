@@ -2,7 +2,8 @@
 // The URL selects the view. The signed-in account supplies the saved listings.
 (() => {
   const results = document.getElementById('results');
-  if (!results) return;
+  const profile = document.querySelector('[data-profile-identity]');
+  if (!results && !profile) return;
 
   let client;
   let user = null;
@@ -36,14 +37,30 @@
 
   const announcement = make('p', '', { className: 'sr-only' });
   announcement.setAttribute('role', 'status');
-  results.before(toolbar, empty, problem, announcement);
+  const profileButton = profile && make('button', '', {type:'button', className:'profile-save-button'});
+  if (profile) {
+    document.querySelector('.profile-actions').append(profileButton);
+    document.querySelector('.profile-actions').after(announcement, problem);
+    profileButton.addEventListener('click', () => save(profile.dataset.profileIdentity, profile.dataset.profileName, profileButton));
+  } else results.before(toolbar, empty, problem, announcement);
 
   function signIn() {
-    document.getElementById('authBtn')?.click();
+    const account = document.getElementById('authBtn');
+    if (account) account.click();
+    else location.assign('/map/?account=1&organisation=' + encodeURIComponent(window.MCHOrganisationDisplay.reference(profile.dataset.profileIdentity)));
   }
   signInButton.addEventListener('click', signIn);
 
   function paint() {
+    if (profile) {
+      const saved = ids.has(profile.dataset.profileIdentity);
+      profileButton.textContent = saved ? 'Remove from saved' : 'Save organisation';
+      profileButton.setAttribute('aria-label', saved ? `Remove ${profile.dataset.profileName} from saved organisations` : `Save ${profile.dataset.profileName}${user ? '' : ' (sign in)'}`);
+      profileButton.setAttribute('aria-disabled', String(state === 'checking' || state === 'unavailable' || Boolean(user) && (state !== 'ready' || failedSave || busy.has(profile.dataset.profileIdentity))));
+      problem.hidden = !['error','unavailable'].includes(state) && !failedSave;
+      problemText.textContent = failedSave ? 'Couldn’t confirm that change. Reload your saved list to check.' : state === 'error' ? 'Couldn’t load your saved list.' : state === 'unavailable' ? 'Couldn’t connect to your account. Try again.' : '';
+      return;
+    }
     heading.hidden = !showing;
     toggle.textContent = showing ? 'Browse Directory' : 'Saved organisations';
     results.querySelectorAll(':scope > .card, :scope > .empty-state').forEach(item => { item.hidden = showing; });
@@ -54,24 +71,6 @@
       const name = card.querySelector('.name')?.textContent?.trim();
       if (!id || !name) continue;
       const saved = ids.has(id);
-      let button = card.querySelector('[data-bookmark]');
-      if (!button) {
-        button = make('button', '', { type: 'button', className: 'bookmark-button' });
-        button.dataset.bookmark = id;
-        button.addEventListener('click', event => {
-          event.stopPropagation();
-          save(id, name, button);
-        });
-      }
-      const target = card.querySelector(showing ? '.entry-summary' : '.entry-body') || card;
-      if (button.parentElement !== target) target.append(button);
-      button.textContent = showing ? 'Remove' : saved ? 'Saved' : 'Save';
-      button.setAttribute('aria-label', showing ? `Remove ${name} from saved organisations`
-        : saved ? `Saved: ${name}. Remove from saved organisations`
-        : user ? `Save ${name}` : `Save ${name} (sign in)`);
-      button.title = saved && !showing ? 'Remove from saved organisations' : '';
-      button.setAttribute('aria-disabled', String(state === 'checking' || state === 'unavailable' ||
-        Boolean(user) && (state !== 'ready' || failedSave || busy.has(id))));
       card.hidden = showing && (state !== 'ready' || !saved);
       if (!card.hidden) visible++;
     }
@@ -133,7 +132,7 @@
       if (result.error) throw result.error;
       if (requested) ids.add(id);
       else ids.delete(id);
-      const focusNext = showing && !requested && document.activeElement === button;
+      const focusNext = !profile && showing && !requested && document.activeElement === button;
       if (focusNext) {
         paint();
         (results.querySelector('.entry:not([hidden]) [data-bookmark]') || toggle).focus();
@@ -161,15 +160,20 @@
   });
   retry.addEventListener('click', async () => {
     const restoreFocus = document.activeElement === retry;
-    await load(user);
-    if (restoreFocus && document.activeElement === document.body) (problem.hidden ? toggle : retry).focus();
+    if (state === 'unavailable') await start();
+    else await load(user);
+    if (restoreFocus && document.activeElement === document.body) (problem.hidden ? (profileButton || toggle) : retry).focus();
   });
-  new MutationObserver(paint).observe(results, { childList: true });
+  if (results) new MutationObserver(paint).observe(results, { childList: true });
   paint();
 
   async function start() {
     try {
-      client = await window.MCHAccountClient.getClient();
+      if (window.MCHAccountClient) client = await window.MCHAccountClient.getClient();
+      else {
+        const model = window.MCHOrganisationModel;
+        client = window.supabase.createClient(model.SUPABASE_URL, model.SUPABASE_ANON_KEY);
+      }
       const stamp = revision;
       client.auth.onAuthStateChange((event, session) => {
         if (event !== 'SIGNED_OUT' && session?.user?.id === user?.id) return;

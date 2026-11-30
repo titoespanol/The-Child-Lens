@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const app = fs.readFileSync(new URL('../map/app.js', 'file://' + __filename), 'utf8');
-const popup = app.slice(app.indexOf('function popup(org) {'), app.indexOf('\nlet selectedMapOrganisation'));
+const popup = app.slice(app.indexOf('function companyCard(org, directory = false) {'), app.indexOf('\nlet selectedMapOrganisation'));
 function element(tag, cls, text) {
   return {tag, className:cls, text, children:[], dataset:{}, attributes:{},
     append(...children){this.children.push(...children)}, setAttribute(key,value){this.attributes[key]=value}};
@@ -24,4 +24,11 @@ assert.equal(links[1].text,org.name);
 assert.equal(nodes.filter(node=>node.className==='tag').length,7);
 assert(nodes.some(node=>node.text===org.description));
 assert(!nodes.some(node=>node.tag==='button'||node.text===org.address));
-console.log('PASS: map cards contain identity links, description and every tag; teams and other actions are excluded');
+const directory = context.companyCard(org, true);
+const directoryNodes = flatten(directory);
+assert.equal(directory.tag, 'article');
+assert.equal(directoryNodes.filter(node => node.tag === 'a').length, 2);
+assert.equal(directoryNodes.filter(node => node.className === 'tag').length, 7);
+assert(directoryNodes.some(node => node.tag === 'h2' && node.className === 'name'));
+assert(!directoryNodes.some(node => node.tag === 'button' || node.tag === 'details' || node.tag === 'summary' || node.text === org.address));
+console.log('PASS: map and Directory cards contain only linked identity, description and every tag');
