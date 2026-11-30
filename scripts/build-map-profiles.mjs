@@ -23,6 +23,8 @@ function update(file, content) {
 const measurementVersion = createHash('sha256').update(readFileSync('map/measurement.js')).digest('hex').slice(0, 12);
 const measurementStyleVersion = createHash('sha256').update(readFileSync('map/measurement.css')).digest('hex').slice(0, 12);
 const measurementStylesheet = '/map/measurement.css?v=' + measurementStyleVersion;
+const displayVersion = createHash('sha256').update(readFileSync('map/organisation-display.js')).digest('hex').slice(0, 12);
+const displayScript = '/map/organisation-display.js?v=' + displayVersion;
 const profileStyleVersion = createHash('sha256').update(readFileSync('map/profile-pages.css')).digest('hex').slice(0, 12);
 const logoScriptVersion = createHash('sha256').update(readFileSync('map/organisation-logos.js')).digest('hex').slice(0, 12);
 const profileScriptVersion = createHash('sha256').update(readFileSync('map/organisation-profile.js')).digest('hex').slice(0, 12);
@@ -73,7 +75,8 @@ update('map/profile-slugs.json', JSON.stringify(slugs, null, 2) + '\n');
 const pathFor = org => '/' + folder + '/' + slugs[org.id] + '/';
 const paths = Object.fromEntries(rows.map(org => [org.id, pathFor(org)]));
 const profileIndex = 'window.MCHPublishedProfiles = new Set(' + JSON.stringify([...ids].sort(), null, 2) + ');\n' +
-  'window.MCHProfilePaths = Object.freeze(' + JSON.stringify(paths, null, 2) + ');\n';
+  'window.MCHProfilePaths = Object.freeze(' + JSON.stringify(paths, null, 2) + ');\n' +
+  'window.MCHOrganisationNames = Object.freeze(' + JSON.stringify(Object.fromEntries(rows.map(org => [org.id, org.name])), null, 2) + ');\n';
 const profileIndexVersion = createHash('sha256').update(profileIndex).digest('hex').slice(0, 12);
 update('map/published-profiles.js', profileIndex);
 function httpsUrl(value) {
@@ -137,7 +140,7 @@ ${marker}
 <meta name="referrer" content="strict-origin"><link rel="stylesheet" href="${measurementStylesheet}">
 <link rel="icon" href="/map/favicon.svg"><link rel="stylesheet" href="/map/styles.css">
 <link rel="stylesheet" href="/map/brand-system.css?v=20261130-simple-cards"><link rel="stylesheet" href="/map/profile-pages.css?v=${profileStyleVersion}">
-<script defer src="/map/published-profiles.js?v=${profileIndexVersion}"></script><script defer src="/map/app-shell.js?v=20261130-priorities"></script><script defer src="/map/organisation-affiliations.js?v=20261130-company-names"></script><script defer src="/map/organisation-logos.js?v=${logoScriptVersion}"></script><script defer src="/map/organisation-profile.js?v=${profileScriptVersion}"></script><script defer src="${teamScript}"></script><script defer src="${measurementScript}"></script>
+<script defer src="/map/published-profiles.js?v=${profileIndexVersion}"></script><script defer src="${displayScript}"></script><script defer src="/map/app-shell.js?v=20261130-priorities"></script><script defer src="/map/organisation-affiliations.js?v=20261130-company-names"></script><script defer src="/map/organisation-logos.js?v=${logoScriptVersion}"></script><script defer src="/map/organisation-profile.js?v=${profileScriptVersion}"></script><script defer src="${teamScript}"></script><script defer src="${measurementScript}"></script>
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 </head><body class="organisation-profile">
 <a class="skip-link" href="#profile">Skip to organisation</a>
@@ -147,7 +150,7 @@ ${marker}
 ${facts.length ? '<p class="profile-facts">' + facts.join(' · ') + '</p>' : ''}
 ${org.description?.trim() ? '<p>' + escape(org.description) + '</p>' : ''}
 ${website || located ? `<nav class="profile-actions" aria-label="Organisation links">
-${located ? link('/map/?organisation=' + org.id, 'Show on map', 'profile_to_map') : ''}
+${located ? link('/map/?organisation=' + slugs[org.id], 'Show on map', 'profile_to_map') : ''}
 ${website ? link(website, 'Website', 'website_open') : ''}
 ${httpsUrl(org.linkedin_url) ? link(httpsUrl(org.linkedin_url), 'LinkedIn') : ''}
 <button type="button" class="profile-copy-link">Copy link</button><span class="profile-copy-status" role="status"></span>
@@ -161,9 +164,9 @@ ${review ? '<p class="profile-review">' + review + '</p>' : ''}
 <section class="profile-management" aria-labelledby="profile-management-title">
 <h2 id="profile-management-title">Your organisation</h2>
 <nav class="profile-actions" aria-label="Manage this organisation">
-${link('/map/team.html?org=' + org.id + '#claimTitle', 'Claim this organisation')}
-${link('/map/organisation-management.html?org=' + org.id, 'Manage listing')}
-${link('/map/organisation-management.html?org=' + org.id + '#organisation-logo-editor', 'Manage logo')}
+${link('/map/team.html?org=' + slugs[org.id] + '#claimTitle', 'Claim this organisation')}
+${link('/map/organisation-management.html?org=' + slugs[org.id], 'Manage listing')}
+${link('/map/organisation-management.html?org=' + slugs[org.id] + '#organisation-logo-editor', 'Manage logo')}
 </nav></section>
 ${nearby.length ? `<section class="profile-nearby" aria-labelledby="nearby-title">
 <h2 id="nearby-title">Also in ${escape(org.city)}</h2>
@@ -224,7 +227,12 @@ function htmlPages(dir = '.') {
   });
 }
 for (const file of htmlPages()) {
-  const page = readFileSync(file, 'utf8');
+  let page = readFileSync(file, 'utf8');
+  if (file.startsWith('./map/') || file.startsWith('./directory/')) {
+    page = page.replace(/<script defer src="\/map\/(?:published-profiles|organisation-display)\.js(?:\?v=[^"]+)?"><\/script>/g, '');
+    page = page.replace(/<head([^>]*)>/, '<head$1><script defer src="/map/published-profiles.js?v=' + profileIndexVersion + '"></script><script defer src="' + displayScript + '"></script>');
+  }
+  page = page.replace(/^[ \t]+$/gm, '');
   update(file, page.replace(/src="\/map\/published-profiles\.js(?:\?v=[a-f0-9]+)?"/g,
     'src="/map/published-profiles.js?v=' + profileIndexVersion + '"').replace(/src="\/map\/measurement\.js(?:\?v=[a-f0-9]+)?"/g, 'src="' + measurementScript + '"').replace(/href="\/map\/measurement\.css(?:\?v=[^"]+)?"/g, 'href="' + measurementStylesheet + '"'));
 }

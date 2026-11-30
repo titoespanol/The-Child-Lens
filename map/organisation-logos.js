@@ -47,7 +47,7 @@
  }
  let manageable=new Set(),accessRevision=0,accessViewer=null,accessClient;
  function updateLinks(){document.querySelectorAll('[data-logo-org]').forEach(link=>{link.hidden=!manageable.has(link.dataset.logoOrg);});}
- function managementLink(org){const link=document.createElement('a');link.className='text-link logo-management-link';link.textContent='Manage logo';link.dataset.logoOrg=String(org.id);link.href='organisation-management.html?org='+encodeURIComponent(org.id)+'#organisation-logo-editor';link.hidden=!manageable.has(String(org.id));return link;}
+ function managementLink(org){const link=document.createElement('a');link.className='text-link logo-management-link';link.textContent='Manage logo';link.dataset.logoOrg=String(org.id);link.href='organisation-management.html?org='+encodeURIComponent(window.MCHOrganisationDisplay?.reference(org.id) || org.id)+'#organisation-logo-editor';link.hidden=!manageable.has(String(org.id));return link;}
  async function reloadAccess(){
   const stamp=++accessRevision;manageable.clear();updateLinks();
   try{const {data,error}=await accessClient.auth.getUser();if(stamp!==accessRevision||error||!data?.user)return;accessViewer=data.user.id;
@@ -65,7 +65,7 @@
  window.MCHOrganisationLogos={badge,prepare,managementLink};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startAccess,{once:true});else startAccess();
  const editor=document.getElementById('organisation-logo-editor');if(!editor)return;
- const id=new URLSearchParams(location.search).get('org');if(!valid(id))return;
+ const id=window.MCHOrganisationDisplay?.idFor(new URLSearchParams(location.search).get('org')) || new URLSearchParams(location.search).get('org');if(!valid(id))return;
  let client,revision=0,viewer=null;
  const add=(tag,text,parent=editor)=>{const n=document.createElement(tag);n.textContent=text||'';parent.append(n);return n;};
  async function render(){

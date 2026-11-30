@@ -19,7 +19,7 @@ function card(item) {
   c.append(make('h2',item.title),make('p',[item.stage,item.organisationId?orgName(item.organisationId):null].filter(Boolean).join(' | ')),make('p',item.publicSummary));
   const contact=make('a','Discuss your project with The Child Lens');contact.className='venture-contact';contact.href='mailto:team@thechildlens.com?subject='+encodeURIComponent('Venture support enquiry: '+item.title);c.append(contact);
  }
- if(item.verification)c.append(make('p','Review status: '+item.verification));return c;
+ return c;
 }
 function render() {
  root.replaceChildren();if(state.loading){status.textContent='Loading network…';return;}if(state.errors.has(state.view)){status.textContent='This collection could not load. Please refresh to try again.';return;}

@@ -98,7 +98,7 @@ function publicListingUrl(org) {
   }
   const mainSite = ['thechildlens.com', 'www.thechildlens.com'].includes(location.hostname);
   const url = new URL(mainSite ? 'https://thechildlens.com/directory/' : 'directory.html', document.baseURI);
-  url.searchParams.set('organisation', org.id);
+  url.searchParams.set('organisation', window.MCHOrganisationDisplay.reference(org.id));
   return url.href;
 }
 
@@ -692,7 +692,7 @@ function render(preserveExpanded = false) {
 
     if(window.MCHOrganisationTeam)body.append(window.MCHOrganisationTeam.card(org, card));
     const workspace = el('a', 'text-link', 'Manage listing');
-    workspace.href = 'organisation-management.html?org=' + encodeURIComponent(org.id);
+    workspace.href = 'organisation-management.html?org=' + encodeURIComponent(window.MCHOrganisationDisplay.reference(org.id));
     links.append(workspace);
     if(window.MCHOrganisationLogos)links.append(window.MCHOrganisationLogos.managementLink(org));
 
@@ -710,7 +710,7 @@ function ecosystemUrl(view, query, organisation) {
   const mapPath = onMainSite ? '/map/' : './';
   const directoryPath = onMainSite ? '/directory/' : 'directory.html';
   const params = new URLSearchParams(query);
-  if (organisation) params.set('organisation', organisation);
+  if (organisation) params.set('organisation', window.MCHOrganisationDisplay.reference(organisation));
   return (view === 'map' ? mapPath : directoryPath) + (params.size ? '?' + params : '');
 }
 
@@ -911,7 +911,7 @@ function applyOrganisationData(data, source) {
   addOptions('stage', all.map(org => org.stage));
 
   const params = new URLSearchParams(location.search);
-  const linkedOrganisation = params.get('organisation');
+  const linkedOrganisation = params.get('organisation') && window.MCHOrganisationDisplay.idFor(params.get('organisation'));
   const wasOpen = linkedOrganisation && $('card-' + linkedOrganisation)?.open;
   const organisation = linkedOrganisation && all.find(org => String(org.id) === linkedOrganisation);
   filter(false);

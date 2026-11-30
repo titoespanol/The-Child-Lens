@@ -501,12 +501,13 @@
     function renderSelection() {
       selectedList.replaceChildren();
       for (const id of selected) {
-        const org = organisations.find(org => String(org.id) === id);
+        const org = organisations.find(org => String(org.id) === id) ||
+          (window.MCHOrganisationNames?.[id] ? {id, name: window.MCHOrganisationNames[id]} : null);
         const row = node('div', '', selectedList, { className: 'profile-affiliation' });
-        if (org) node('a', org.name, row, { href: `index.html?organisation=${encodeURIComponent(id)}#directory`, rel: 'noopener' });
+        if (org) node('a', org.name, row, { href: window.MCHOrganisationDisplay.companyPath(id) || `directory.html?organisation=${encodeURIComponent(window.MCHOrganisationDisplay.reference(id))}`, rel: 'noopener' });
         else node('span', 'Organisation unavailable', row);
         const remove = node('button', 'Remove', row, { type: 'button', className: 'btn-secondary' });
-        remove.setAttribute('aria-label', `Remove ${org?.name || id}`);
+        remove.setAttribute('aria-label', `Remove ${org?.name || window.MCHOrganisationDisplay.name(id)}`);
         remove.onclick = () => { selected.delete(id); renderSelection(); renderMatches(); };
       }
     }
@@ -539,7 +540,7 @@
       node('p', role.value.trim(), preview); node('p', bio.value.trim(), preview);
       node('p', interests.value.trim() ? `Interests: ${interests.value.trim()}` : '', preview);
       node('h4', 'Your affiliations', preview);
-      for (const org of organisations.filter(org => selected.has(String(org.id)))) node('a', org.name, preview, { href: `index.html?organisation=${encodeURIComponent(org.id)}#directory`, rel: 'noopener' });
+      for (const org of organisations.filter(org => selected.has(String(org.id)))) node('a', org.name, preview, { href: window.MCHOrganisationDisplay.companyPath(org.id) || `directory.html?organisation=${encodeURIComponent(window.MCHOrganisationDisplay.reference(org.id))}`, rel: 'noopener' });
       for (const id of selected) if (!organisations.some(org => String(org.id) === id)) node('p', 'Previously selected organisation — currently unavailable', preview);
       if (!selected.size) node('p', 'No affiliations', preview);
       preview.scrollIntoView?.({ block: 'nearest' });

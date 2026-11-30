@@ -6,7 +6,8 @@
   const form = $('workEmailForm');
   const notice = $('deliveryNotice');
   const claimStatus = $('claimStatus');
-  const id = new URL(location.href).searchParams.get('org');
+  const requested = new URL(location.href).searchParams.get('org');
+  const id = requested && window.MCHOrganisationDisplay.idFor(requested);
   const supabase = 'https://zbhvwduyohpiiksyjqba.supabase.co';
   const apikey = 'sb_publishable_P_gC6PJRohYkXn1nMBGC4A_bHKkQmef';
 
@@ -27,7 +28,7 @@
   document.title = title;
   const published = window.MCHPublishedProfiles?.has(id);
   const back = $('backOrganisation');
-  back.href = published ? (window.MCHProfilePaths?.[id] || '/map/organisations/' + encodeURIComponent(id) + '/') : '/directory/?organisation=' + encodeURIComponent(id);
+  back.href = published ? (window.MCHProfilePaths?.[id] || '/map/organisations/' + encodeURIComponent(id) + '/') : '/directory/?organisation=' + encodeURIComponent(window.MCHOrganisationDisplay.reference(id));
   back.textContent = published ? 'Organisation profile' : 'Find in Directory';
   $('teamBack').hidden = false;
   notice.closest('section').hidden = false;

@@ -145,7 +145,7 @@
 
   function card(org, parentDetails) {
     const section = node('section', '', {className: 'organisation-team-summary'});
-    const link = node('a', 'View team', {href: '/map/team.html?org=' + encodeURIComponent(org.id)});
+    const link = node('a', 'View team', {href: '/map/team.html?org=' + encodeURIComponent(window.MCHOrganisationDisplay?.reference(org.id) || org.id)});
     link.setAttribute('aria-label', `View ${org.name} team`);
     section.append(link);
     let loading = false;

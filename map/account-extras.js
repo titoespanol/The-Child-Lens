@@ -232,7 +232,7 @@
    const org=organisations.find(o=>String(o.id)===id);const row=add(root,'div');
    const existing=saved.find(a=>a.organisation_id===id);const label=add(row,'label','',{className:'profile-choice'});
    const toggle=add(label,'input','',{type:'checkbox',checked:['pending','public'].includes(existing?.status)});
-   add(label,'span',`Share affiliation with ${org?.name || 'this organisation'}`);
+   add(label,'span',`Share affiliation with ${org?.name || window.MCHOrganisationDisplay?.name(id, 'this organisation') || 'this organisation'}`);
    const result=add(row,'p',existing?.status==='public'?'Public':existing?.status==='pending'?'Awaiting review':'Private',{className:'field-help'});
    toggle.onchange=async()=>{
     const requested=toggle.checked;toggle.disabled=true;

@@ -41,6 +41,7 @@
     return rows;
   }
 
+  const display = () => typeof window === 'object' ? window.MCHOrganisationDisplay : null;
   const filterKeys = Object.freeze(['q','type','country','focus','technology','stage','area','group']);
   const multiKeys = Object.freeze(['type','country','focus','technology','stage']);
   const normalise = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -81,12 +82,12 @@
   }
   function toSearch(values) {
     const params = new URLSearchParams();
-    for (const key of filterKeys) if (values[key]) for (const value of Array.isArray(values[key]) ? values[key] : [values[key]]) params.append(key, value.trim());
+    for (const key of filterKeys) if (values[key]) for (const value of Array.isArray(values[key]) ? values[key] : [values[key]]) params.append(key, key === 'group' ? value.split(',').map(id => display()?.reference(id) || id).join(',') : value.trim());
     return params;
   }
   function readGroup(value) {
     const ids = typeof value === 'string' ? value.split(',') : [];
-    return new Set(ids.filter(id => /^[a-z0-9][a-z0-9_-]*$/.test(id)));
+    return new Set(ids.filter(id => /^[a-z0-9][a-z0-9_-]*$/.test(id)).map(id => display()?.idFor(id) || id));
   }
   function filterRows(rows, values) {
     const q = normalise(values.q?.trim());
