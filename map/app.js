@@ -510,15 +510,16 @@ function renderMapMarkers() {
     renderMarker(key, geometry.coordinates, properties, org);
   }
   if (tclPoint && selectedMapOrganisation?.id !== tcl.id) {
-    const offset = window.MCHPinLayout.offset(tclPoint, occupied, clientWidth, clientHeight);
-    renderMarker('featured', tclCoordinates, { count: 1 }, tcl, offset);
-    occupied.push({x: tclPoint.x + offset[0], y: tclPoint.y + offset[1], radius: 22});
+    // A geographic pin must stay at its recorded location, even beside a cluster.
+    renderMarker('featured', tclCoordinates, { count: 1 }, tcl, [0, 0]);
+    occupied.push({x: tclPoint.x, y: tclPoint.y, radius: 22});
   }
   if (selectedMapOrganisation) {
     const org = selectedMapOrganisation;
     const point = pointInView([org.lng, org.lat]);
     if (point) renderMarker('selected:' + org.id, [org.lng, org.lat], { count: 1 }, org,
-      window.MCHPinLayout.offset(point, occupied, clientWidth, clientHeight));
+      // Keep TCL anchored when selected as well as when featured.
+      org.id === 'seed-1' ? [0, 0] : window.MCHPinLayout.offset(point, occupied, clientWidth, clientHeight));
   }
   for (const [key, marker] of markers) {
     if (visible.has(key)) continue;
