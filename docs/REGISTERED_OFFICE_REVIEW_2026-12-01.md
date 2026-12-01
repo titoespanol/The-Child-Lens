@@ -1,6 +1,6 @@
 # Registered-office review — 1 December 2026
 
-52 of 105 eligible institutional listings now have verified registered-office addresses and map coordinates. 53 remain. Street addresses remain hidden for other organisation types.
+62 of 105 eligible institutional listings now have verified registered-office addresses and map coordinates. 43 remain. Street addresses remain hidden for other organisation types.
 
 Batch 2 adds 15 listings. Legal entities were checked against institutional legal notices, government registers, constitutions or statutory headquarters records. Coordinate lookups were reviewed before publication; road-only and transport-stop matches were rejected.
 
@@ -41,3 +41,13 @@ Added nine offices from official corporate registers, institutional legal notice
 Osaka’s parent-office pin uses the exact location published by Japan’s Ministry of Health medical-institution directory, corroborated against the government corporate registered address. Named campus coordinates were retained only where the newly verified legal address is at that same campus. Transport-stop and nearby-museum candidates were rejected.
 
 Supporting evidence is stored in the private SQL audit under `registered-offices-2026-12-01-batch04`.
+
+## Batch 5
+
+Added ten offices: Colorado, Atlantic Health, Cardiff and Vale, ULS Coimbra, Padova, KKH Singapore, Intermountain, SJD Research Foundation, Seoul National University Hospital and Kyungpook National University Hospital.
+
+Resolved address conflicts using the current source with the strongest legal evidence. Cardiff and Vale’s November 2026 NHS directory entry confirms CF14 4HH; the conflicting invalid postcode in a standing-orders document was rejected. SJD’s latest audited 2025 accounts confirm Santa Rosa 39–57 in the PCCB building; a website legal-notice discrepancy was rejected. Padova’s current official registered-office footer confirms Via Giustiniani 2, matching its statute; an unsigned template showing number 1 was rejected. Singapore’s current official ACRA data identifies KKH’s corporate registered office and updated building name, distinct from its clinical hospital.
+
+US Census address-range locations were used for two verified US legal addresses after exact street/city/state/postcode matches; these are address interpolation points, not entrance guarantees. The Cardiff point is the verified postcode unit, with precision retained in the private evidence record. Parent-campus coordinates are not replaced with city centroids.
+
+Supporting evidence is retained privately under `registered-offices-2026-12-01-batch05`.

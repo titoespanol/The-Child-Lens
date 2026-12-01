@@ -480,6 +480,99 @@
     "country": "Australia",
     "lat": -31.9693254,
     "lng": 115.8170862
+  },
+  "kidsx-6": {
+    "legal_name": "Children's Hospital Colorado",
+    "street": "C/O CORPORATION SERVICE COMPANY, 1900 W LITTLETON BLVD",
+    "postal_code": "80120",
+    "city": "LITTLETON",
+    "region": "CO",
+    "country": "United States",
+    "lat": 39.613199781058,
+    "lng": -105.010417429526
+  },
+  "kidsx-4": {
+    "legal_name": "ATLANTIC HEALTH SYSTEM, INC.",
+    "street": "475 South Street",
+    "postal_code": "07960",
+    "city": "Morristown",
+    "region": "NJ",
+    "country": "United States",
+    "lat": 40.773431043995,
+    "lng": -74.467380746709
+  },
+  "hospital-noah-s-ark-children-s-hospital-for-wales-gb": {
+    "legal_name": "Cardiff and Vale University Local Health Board",
+    "street": "Executive Headquarters, Woodland House, Maes-y-Coed Road",
+    "postal_code": "CF14 4HH",
+    "city": "Cardiff",
+    "country": "United Kingdom",
+    "lat": 51.519831,
+    "lng": -3.193789
+  },
+  "hospital-hospital-pediatrico-de-coimbra-pt": {
+    "legal_name": "Unidade Local de Saúde de Coimbra, E.P.E.",
+    "street": "Praceta Professor Mota Pinto",
+    "postal_code": "3004-561",
+    "city": "Coimbra",
+    "country": "Portugal",
+    "lat": 40.2205506,
+    "lng": -8.4131098
+  },
+  "hospital-veneto-children-s-hospital-salus-pueri-it": {
+    "legal_name": "Azienda Ospedale – Università Padova",
+    "street": "Via Giustiniani 2",
+    "postal_code": "35128",
+    "city": "Padova",
+    "country": "Italy",
+    "lat": 45.4035164,
+    "lng": 11.8901278
+  },
+  "research-kkh": {
+    "legal_name": "KK Women’s and Children’s Hospital Pte. Ltd.",
+    "street": "10 Hospital Boulevard, #19-01, Khoo Teck Puat Centre for Population Health",
+    "postal_code": "168582",
+    "city": "Singapore",
+    "country": "Singapore",
+    "lat": 1.277639,
+    "lng": 103.8350494
+  },
+  "kidsx-18": {
+    "legal_name": "INTERMOUNTAIN HEALTH CARE, INC.",
+    "street": "c/o InCorp Services, Inc., 107 S 1470 E, Suite 201",
+    "postal_code": "84790",
+    "city": "Saint George",
+    "region": "UT",
+    "country": "United States",
+    "lat": 37.1051593,
+    "lng": -113.5524426
+  },
+  "i4kids-7": {
+    "legal_name": "Fundació Privada per a la Recerca i la Docència Sant Joan de Déu",
+    "street": "Pediatric Cancer Center Barcelona, Carrer de Santa Rosa 39–57",
+    "postal_code": "08950",
+    "city": "Esplugues de Llobregat",
+    "country": "Spain",
+    "lat": 41.38496,
+    "lng": 2.103181
+  },
+  "hospital-seoul-national-university-children-s-hospital-kr": {
+    "legal_name": "Seoul National University Hospital",
+    "street": "101 Daehak-ro, Jongno-gu",
+    "postal_code": "03080",
+    "city": "Seoul",
+    "country": "South Korea",
+    "lat": 37.5791175,
+    "lng": 126.9987329
+  },
+  "hospital-kyungpook-national-university-children-s-hospital-kr": {
+    "legal_name": "Kyungpook National University Hospital",
+    "street": "130 Dongdeok-ro, Jung-gu",
+    "postal_code": "41944",
+    "city": "Daegu",
+    "country": "South Korea",
+    "lat": 35.8664692,
+    "lng": 128.6048336
   }
 };
   for (const office of Object.values(offices)) Object.freeze(office);
