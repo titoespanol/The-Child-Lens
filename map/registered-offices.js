@@ -109,6 +109,141 @@
     "country": "Italy",
     "lat": 41.8970772,
     "lng": 12.4607003
+  },
+  "hospital-american-memorial-hospital-fr": {
+    "legal_name": "Centre Hospitalier Universitaire de Reims",
+    "street": "45 rue Cognacq-Jay",
+    "postal_code": "51092",
+    "city": "Reims",
+    "country": "France",
+    "lat": 49.2298987,
+    "lng": 4.0190884
+  },
+  "hospital-alder-hey-children-s-hospital-gb": {
+    "legal_name": "Alder Hey Children’s NHS Foundation Trust",
+    "street": "Eaton Road",
+    "postal_code": "L12 2AP",
+    "city": "Liverpool",
+    "country": "United Kingdom",
+    "lat": 53.4195082,
+    "lng": -2.8968453
+  },
+  "hospital-birmingham-children-s-hospital-gb": {
+    "legal_name": "Birmingham Women’s and Children’s NHS Foundation Trust",
+    "street": "Steelhouse Lane",
+    "postal_code": "B4 6NH",
+    "city": "Birmingham",
+    "country": "United Kingdom",
+    "lat": 52.4848697,
+    "lng": -1.8942585
+  },
+  "hospital-royal-manchester-children-s-hospital-gb": {
+    "legal_name": "Manchester University NHS Foundation Trust",
+    "street": "Cobbett House, Oxford Road",
+    "postal_code": "M13 9WL",
+    "city": "Manchester",
+    "country": "United Kingdom",
+    "lat": 53.4607651,
+    "lng": -2.2278224
+  },
+  "hospital-sheffield-children-s-hospital-gb": {
+    "legal_name": "Sheffield Children’s NHS Foundation Trust",
+    "street": "Western Bank",
+    "postal_code": "S10 2TH",
+    "city": "Sheffield",
+    "country": "United Kingdom",
+    "lat": 53.3803638,
+    "lng": -1.4907637
+  },
+  "hospital-royal-aberdeen-children-s-hospital-gb": {
+    "legal_name": "NHS Grampian",
+    "street": "Summerfield House, 2 Eday Road",
+    "postal_code": "AB15 6RE",
+    "city": "Aberdeen",
+    "country": "United Kingdom",
+    "lat": 57.1490756,
+    "lng": -2.1617152
+  },
+  "hospital-wilhelmina-children-s-hospital-nl": {
+    "legal_name": "Universitair Medisch Centrum Utrecht",
+    "street": "Heidelberglaan 100",
+    "postal_code": "3584 CX",
+    "city": "Utrecht",
+    "country": "Netherlands",
+    "lat": 52.0862941,
+    "lng": 5.1799371
+  },
+  "hospital-children-s-hospital-zagreb-hr": {
+    "legal_name": "Klinika za dječje bolesti Zagreb",
+    "street": "Klaićeva 16",
+    "postal_code": "10000",
+    "city": "Zagreb",
+    "country": "Croatia",
+    "lat": 45.8098378,
+    "lng": 15.9647362
+  },
+  "i4kids-1": {
+    "legal_name": "Valsts SIA Bērnu klīniskā universitātes slimnīca",
+    "street": "Vienības gatve 45",
+    "postal_code": "LV-1004",
+    "city": "Rīga",
+    "country": "Latvia",
+    "lat": 56.9219961,
+    "lng": 24.0880084
+  },
+  "hospital-hospital-infantil-i-hospital-de-la-dona-vall-d-hebron-es": {
+    "legal_name": "Institut Català de la Salut",
+    "street": "Gran Via de les Corts Catalanes, 587",
+    "postal_code": "08007",
+    "city": "Barcelona",
+    "country": "Spain",
+    "lat": 41.3879057,
+    "lng": 2.1654962
+  },
+  "hospital-zentrum-fur-kinderheilkunde-und-jugendmedizin-universitatsklinikum-gieen-de": {
+    "legal_name": "Universitätsklinikum Gießen und Marburg GmbH",
+    "street": "Rudolf-Buchheim-Straße 8",
+    "postal_code": "35392",
+    "city": "Gießen",
+    "country": "Germany",
+    "lat": 50.5767786,
+    "lng": 8.664928
+  },
+  "hospital-heim-pal-national-pediatric-institute-hu": {
+    "legal_name": "Heim Pál Országos Gyermekgyógyászati Intézet",
+    "street": "Üllői út 86",
+    "postal_code": "1089",
+    "city": "Budapest",
+    "country": "Hungary",
+    "lat": 47.4783375,
+    "lng": 19.092186
+  },
+  "hospital-queen-fabiola-children-s-university-hospital-be": {
+    "legal_name": "Association Hospitalière de Bruxelles – Hôpital Universitaire des Enfants Reine Fabiola",
+    "street": "Avenue Jean Joseph Crocq 15",
+    "postal_code": "1020",
+    "city": "Bruxelles",
+    "country": "Belgium",
+    "lat": 50.8885403,
+    "lng": 4.3288842
+  },
+  "hospital-children-s-memorial-health-institute-pl": {
+    "legal_name": "Instytut Pomnik – Centrum Zdrowia Dziecka",
+    "street": "Aleja Dzieci Polskich 20",
+    "postal_code": "04-730",
+    "city": "Warszawa",
+    "country": "Poland",
+    "lat": 52.206283,
+    "lng": 21.1915256
+  },
+  "hospital-tallinn-children-s-hospital-ee": {
+    "legal_name": "Sihtasutus Tallinna Lastehaigla",
+    "street": "Tervise 28",
+    "postal_code": "13419",
+    "city": "Tallinn",
+    "country": "Estonia",
+    "lat": 59.3971935,
+    "lng": 24.7033351
   }
 };
   for (const office of Object.values(offices)) Object.freeze(office);
