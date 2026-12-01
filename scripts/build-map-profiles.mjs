@@ -36,7 +36,7 @@ const measurementScript = '/map/measurement.js?v=' + measurementVersion;
 const offices = JSON.parse(readFileSync('map/data/registered-offices.json', 'utf8'));
 for (const [id, office] of Object.entries(offices)) {
   const org = JSON.parse(readFileSync('map/data/organisations.json', 'utf8')).find(row => row.id === id);
-  if (!org || !model.isInstitutional(org) || Object.keys(office).sort().join() !== 'city,country,lat,legal_name,lng,postal_code,street' ||
+  if (!org || !model.isInstitutional(org) || Object.keys(office).filter(key => key !== 'region').sort().join() !== 'city,country,lat,legal_name,lng,postal_code,street' ||
       !office.legal_name || !office.street || !Number.isFinite(office.lat) || Math.abs(office.lat) > 90 || !Number.isFinite(office.lng) || Math.abs(office.lng) > 180) {
     throw new Error('Invalid public registered office: ' + id);
   }
@@ -107,18 +107,16 @@ function link(url, label, event = '') {
 }
 function render(org) {
   const url = site + pathFor(org);
-  const localTitle = org.city && !org.name.toLowerCase().includes(org.city.toLowerCase())
-    ? org.name + ' in ' + org.city : org.name;
-  const title = localTitle + ' | The Child Lens';
+  const title = org.name + ' | The Child Lens';
   const office = offices[org.id];
   const institutional = model.isInstitutional(org);
-  const place = [office?.city || org.city, office?.country || org.country].filter(Boolean).join(', ');
+  const place = [office?.city || org.city, office?.region, office?.country || org.country].filter(Boolean).join(', ');
   const description = org.description || [org.name, org.type, place].filter(Boolean).join(' · ');
   const website = httpsUrl(org.website);
   const founded = model.foundingLabel(org);
   const facts = [
     org.type && escape(org.type),
-    place && escape(place),
+    place && escape(office ? 'Registered office: ' + place : place),
     founded && escape(founded)
   ].filter(Boolean);
   const review = org.verification === 'Needs review (incomplete record)' ? 'Some details still need checking.'
@@ -127,7 +125,7 @@ function render(org) {
   const entity = {
     '@type': org.type === "Children's hospital" ? 'Hospital' : 'Organization',
     '@id': url + '#organisation', name: org.name, description: org.description || undefined,
-    url: website, address: place ? { '@type': 'PostalAddress', streetAddress: office?.street, postalCode: office?.postal_code,
+    url: website, address: place ? { '@type': 'PostalAddress', streetAddress: office?.street, postalCode: office?.postal_code, addressRegion: office?.region,
       addressLocality: office?.city || org.city || undefined,
       addressCountry: office?.country || org.country || undefined } : undefined,
     foundingDate: founded ? String(org.founding_year) : undefined
@@ -181,7 +179,7 @@ ${httpsUrl(org.linkedin_url) ? link(httpsUrl(org.linkedin_url), 'LinkedIn') : ''
 <div class="profile-grid">
 <section class="profile-panel profile-location" id="location" aria-labelledby="location-title">
 <h2 id="location-title">Location</h2>
-${office ? '<p class="profile-label">Registered office</p><p class="profile-legal-name">' + escape(office.legal_name) + '</p><address>' + [office.street, office.postal_code, office.city, office.country].filter(Boolean).map(escape).join('<br>') + '</address><p class="profile-note">The legal registered office of the organisation responsible for this listing.</p>' : '<p class="profile-place">' + escape(place || 'Location not listed yet.') + '</p>' + (institutional ? '<p class="profile-note">Registered office address awaiting confirmation.</p>' : '')}
+${office ? '<p class="profile-label">Registered office</p><p class="profile-legal-name">' + escape(office.legal_name) + '</p><address>' + [office.street, office.postal_code, [office.city, office.region].filter(Boolean).join(', '), office.country].filter(Boolean).map(escape).join('<br>') + '</address><p class="profile-note">The legal registered office of the organisation responsible for this listing.</p>' : '<p class="profile-place">' + escape(place || 'Location not listed yet.') + '</p>' + (institutional ? '<p class="profile-note">Registered office address awaiting confirmation.</p>' : '')}
 ${located ? '<nav class="profile-actions" aria-label="Location links">' + link('/map/?organisation=' + slugs[org.id], 'Show on map', 'profile_to_map') + '</nav>' : ''}
 </section>
 ${details ? '<section class="profile-panel profile-details" aria-labelledby="details-title"><h2 id="details-title">Organisation details</h2><dl>' + details + '</dl></section>' : ''}

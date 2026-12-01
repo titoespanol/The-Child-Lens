@@ -244,6 +244,160 @@
     "country": "Estonia",
     "lat": 59.3971935,
     "lng": 24.7033351
+  },
+  "hospital-beatrix-children-s-hospital-nl": {
+    "legal_name": "Universitair Medisch Centrum Groningen",
+    "street": "Hanzeplein 1",
+    "postal_code": "9713GZ",
+    "city": "Groningen",
+    "country": "Netherlands",
+    "lat": 53.2232991,
+    "lng": 6.5738651
+  },
+  "hospital-department-of-paediatrics-and-adolescent-medicine-aarhus-university-hospital-dk": {
+    "legal_name": "Region Midtjylland",
+    "street": "Skottenborg 26",
+    "postal_code": "8800",
+    "city": "Viborg",
+    "country": "Denmark",
+    "lat": 56.453537,
+    "lng": 9.401334
+  },
+  "hospital-kinderspital-zurich-ch": {
+    "legal_name": "Universitäts-Kinderspital Zürich - Eleonorenstiftung",
+    "street": "Lenggstrasse 30",
+    "postal_code": "8008",
+    "city": "Zürich",
+    "country": "Switzerland",
+    "lat": 47.3516985,
+    "lng": 8.5712476
+  },
+  "hospital-oslo-university-hospital-division-of-paediatric-and-adolescent-medicine-no": {
+    "legal_name": "OSLO UNIVERSITETSSYKEHUS HF",
+    "street": "Kirkeveien 166",
+    "postal_code": "0450",
+    "city": "Oslo",
+    "country": "Norway",
+    "lat": 59.936936,
+    "lng": 10.737058
+  },
+  "hospital-princess-elisabeth-children-s-hospital-be": {
+    "legal_name": "Universiteit Gent",
+    "street": "Sint-Pietersnieuwstraat 25",
+    "postal_code": "9000",
+    "city": "Gent",
+    "country": "Belgium",
+    "lat": 51.0471689,
+    "lng": 3.7282075
+  },
+  "hospital-st-anna-kinderspital-at": {
+    "legal_name": "St. Anna Kinderspital GmbH",
+    "street": "Kinderspitalgasse 6",
+    "postal_code": "1090",
+    "city": "Wien",
+    "country": "Austria",
+    "lat": 48.2162149,
+    "lng": 16.3443714
+  },
+  "kidsx-1": {
+    "legal_name": "ADVOCATE HEALTH AND HOSPITALS CORPORATION",
+    "street": "C/O THE CORPORATION COMPANY, 600 S 2ND ST, STE 104",
+    "postal_code": "62704-2550",
+    "city": "SPRINGFIELD",
+    "country": "United States",
+    "lat": 39.7959182,
+    "lng": -89.6530217,
+    "region": "IL"
+  },
+  "kidsx-10": {
+    "legal_name": "The Children's Mercy Hospital",
+    "street": "C/O C T CORPORATION SYSTEM, 5661 Telegraph Rd, Ste 4B",
+    "postal_code": "63129-4275",
+    "city": "Saint Louis",
+    "country": "United States",
+    "lat": 38.4665744,
+    "lng": -90.306559,
+    "region": "MO"
+  },
+  "kidsx-12": {
+    "legal_name": "CHILDREN'S HOSPITAL OF WISCONSIN, INC.",
+    "street": "999 N. 92ND STREET, MS C760",
+    "postal_code": "53226",
+    "city": "MILWAUKEE",
+    "country": "United States",
+    "lat": 43.0417281,
+    "lng": -88.0268965,
+    "region": "WI"
+  },
+  "kidsx-14": {
+    "legal_name": "CHILDREN'S HOSPITAL MEDICAL CENTER",
+    "street": "255 E. FIFTH STREET, #1900",
+    "postal_code": "45202",
+    "city": "CINCINNATI",
+    "country": "United States",
+    "lat": 39.1011595,
+    "lng": -84.5082583,
+    "region": "OH"
+  },
+  "kidsx-20": {
+    "legal_name": "ANN & ROBERT H. LURIE CHILDREN'S HOSPITAL OF CHICAGO",
+    "street": "225 E CHICAGO AVE BOX 261",
+    "postal_code": "60611",
+    "city": "CHICAGO",
+    "country": "United States",
+    "lat": 41.8962676,
+    "lng": -87.6218705,
+    "region": "IL"
+  },
+  "kidsx-24": {
+    "legal_name": "OSF HEALTHCARE SYSTEM",
+    "street": "124 SW ADAMS STREET",
+    "postal_code": "61602",
+    "city": "PEORIA",
+    "country": "United States",
+    "lat": 40.6908815,
+    "lng": -89.5902804,
+    "region": "IL"
+  },
+  "kidsx-25": {
+    "legal_name": "INDIANA UNIVERSITY HEALTH, INC.",
+    "street": "340 West 10th Street",
+    "postal_code": "46202",
+    "city": "Indianapolis",
+    "country": "United States",
+    "lat": 39.7815684,
+    "lng": -86.1651741,
+    "region": "IN"
+  },
+  "kidsx-27": {
+    "legal_name": "SEATTLE CHILDREN'S HOSPITAL",
+    "street": "C/O CORPORATION SERVICE COMPANY, 300 DESCHUTES WAY SW, STE 208, MC-CSC1",
+    "postal_code": "98501",
+    "city": "TUMWATER",
+    "country": "United States",
+    "lat": 47.0131763,
+    "lng": -122.9051995,
+    "region": "WA"
+  },
+  "kidsx-29": {
+    "legal_name": "Texas Children's Hospital",
+    "street": "C/O CAPITOL CORPORATE SERVICES, INC, 1501 S MOPAC EXPY STE 220",
+    "postal_code": "78746",
+    "city": "AUSTIN",
+    "country": "United States",
+    "lat": 30.26128,
+    "lng": -97.7896037,
+    "region": "TX"
+  },
+  "kidsx-5": {
+    "legal_name": "Children's Health System of Texas",
+    "street": "C/O C T CORPORATION SYSTEM, 1999 BRYAN ST., STE. 900",
+    "postal_code": "75201",
+    "city": "DALLAS",
+    "country": "United States",
+    "lat": 32.7848118,
+    "lng": -96.7971807,
+    "region": "TX"
   }
 };
   for (const office of Object.values(offices)) Object.freeze(office);

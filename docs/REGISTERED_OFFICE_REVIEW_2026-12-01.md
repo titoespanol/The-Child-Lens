@@ -1,6 +1,6 @@
 # Registered-office review — 1 December 2026
 
-27 of 105 eligible institutional listings now have verified registered-office addresses and map coordinates. 78 remain. Street addresses remain hidden for other organisation types.
+43 of 105 eligible institutional listings now have verified registered-office addresses and map coordinates. 62 remain. Street addresses remain hidden for other organisation types.
 
 Batch 2 adds 15 listings. Legal entities were checked against institutional legal notices, government registers, constitutions or statutory headquarters records. Coordinate lookups were reviewed before publication; road-only and transport-stop matches were rejected.
 
@@ -25,3 +25,11 @@ Supporting evidence is stored in the existing private SQL audit under `registere
 - Tallinn Children's Hospital — Sihtasutus Tallinna Lastehaigla, Tallinn
 
 Validation: profile generation consistency; all 184 profile layouts; minimal Map/Directory cards; saved organisations; public names and legacy links; original-data preservation.
+
+## Batch 3
+
+Added 16 offices validated against issued, active and fully corroborated GLEIF legal-entity records. Registered-agent addresses are retained when they are the legal address recorded for the responsible hospital or operator. Unrelated foundations, pension trusts and similarly named entities were rejected. Street-only, incorrect-state and other ambiguous coordinate matches remain unpublished.
+
+Added US state abbreviations to the full registered-office addresses and structured data. Profile titles now use the company name only; the heading facts explicitly label registered-office locations, preventing a legal-agent city from being presented as the hospital’s clinical location.
+
+Supporting legal-register and coordinate evidence is retained privately under `registered-offices-2026-12-01-batch03`.
