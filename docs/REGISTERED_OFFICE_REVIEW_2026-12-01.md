@@ -1,6 +1,6 @@
 # Registered-office review — 1 December 2026
 
-43 of 105 eligible institutional listings now have verified registered-office addresses and map coordinates. 62 remain. Street addresses remain hidden for other organisation types.
+52 of 105 eligible institutional listings now have verified registered-office addresses and map coordinates. 53 remain. Street addresses remain hidden for other organisation types.
 
 Batch 2 adds 15 listings. Legal entities were checked against institutional legal notices, government registers, constitutions or statutory headquarters records. Coordinate lookups were reviewed before publication; road-only and transport-stop matches were rejected.
 
@@ -33,3 +33,11 @@ Added 16 offices validated against issued, active and fully corroborated GLEIF l
 Added US state abbreviations to the full registered-office addresses and structured data. Profile titles now use the company name only; the heading facts explicitly label registered-office locations, preventing a legal-agent city from being presented as the hospital’s clinical location.
 
 Supporting legal-register and coordinate evidence is retained privately under `registered-offices-2026-12-01-batch03`.
+
+## Batch 4
+
+Added nine offices from official corporate registers, institutional legal notices, statutory health-service information and legal-entity-control filings: Erasmus MC, NCCHD Japan, Osaka Prefectural Hospital Organization, Morozov, Dmitry Rogachev, LMU Klinikum, Guy’s and St Thomas’, Heidelberg’s clinical operator and CAHS Western Australia.
+
+Osaka’s parent-office pin uses the exact location published by Japan’s Ministry of Health medical-institution directory, corroborated against the government corporate registered address. Named campus coordinates were retained only where the newly verified legal address is at that same campus. Transport-stop and nearby-museum candidates were rejected.
+
+Supporting evidence is stored in the private SQL audit under `registered-offices-2026-12-01-batch04`.

@@ -395,5 +395,87 @@
     "lat": 32.7848118,
     "lng": -96.7971807,
     "region": "TX"
+  },
+  "hospital-erasmus-mc-sophia-children-s-hospital-nl": {
+    "legal_name": "Erasmus Universitair Medisch Centrum Rotterdam",
+    "street": "Dr. Molewaterplein 40",
+    "postal_code": "3015 GD",
+    "city": "Rotterdam",
+    "country": "Netherlands",
+    "lat": 51.9109324,
+    "lng": 4.4680514
+  },
+  "hospital-national-center-for-child-health-and-development-jp": {
+    "legal_name": "National Center for Child Health and Development",
+    "street": "2-10-1 Okura, Setagaya-ku",
+    "postal_code": "157-8535",
+    "city": "Tokyo",
+    "country": "Japan",
+    "lat": 35.6333011,
+    "lng": 139.6121225
+  },
+  "hospital-osaka-women-s-and-children-s-hospital-jp": {
+    "legal_name": "Osaka Prefectural Hospital Organization",
+    "street": "3-1-69 Otemae, Chuo-ku",
+    "postal_code": "541-8567",
+    "city": "Osaka",
+    "country": "Japan",
+    "lat": 34.684649,
+    "lng": 135.520051
+  },
+  "hospital-morozov-children-s-city-clinical-hospital-ru": {
+    "legal_name": "Morozov Children’s City Clinical Hospital, Moscow Department of Health",
+    "street": "4th Dobryninsky Lane, 1/9",
+    "postal_code": "119049",
+    "city": "Moscow",
+    "country": "Russia",
+    "lat": 55.7260591,
+    "lng": 37.6178564
+  },
+  "hospital-dmitry-rogachev-national-medical-research-center-of-pediatric-hematology-oncology-and-immunology-ru": {
+    "legal_name": "Dmitry Rogachev National Medical Research Center of Pediatric Hematology, Oncology and Immunology",
+    "street": "1 Samory Mashela Street",
+    "postal_code": "117997",
+    "city": "Moscow",
+    "country": "Russia",
+    "lat": 55.6538986,
+    "lng": 37.4946058
+  },
+  "hospital-dr-von-hauner-children-s-hospital-de": {
+    "legal_name": "Klinikum der Universität München",
+    "street": "Marchioninistraße 15",
+    "postal_code": "81377",
+    "city": "München",
+    "country": "Germany",
+    "lat": 48.1107057,
+    "lng": 11.4693622
+  },
+  "hospital-evelina-london-children-s-hospital-gb": {
+    "legal_name": "Guy’s and St Thomas’ NHS Foundation Trust",
+    "street": "4th Floor, Gassiot House, St Thomas’ Hospital, Westminster Bridge Road",
+    "postal_code": "SE1 7EH",
+    "city": "London",
+    "country": "United Kingdom",
+    "lat": 51.5002352,
+    "lng": -0.1180469
+  },
+  "hospital-hopp-children-s-cancer-center-heidelberg-kitz-de": {
+    "legal_name": "Universitätsklinikum Heidelberg",
+    "street": "Im Neuenheimer Feld 672",
+    "postal_code": "69120",
+    "city": "Heidelberg",
+    "country": "Germany",
+    "lat": 49.4199105,
+    "lng": 8.6676026
+  },
+  "hospital-perth-children-s-hospital-au": {
+    "legal_name": "Child and Adolescent Health Service",
+    "street": "Level 5, Perth Children’s Hospital, 15 Hospital Avenue",
+    "postal_code": "6009",
+    "city": "Nedlands",
+    "region": "WA",
+    "country": "Australia",
+    "lat": -31.9693254,
+    "lng": 115.8170862
   }
 }
