@@ -9,7 +9,7 @@
   // Publishable browser key only. Never put a service-role/secret key in this client.
   const SUPABASE_ANON_KEY = 'sb_publishable_P_gC6PJRohYkXn1nMBGC4A_bHKkQmef';
   // Match the anon SELECT grants. New database columns are opt-in.
-  const publicFields = Object.freeze(['id','name','logo_enabled','type','stage','city','country','lat','lng','website','sourceUrl','sourceType','verification','description','technology','focus','founding_year','founding_year_source_url']);
+  const publicFields = Object.freeze(['id','name','logo_enabled','type','stage','city','country','lat','lng','website','verification','description','technology','focus','founding_year','founding_year_verified']);
   async function readPublicOrganisations({ timeout = 5000 } = {}) {
     const rows = [];
     const ids = new Set();
@@ -62,7 +62,7 @@
     if (org.id === 'seed-1') return '';
     const year=org.founding_year;
     if(!Number.isInteger(year)||year<1000||year>new Date().getFullYear())return '';
-    try{const source=new URL(org.founding_year_source_url);if(source.protocol!=='https:'||source.username||source.password)return '';}catch{return '';}
+    if (org.founding_year_verified !== true) return '';
     return `Founded ${year}`;
   }
   const wrapLongitude = lng => ((lng + 180) % 360 + 360) % 360 - 180;

@@ -46,12 +46,10 @@
         }
         continue;
       }
-      const url = sourceUrl(row.sourceUrl);
-      if (!url) continue;
       if (listed.has(name)) continue;
       listed.add(name);
       const matching = remaining.filter(person => key(person.name) === name);
-      const member = {name: row.name, role: row.role, sourceUrl: url};
+      const member = {name: row.name, role: row.role};
       if (matching.length === 1) {
         const match = matching[0];
         // Only an explicit organisation title on a public affiliation overrides a sourced role.
@@ -71,7 +69,7 @@
   function load(id, {fresh = false} = {}) {
     id = String(id);
     if (!fresh && inFlight.has(id)) return inFlight.get(id);
-    publishedTeam ??= read(fetch('/map/data/organisation-team.json?v=20261128-profile-links', {signal: AbortSignal.timeout(5000)}))
+    publishedTeam ??= read(fetch('/map/data/organisation-team.json?v=20261201-private-evidence', {signal: AbortSignal.timeout(5000)}))
       .catch(error => { publishedTeam = null; throw error; });
     const affiliations = read(fetch(`${supabase}/rest/v1/rpc/list_public_affiliations`, {
       method: 'POST', headers: {apikey, 'Content-Type': 'application/json'},

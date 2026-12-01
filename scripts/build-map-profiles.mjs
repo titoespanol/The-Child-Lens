@@ -115,7 +115,7 @@ function render(org) {
   const website = httpsUrl(org.website);
   const founded = model.foundingLabel(org);
   const facts = [
-    org.type && escape(org.type),
+    org.type && escape(org.id === 'seed-1' ? 'Venture Builder and Advisory Firm' : org.type),
     place && escape(office ? 'Registered office: ' + place : place),
     founded && escape(founded)
   ].filter(Boolean);

@@ -17,7 +17,8 @@ assert.equal(model.foundingLabel(tcl),'');
 assert.match(model.presentation(tcl).description,/Venture Builder and Advisory Firm/);
 assert.equal(model.presentation(tcl).type,tcl.type); // Existing filters keep working.
 assert.equal(tcl.founding_year,2025);
-assert.ok(tcl.sourceUrl);
+assert(!Object.hasOwn(tcl, 'sourceUrl'));
+assert(!model.publicFields.includes('founding_year_source_url'));
 for (const org of rows) {
   const html = fs.readFileSync(new URL('../map/organisations/'+slugs[org.id]+'/index.html', 'file://' + __filename),'utf8');
   assert(!html.includes('data-usage="source_open"'));

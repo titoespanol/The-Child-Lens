@@ -24,7 +24,7 @@
 ## Resources
 
 - [Homepage](https://thechildlens.com/)
-- [Children’s health organisation directory](https://thechildlens.com/directory/): Public profiles in the Mapping Children’s Health project, with organisation details and available source links.
+- [Children’s health organisation directory](https://thechildlens.com/directory/): Public profiles in the Mapping Children’s Health project, with organisation details, teams and affiliations.
 - [About Us](https://thechildlens.com/about/): People behind The Child Lens and the Trusted Experts network.
 - [Design System](https://thechildlens.com/design-system/)
 - [llms-full.txt](https://thechildlens.com/llms-full.txt): Extended version of this file with full team bios and brand details.

@@ -1,12 +1,12 @@
 'use strict';
 (() => {
   const gaId = 'G-QLRVCZBDF1';
-  const key = 'mch-optional-measurement-v2-' + gaId;
+  const key = 'mch-optional-measurement-v3-' + gaId;
   const profile = /^\/map\/organisations\/[a-z0-9_-]+\/$/.test(location.pathname);
   const settings = location.pathname === '/map/cookies.html';
   const discovery = ['/map/', '/map/index.html', '/directory', '/directory/', '/map/directory.html'].includes(location.pathname);
   const sitePages = new Set(['/','/index.html','/about/','/about/index.html','/design-system/','/design-system/index.html',
-    '/map/about.html','/map/accessibility.html','/map/terms.html','/map/privacy.html','/map/contribute.html']);
+    '/map/team.html','/map/network.html','/map/about.html','/map/accessibility.html','/map/terms.html','/map/privacy.html','/map/contribute.html']);
   if (!['thechildlens.com', 'www.thechildlens.com'].includes(location.hostname)) return;
   if (!profile && !settings && !discovery && !sitePages.has(location.pathname)) return;
   const canonical = location.origin + location.pathname;
@@ -15,6 +15,18 @@
   }
   let allowed = readChoice() === 'yes';
   let started = false;
+  const clarityId = 'zmg56ajjde';
+  function startClarity() {
+    // Record public reading pages only; account, search and auth flows stay outside recordings.
+    const readingPage = ['/', '/index.html', '/about/', '/about/index.html'].includes(location.pathname) || profile;
+    if (!readingPage || location.search || location.hash) return;
+    const mask = () => { if (document.documentElement.getAttribute('data-clarity-mask') !== 'true') document.documentElement.setAttribute('data-clarity-mask', 'true'); };
+    mask();
+    new MutationObserver(mask).observe(document.documentElement, {attributes:true, attributeFilter:['data-clarity-mask']});
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity('consentv2', {analytics_Storage: 'granted', ad_Storage: 'denied'});
+    script('https://www.clarity.ms/tag/' + clarityId);
+  }
   function script(url) {
     const tag = document.createElement('script');
     tag.async = true;
@@ -34,6 +46,7 @@
       allow_google_signals: false, allow_ad_personalization_signals: false});
     window.gtag('event', 'page_view', {page_location: canonical, page_referrer: ''});
     script('https://www.googletagmanager.com/gtag/js?id=' + gaId);
+    startClarity();
   }
   const events = new Set(['map_pin_open','map_search','map_filter','profile_open','source_open',
     'website_open','profile_to_map','listing_link_copy','fit_map']);
@@ -52,9 +65,10 @@
   function revoke() {
     window['ga-disable-' + gaId] = true;
     window.gtag?.('consent', 'update', {analytics_storage:'denied'});
+    window.clarity?.('consentv2', {analytics_Storage:'denied', ad_Storage:'denied'});
     for (const pair of document.cookie.split(';')) {
       const name = pair.split('=')[0].trim();
-      if (!/^_ga($|_)/.test(name)) continue;
+      if (!/^(_ga($|_)|_clck$|_clsk$)/.test(name)) continue;
       for (const domain of ['', ';domain=thechildlens.com', ';domain=' + location.hostname]) {
         document.cookie = name + '=;max-age=0;path=/' + domain;
       }
@@ -67,7 +81,7 @@
   heading.className = 'measurement-choice-title';
   heading.textContent = 'Cookies';
   const message = document.createElement('p');
-  message.textContent = 'Optional cookies help us understand visits across The Child Lens website.';
+  message.textContent = 'We use analytics cookies to understand visits and page interactions. You can accept or reject them.';
   const notice = document.createElement('a');
   notice.href = '/map/cookies.html';
   notice.textContent = 'Learn about how we use Cookies';
@@ -100,7 +114,12 @@
   if (settings) {
     document.getElementById('measurement-settings').append(status, panel);
     notice.remove();
-  } else document.body.append(panel);
+  } else {
+    const mount = () => { if (!panel.isConnected) document.body.append(panel); };
+    mount();
+    // The exported homepage hydrates after deferred scripts and replaces body children.
+    new MutationObserver(mount).observe(document.body, {childList: true});
+  }
   render(readChoice());
   start();
   window.addEventListener('pageshow', e => {

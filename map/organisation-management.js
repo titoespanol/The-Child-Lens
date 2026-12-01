@@ -23587,3345 +23587,2399 @@
 
   // data/organisations.json
   var organisations_default = [
-    {
-      id: "seed-1",
-      name: "The Child Lens",
-      type: "Venture builder",
-      city: "Barcelona",
-      country: "Spain",
-      lat: 41.3879,
-      lng: 2.1699,
-      website: "https://thechildlens.com",
-      sourceUrl: "https://thechildlens.com",
-      sourceType: "user-provided",
-      verification: "verified",
-      description: "Barcelona-based venture builder dedicated to advancing children's health innovation, working with clinicians, startups, and researchers to turn promising pediatric solutions into viable ventures.",
-      technology: [
-        "MedTech",
-        "Biotech",
-        "Digital health",
-        "Therapeutics"
-      ],
-      focus: [
-        "Cross-specialty",
-        "Paediatric innovation"
-      ]
-    },
-    {
-      id: "seed-2",
-      name: "Brightline",
-      type: "Startup",
-      city: "San Mateo",
-      country: "United States",
-      lat: 37.563,
-      lng: -122.3255,
-      website: "https://www.hellobrightline.com",
-      sourceUrl: "https://www.hellobrightline.com/about",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      description: "Comprehensive virtual mental and behavioral healthcare platform tailored specifically for children, adolescents, and their families.",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "Mental health",
-        "Behavioural health"
-      ]
-    },
-    {
-      id: "seed-3",
-      name: "Manatee",
-      type: "Startup",
-      city: "Los Angeles",
-      country: "United States",
-      lat: 34.0522,
-      lng: -118.2437,
-      website: "https://getmanatee.com",
-      sourceUrl: "https://getmanatee.com/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      description: "Virtual mental healthcare and family-therapy platform integrating clinical coaching and digital tracking tools for children and parents.",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "Mental health",
-        "Family therapy"
-      ]
-    },
-    {
-      id: "seed-4",
-      name: "Fort Health",
-      type: "Startup",
-      city: "New York",
-      country: "United States",
-      lat: 40.7128,
-      lng: -74.006,
-      website: "https://www.forthealth.org",
-      sourceUrl: "https://www.forthealth.org/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      description: "Child and adolescent tele-mental health provider built in clinical partnership with the Child Mind Institute to treat pediatric anxiety and depression.",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "Mental health",
-        "Child psychology"
-      ]
-    },
-    {
-      id: "seed-5",
-      name: "Nen",
-      type: "Startup",
-      city: "Barcelona",
-      country: "Spain",
-      lat: 41.3905,
-      lng: 2.165,
-      website: "https://www.nen.health",
-      sourceUrl: "https://www.nen.health/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      description: "Digital health startup developing evidence-based therapeutic video games to manage acute and chronic pain in pediatric oncology patients.",
-      technology: [
-        "Digital therapeutics",
-        "Gamification"
-      ],
-      focus: [
-        "Paediatric oncology",
-        "Pain management"
-      ]
-    },
-    {
-      id: "seed-6",
-      name: "Boston Children's Hospital",
-      type: "Children's hospital",
-      city: "Boston",
-      country: "United States",
-      lat: 42.3366,
-      lng: -71.1061,
-      website: "https://www.childrenshospital.org",
-      sourceUrl: "https://www.childrenshospital.org/research",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      description: "World-leading pediatric academic medical center and primary pediatric teaching affiliate of Harvard Medical School.",
-      technology: [
-        "Biomedical research",
-        "Clinical trials",
-        "Genomics"
-      ],
-      focus: [
-        "Paediatric care",
-        "Translational research",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "seed-7",
-      name: "Children's Hospital Los Angeles",
-      type: "Children's hospital",
-      city: "Los Angeles",
-      country: "United States",
-      lat: 34.0978,
-      lng: -118.2917,
-      website: "https://www.chla.org",
-      sourceUrl: "https://www.chla.org/research",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      description: "Academic pediatric medical center affiliated with the Keck School of Medicine of USC and founding institution of the KidsX digital accelerator.",
-      technology: [
-        "Biomedical research",
-        "HealthTech",
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric care",
-        "Paediatric innovation",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "seed-8",
-      name: "Great Ormond Street Hospital",
-      type: "Children's hospital",
-      city: "London",
-      country: "United Kingdom",
-      lat: 51.5225,
-      lng: -0.1206,
-      website: "https://www.gosh.nhs.uk",
-      sourceUrl: "https://www.gosh.nhs.uk/our-research/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      description: "International centre of clinical excellence in tertiary pediatrics and primary partner of the UCL GOSH Institute of Child Health.",
-      technology: [
-        "Gene therapy",
-        "Cell therapy",
-        "Clinical trials"
-      ],
-      focus: [
-        "Rare diseases",
-        "Paediatric surgery",
-        "Paediatric oncology"
-      ]
-    },
-    {
-      id: "seed-9",
-      name: "Sant Joan de D\xE9u Barcelona",
-      type: "Children's hospital",
-      city: "Barcelona",
-      country: "Spain",
-      lat: 41.381,
-      lng: 2.102,
-      website: "https://www.sjdhospitalbarcelona.org",
-      sourceUrl: "https://www.sjdhospitalbarcelona.org/en/research-innovation",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      description: "Leading pediatric and maternal university hospital in southern Europe and host institution of the i4KIDS pediatric innovation network.",
-      technology: [
-        "Biomedical research",
-        "MedTech",
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric care",
-        "Maternal and child health",
-        "Rare diseases"
-      ]
-    },
-    {
-      id: "seed-10",
-      name: "Boston Children's Innovation & Digital Health Accelerator",
-      type: "Innovation hub",
-      city: "Boston",
-      country: "United States",
-      lat: 42.338,
-      lng: -71.108,
-      website: "https://www.childrenshospital.org/research/innovation-digital-health-accelerator",
-      sourceUrl: "https://www.childrenshospital.org/research/innovation-digital-health-accelerator",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      description: "Internal innovation and digital health accelerator (IDHA) at Boston Children's Hospital advancing clinician-led medical devices and software.",
-      technology: [
-        "Digital health",
-        "HealthTech",
-        "Incubation"
-      ],
-      focus: [
-        "Paediatric innovation",
-        "Clinical workflows"
-      ]
-    },
-    {
-      id: "seed-11",
-      name: "Starlight Children's Foundation",
-      type: "Charity or foundation",
-      city: "Los Angeles",
-      country: "United States",
-      lat: 34.0522,
-      lng: -118.2437,
-      website: "https://www.starlight.org",
-      sourceUrl: "https://www.starlight.org/about",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      description: "Global children's charity delivering happiness, adaptive hospital wear, gaming stations, and emotional wellbeing programs to hospitalized children across 800+ hospitals.",
-      technology: [
-        "Patient experience",
-        "Gamification"
-      ],
-      focus: [
-        "Hospitalized children",
-        "Child wellbeing"
-      ]
-    },
-    {
-      id: "seed-12",
-      name: "Harmony Hybrid",
-      type: "Startup",
-      city: "Dublin",
-      country: "Ireland",
-      lat: 53.3361,
-      lng: -6.2978,
-      website: "https://harmonyhybrid.com",
-      sourceUrl: "https://harmonyhybrid.com/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Medical technology venture developing less invasive devices to optimize hybrid catheter-surgical procedures for neonates and infants with complex congenital heart defects.",
-      technology: [
-        "MedTech",
-        "Implantable devices"
-      ],
-      focus: [
-        "Congenital heart disease",
-        "Neonatal care"
-      ]
-    },
-    {
-      id: "seed-13",
-      name: "Chirpy Mood Science",
-      type: "Startup",
-      city: "Baldock",
-      country: "United Kingdom",
-      lat: 51.9897,
-      lng: -0.1887,
-      website: "https://wearechirpy.com",
-      sourceUrl: "https://wearechirpy.com/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Evidence-based child and adolescent emotional wellbeing company developing science-backed nutritional formulations and psycho-educational resources for young minds.",
-      technology: [
-        "Nutritional science",
-        "Digital health"
-      ],
-      focus: [
-        "Mental health",
-        "Neurodevelopment"
-      ]
-    },
-    {
-      id: "seed-14",
-      name: "Joey",
-      type: "Startup",
-      city: "London",
-      country: "United Kingdom",
-      lat: 51.5074,
-      lng: -0.1278,
-      website: "https://www.joeyfamily.com",
-      sourceUrl: "https://www.zinc.vc/news/spotlight-on-joey-building-the-future-of-childrens-healthcare/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "CQC-regulated chat-first digital pediatric consultation provider connecting parents directly on WhatsApp with NHS-trained child health specialists.",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "Primary care",
-        "Early childhood"
-      ]
-    },
-    {
-      id: "seed-15",
-      name: "La Health Rock",
-      type: "Other ecosystem partner",
-      city: "Panama City",
-      country: "Panama",
-      lat: 8.98,
-      lng: -79.52,
-      website: "https://healthrock.com",
-      sourceUrl: "https://healthrock.com/about/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      description: "Cross-border health education and engagement partner using multimedia, music, and interactive formats to promote pediatric and family wellness.",
-      technology: [
-        "Digital media",
-        "Patient education"
-      ],
-      focus: [
-        "Preventive health",
-        "Health literacy"
-      ]
-    },
-    {
-      id: "seed-16",
-      name: "Montana Partners",
-      type: "Investor",
-      city: "Barcelona",
-      country: "Spain",
-      lat: 41.3887,
-      lng: 2.1589,
-      website: "https://montana.partners",
-      sourceUrl: "https://montana.partners/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Specialised life science investment fund managed by Ship2B Ventures dedicated to backing early-stage companies solving unmet needs in children's health.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Paediatric innovation",
-        "Life sciences"
-      ]
-    },
-    {
-      id: "seed-17",
-      name: "Richi Childhood Cancer Foundation",
-      type: "Charity or foundation",
-      city: "Boston",
-      country: "United States",
-      lat: 42.3601,
-      lng: -71.0589,
-      website: "https://www.richifoundation.org",
-      sourceUrl: "https://www.richifoundation.org/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Nonprofit foundation with roots in Barcelona and Boston dedicated to advancing pediatric oncology outcomes through translational brain tumor research and family-centered initiatives.",
-      technology: [
-        "Translational research",
-        "Community support"
-      ],
-      focus: [
-        "Paediatric oncology",
-        "Brain tumours"
-      ]
-    },
-    {
-      id: "kidsx-1",
-      name: "Advocate Children\u2019s Hospital",
-      type: "Children's hospital",
-      city: "Oak Lawn",
-      country: "United States",
-      lat: 41.7218,
-      lng: -87.7326,
-      website: "https://www.advocatehealth.com/locations/advocate-childrens-hospital-oak-lawn",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Major Midwestern paediatric hospital and tertiary referral centre participating in the KidsX digital health consortium.",
-      technology: [
-        "Digital health",
-        "HealthTech"
-      ],
-      focus: [
-        "Paediatric care",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "kidsx-2",
-      name: "ALYN Hospital",
-      type: "Children's hospital",
-      city: "Jerusalem",
-      country: "Israel",
-      lat: 31.7674,
-      lng: 35.1611,
-      website: "https://www.alyn.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Comprehensive paediatric and adolescent rehabilitation hospital with an in-house assistive technology and innovation centre (ALYNnovation).",
-      technology: [
-        "Assistive technology",
-        "Rehabilitation robotics",
-        "Digital health"
-      ],
-      focus: [
-        "Physical rehabilitation",
-        "Neurodevelopmental disorders"
-      ]
-    },
-    {
-      id: "kidsx-3",
-      name: "Arkansas Children\u2019s",
-      type: "Children's hospital",
-      city: "Little Rock",
-      country: "United States",
-      lat: 34.7433,
-      lng: -92.2915,
-      website: "https://www.archildrens.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Tertiary pediatric health system and academic medical campus affiliated with the UAMS College of Medicine.",
-      technology: [
-        "Digital health",
-        "Clinical research"
-      ],
-      focus: [
-        "Paediatric care",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "kidsx-4",
-      name: "Goryeb Children\u2019s Hospital",
-      type: "Children's hospital",
-      city: "Morristown",
-      country: "United States",
-      lat: 40.7894,
-      lng: -74.4653,
-      website: "https://www.atlantichealth.org/locations/goryeb-childrens-hospital",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Comprehensive children's hospital on the Morristown Medical Center campus serving northern New Jersey.",
-      technology: [
-        "HealthTech",
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric care",
-        "Neonatal intensive care"
-      ]
-    },
-    {
-      id: "kidsx-5",
-      name: "Children\u2019s Health System of Texas",
-      type: "Children's hospital",
-      city: "Dallas",
-      country: "United States",
-      lat: 32.7997,
-      lng: -96.8375,
-      website: "https://www.childrens.com",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Major paediatric healthcare system anchored by Children's Medical Center Dallas and affiliated with UT Southwestern.",
-      technology: [
-        "Digital health",
-        "HealthTech"
-      ],
-      focus: [
-        "Paediatric care",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "kidsx-6",
-      name: "Children\u2019s Hospital Colorado",
-      type: "Children's hospital",
-      city: "Aurora",
-      country: "United States",
-      lat: 39.7437,
-      lng: -104.8384,
-      website: "https://www.childrenscolorado.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Academic pediatric hospital on the Anschutz Medical Campus with an active Center for Innovation.",
-      technology: [
-        "HealthTech",
-        "Digital health",
-        "MedTech"
-      ],
-      focus: [
-        "Paediatric innovation",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "kidsx-7",
-      name: "Children\u2019s Hospital New Orleans",
-      type: "Children's hospital",
-      city: "New Orleans",
-      country: "United States",
-      lat: 29.9248,
-      lng: -90.1264,
-      website: "https://www.chnola.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Free-standing tertiary paediatric medical center providing comprehensive multi-specialty care in Louisiana and the Gulf Coast.",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "Paediatric care",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "kidsx-8",
-      name: "Children\u2019s Hospital of Eastern Ontario",
-      type: "Children's hospital",
-      city: "Ottawa",
-      country: "Canada",
-      lat: 45.401,
-      lng: -75.6517,
-      website: "https://www.cheo.on.ca",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Bilingual paediatric health and research centre (CHEO) with a dedicated innovation and research institute.",
-      technology: [
-        "Digital health",
-        "Genomics"
-      ],
-      focus: [
-        "Paediatric care",
-        "Rare diseases"
-      ]
-    },
-    {
-      id: "kidsx-9",
-      name: "Children\u2019s Hospital Orange County",
-      type: "Children's hospital",
-      city: "Orange",
-      country: "United States",
-      lat: 33.7806,
-      lng: -117.8872,
-      website: "https://www.choc.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Southern California paediatric healthcare system (CHOC) and co-founding institution of the KidsX accelerator.",
-      technology: [
-        "HealthTech",
-        "Digital health",
-        "Artificial intelligence"
-      ],
-      focus: [
-        "Paediatric innovation",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "kidsx-10",
-      name: "Children\u2019s Mercy Hospital",
-      type: "Children's hospital",
-      city: "Kansas City",
-      country: "United States",
-      lat: 39.0837,
-      lng: -94.5804,
-      website: "https://www.childrensmercy.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Comprehensive paediatric medical centre known for the Children's Mercy Research Institute and genomic medicine programs.",
-      technology: [
-        "Genomics",
-        "Precision medicine",
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric genomics",
-        "Rare diseases"
-      ]
-    },
-    {
-      id: "kidsx-11",
-      name: "Children\u2019s Nebraska",
-      type: "Children's hospital",
-      city: "Omaha",
-      country: "United States",
-      lat: 41.2619,
-      lng: -96.0401,
-      website: "https://www.childrensnebraska.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Regional paediatric specialty healthcare center and teaching hospital affiliated with UNMC and Creighton.",
-      technology: [
-        "Digital health",
-        "HealthTech"
-      ],
-      focus: [
-        "Paediatric care",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "kidsx-12",
-      name: "Children\u2019s Wisconsin",
-      type: "Children's hospital",
-      city: "Milwaukee",
-      country: "United States",
-      lat: 43.0416,
-      lng: -88.0227,
-      website: "https://www.childrenswi.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Independent paediatric health system and research hospital partnered with the Medical College of Wisconsin.",
-      technology: [
-        "Digital health",
-        "Genomics"
-      ],
-      focus: [
-        "Paediatric care",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "kidsx-13",
-      name: "Children\u2019s Hospital of Philadelphia",
-      type: "Children's hospital",
-      city: "Philadelphia",
-      country: "United States",
-      lat: 39.9492,
-      lng: -75.1938,
-      website: "https://www.chop.edu",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "World-leading paediatric academic medical center (CHOP) with major cell and gene therapy commercialisation programs.",
-      technology: [
-        "Cell therapy",
-        "Gene therapy",
-        "Biotech",
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric oncology",
-        "Rare diseases",
-        "Paediatric innovation"
-      ]
-    },
-    {
-      id: "kidsx-14",
-      name: "Cincinnati Children\u2019s Hospital Medical Center",
-      type: "Children's hospital",
-      city: "Cincinnati",
-      country: "United States",
-      lat: 39.1415,
-      lng: -84.5009,
-      website: "https://www.cincinnatichildrens.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Top-tier academic paediatric medical institution with an active tech transfer office and biomedical research foundation.",
-      technology: [
-        "Biotech",
-        "MedTech",
-        "Digital health"
-      ],
-      focus: [
-        "Translational research",
-        "Paediatric innovation"
-      ]
-    },
-    {
-      id: "kidsx-15",
-      name: "Dayton Children\u2019s Hospital",
-      type: "Children's hospital",
-      city: "Dayton",
-      country: "United States",
-      lat: 39.7766,
-      lng: -84.1755,
-      website: "https://www.childrensdayton.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Regional paediatric referral centre serving the Miami Valley with specialised clinical and surgical services.",
-      technology: [
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric care",
-        "Mental health"
-      ]
-    },
-    {
-      id: "kidsx-16",
-      name: "Janet Weis Children\u2019s Hospital",
-      type: "Children's hospital",
-      city: "Danville",
-      country: "United States",
-      lat: 40.9678,
-      lng: -76.6046,
-      website: "https://www.geisinger.org/patient-care/find-a-location/janet-weis-childrens-hospital",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Paediatric specialty hospital within the Geisinger health system serving central and northeastern Pennsylvania.",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "Rural paediatric care",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "kidsx-17",
-      name: "Gillette Children\u2019s",
-      type: "Children's hospital",
-      city: "St Paul",
-      country: "United States",
-      lat: 44.9575,
-      lng: -93.0858,
-      website: "https://www.gillettechildrens.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Speciality children's hospital internationally recognized for complex neuromusculoskeletal, brain, and movement disorders.",
-      technology: [
-        "Assistive technology",
-        "Biomechanics",
-        "Surgical MedTech"
-      ],
-      focus: [
-        "Cerebral palsy",
-        "Neurodevelopmental disorders",
-        "Orthopaedics"
-      ]
-    },
-    {
-      id: "kidsx-18",
-      name: "Primary Children\u2019s Hospital",
-      type: "Children's hospital",
-      city: "Salt Lake City",
-      country: "United States",
-      lat: 40.7711,
-      lng: -111.8398,
-      website: "https://intermountainhealthcare.org/primary-childrens",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Intermountain Healthcare's tertiary paediatric hospital and primary teaching facility for the University of Utah.",
-      technology: [
-        "Precision genomics",
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric surgical care",
-        "Genomics"
-      ]
-    },
-    {
-      id: "kidsx-19",
-      name: "Joe DiMaggio Children\u2019s Hospital",
-      type: "Children's hospital",
-      city: "Hollywood",
-      country: "United States",
-      lat: 26.0195,
-      lng: -80.1775,
-      website: "https://www.jdch.com",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Freestanding tertiary paediatric facility part of Memorial Healthcare System serving South Florida.",
-      technology: [
-        "Digital health",
-        "MedTech"
-      ],
-      focus: [
-        "Paediatric cardiology",
-        "Paediatric care"
-      ]
-    },
-    {
-      id: "kidsx-20",
-      name: "Ann & Robert H. Lurie Children\u2019s Hospital of Chicago",
-      type: "Children's hospital",
-      city: "Chicago",
-      country: "United States",
-      lat: 41.8967,
-      lng: -87.6217,
-      website: "https://www.luriechildrens.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Major urban academic paediatric medical centre affiliated with Northwestern University Feinberg School of Medicine.",
-      technology: [
-        "Digital health",
-        "MedTech",
-        "Biotech"
-      ],
-      focus: [
-        "Paediatric care",
-        "Translational research"
-      ]
-    },
-    {
-      id: "kidsx-21",
-      name: "Shawn Jenkins Children\u2019s Hospital",
-      type: "Children's hospital",
-      city: "Charleston",
-      country: "United States",
-      lat: 32.7844,
-      lng: -79.9547,
-      website: "https://musckids.org/our-locations/shawn-jenkins-childrens-hospital",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "State-of-the-art maternal and children's hospital facility at the Medical University of South Carolina (MUSC).",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "Maternal and fetal care",
-        "Paediatric cardiac care"
-      ]
-    },
-    {
-      id: "kidsx-22",
-      name: "Nicklaus Children\u2019s Health System",
-      type: "Children's hospital",
-      city: "Miami",
-      country: "United States",
-      lat: 25.7431,
-      lng: -80.2934,
-      website: "https://www.nicklauschildrens.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Comprehensive South Florida children's hospital system with a designated Baby's Heart and Brain Institute.",
-      technology: [
-        "Digital health",
-        "AI diagnostics"
-      ],
-      focus: [
-        "Paediatric neurology",
-        "Paediatric cardiology"
-      ]
-    },
-    {
-      id: "kidsx-23",
-      name: "Doernbecher Children\u2019s Hospital",
-      type: "Children's hospital",
-      city: "Portland",
-      country: "United States",
-      lat: 45.4988,
-      lng: -122.6888,
-      website: "https://www.ohsu.edu/doernbecher",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Full-service academic paediatric medical centre integrated into Oregon Health & Science University (OHSU).",
-      technology: [
-        "Biotech",
-        "Clinical trials"
-      ],
-      focus: [
-        "Paediatric oncology",
-        "Rare diseases"
-      ]
-    },
-    {
-      id: "kidsx-24",
-      name: "OSF Children\u2019s Hospital of Illinois",
-      type: "Children's hospital",
-      city: "Peoria",
-      country: "United States",
-      lat: 40.7022,
-      lng: -89.5857,
-      website: "https://www.osfhealthcare.org/childrens-hospital/",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Downstate Illinois comprehensive children's teaching hospital and clinical simulation partner via Jump Trading Simulation.",
-      technology: [
-        "Medical simulation",
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric critical care",
-        "Congenital heart care"
-      ]
-    },
-    {
-      id: "kidsx-25",
-      name: "Riley Hospital for Children",
-      type: "Children's hospital",
-      city: "Indianapolis",
-      country: "United States",
-      lat: 39.7788,
-      lng: -86.1798,
-      website: "https://www.rileychildrens.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Indiana University Health's comprehensive paediatric and adolescent academic hospital.",
-      technology: [
-        "Biotech",
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric care",
-        "Translational research"
-      ]
-    },
-    {
-      id: "kidsx-26",
-      name: "Schneider Children\u2019s Medical Center of Israel",
-      type: "Children's hospital",
-      city: "Petah Tikva",
-      country: "Israel",
-      lat: 32.0888,
-      lng: 34.8697,
-      website: "https://www.schneider.org.il",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Dedicated tertiary paediatric hospital in Israel, leading in organ transplantation and paediatric innovation partnerships.",
-      technology: [
-        "MedTech",
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric surgery",
-        "Organ transplantation",
-        "Paediatric oncology"
-      ]
-    },
-    {
-      id: "kidsx-27",
-      name: "Seattle Children\u2019s Hospital",
-      type: "Children's hospital",
-      city: "Seattle",
-      country: "United States",
-      lat: 47.6627,
-      lng: -122.2828,
-      website: "https://www.seattlechildrens.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Pacific Northwest paediatric referral centre and home to Seattle Children's Research Institute, pioneered in CAR-T cell trials.",
-      technology: [
-        "Immunotherapy",
-        "Cell therapy",
-        "Biotech"
-      ],
-      focus: [
-        "Paediatric oncology",
-        "Immunotherapy"
-      ]
-    },
-    {
-      id: "kidsx-28",
-      name: "Helen DeVos Children\u2019s Hospital",
-      type: "Children's hospital",
-      city: "Grand Rapids",
-      country: "United States",
-      lat: 42.9709,
-      lng: -85.6601,
-      website: "https://www.corewellhealth.org/helen-devos-childrens-hospital",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Tertiary children's hospital part of Corewell Health serving western Michigan with comprehensive pediatric services.",
-      technology: [
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric care",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "kidsx-29",
-      name: "Texas Children\u2019s Hospital",
-      type: "Children's hospital",
-      city: "Houston",
-      country: "United States",
-      lat: 29.7093,
-      lng: -95.3995,
-      website: "https://www.texaschildrens.org",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Largest children's hospital in the United States, affiliated with Baylor College of Medicine in the Texas Medical Center.",
-      technology: [
-        "Biotech",
-        "MedTech",
-        "Genomics",
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric cardiology",
-        "Paediatric oncology",
-        "Fetal medicine"
-      ]
-    },
-    {
-      id: "kidsx-30",
-      name: "UVA Children\u2019s",
-      type: "Children's hospital",
-      city: "Charlottesville",
-      country: "United States",
-      lat: 38.0326,
-      lng: -78.4987,
-      website: "https://childrens.uvahealth.com",
-      sourceUrl: "https://kidsx.health/kidsx-member-organizations/",
-      sourceType: "KidsX member list",
-      verification: "verified",
-      description: "Academic pediatric hospital affiliated with the University of Virginia Health System.",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "Paediatric care",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "i4kids-1",
-      name: "Children\u2019s Clinical University Hospital",
-      type: "Children's hospital",
-      city: "Riga",
-      country: "Latvia",
-      lat: 56.9225,
-      lng: 24.0856,
-      website: "https://www.bkus.lv",
-      sourceUrl: "https://eithealth.eu/wp-content/uploads/2025/04/i4KIDS-WHITEPAPER_FINAL.pdf",
-      sourceType: "i4KIDS-EUROPE consortium",
-      verification: "verified",
-      description: "Latvia's primary specialised tertiary paediatric university hospital (BKUS) and i4KIDS-EUROPE consortium member.",
-      technology: [
-        "Digital health",
-        "Clinical research"
-      ],
-      focus: [
-        "Paediatric care",
-        "Rare diseases"
-      ]
-    },
-    {
-      id: "i4kids-2",
-      name: "HUS Helsinki University Hospital",
-      type: "Children's hospital",
-      city: "Helsinki",
-      country: "Finland",
-      lat: 60.1887,
-      lng: 24.9073,
-      website: "https://www.hus.fi/en/patient/hospitals-and-units/new-childrens-hospital",
-      sourceUrl: "https://eithealth.eu/wp-content/uploads/2025/04/i4KIDS-WHITEPAPER_FINAL.pdf",
-      sourceType: "i4KIDS-EUROPE consortium",
-      verification: "verified",
-      description: "Nordic centre of excellence at the New Children's Hospital (Uusi lastensairaala) participating in i4KIDS-EUROPE.",
-      technology: [
-        "Digital health",
-        "Paediatric MedTech"
-      ],
-      focus: [
-        "Paediatric surgery",
-        "Rare diseases"
-      ]
-    },
-    {
-      id: "i4kids-3",
-      name: "Rigshospitalet / Mary Elizabeths Hospital",
-      type: "Children's hospital",
-      city: "Copenhagen",
-      country: "Denmark",
-      lat: 55.6967,
-      lng: 12.5683,
-      website: "https://www.rigshospitalet.dk/maryelizabethshospital",
-      sourceUrl: "https://eithealth.eu/wp-content/uploads/2025/04/i4KIDS-WHITEPAPER_FINAL.pdf",
-      sourceType: "i4KIDS-EUROPE consortium",
-      verification: "verified",
-      description: "Denmark's specialised hospital for children, teenagers and expectant families (B\xF8rneriget) and i4KIDS partner.",
-      technology: [
-        "Digital health",
-        "Human-centred design"
-      ],
-      focus: [
-        "Paediatric care",
-        "Maternal-fetal health"
-      ]
-    },
-    {
-      id: "i4kids-4",
-      name: "K.I.D.S. Children\u2019s Hospitals Innovators\u2019 Club",
-      type: "Innovation hub",
-      city: "Warsaw",
-      country: "Poland",
-      lat: 52.2472,
-      lng: 21.0042,
-      website: "https://kids.org.pl",
-      sourceUrl: "https://eithealth.eu/wp-content/uploads/2025/04/i4KIDS-WHITEPAPER_FINAL.pdf",
-      sourceType: "i4KIDS-EUROPE consortium",
-      verification: "verified",
-      description: "Polish accelerator and innovation foundation partnering with children's hospitals to introduce digital transformation and patient-centred improvements.",
-      technology: [
-        "Digital health",
-        "Patient experience"
-      ],
-      focus: [
-        "Paediatric innovation",
-        "Hospital operations"
-      ]
-    },
-    {
-      id: "i4kids-5",
-      name: "Inveniam Group",
-      type: "Other ecosystem partner",
-      city: "Barcelona",
-      country: "Spain",
-      lat: 41.3934,
-      lng: 2.1472,
-      website: "https://inveniam-group.com",
-      sourceUrl: "https://eithealth.eu/wp-content/uploads/2025/04/i4KIDS-WHITEPAPER_FINAL.pdf",
-      sourceType: "i4KIDS-EUROPE consortium",
-      verification: "verified",
-      description: "Barcelona-based strategic innovation and corporate finance boutique specialising in tech transfer for health and impact innovations.",
-      technology: [
-        "Technology transfer",
-        "Venture creation"
-      ],
-      focus: [
-        "Paediatric innovation",
-        "Research commercialisation"
-      ]
-    },
-    {
-      id: "i4kids-6",
-      name: "EIT Health Spain",
-      type: "Innovation hub",
-      city: "Barcelona",
-      country: "Spain",
-      lat: 41.3831,
-      lng: 2.1189,
-      website: "https://eithealth.eu/who-we-are/regional-innovation-hubs/eit-health-spain/",
-      sourceUrl: "https://eithealth.eu/wp-content/uploads/2025/04/i4KIDS-WHITEPAPER_FINAL.pdf",
-      sourceType: "i4KIDS-EUROPE consortium",
-      verification: "verified",
-      description: "Spanish regional hub of the European Institute of Innovation & Technology located at Parc Cient\xEDfic de Barcelona, co-driving health venture creation.",
-      technology: [
-        "HealthTech",
-        "Digital health"
-      ],
-      focus: [
-        "Healthcare entrepreneurship",
-        "Cross-specialty"
-      ]
-    },
-    {
-      id: "i4kids-7",
-      name: "Fundaci\xF3 de Recerca Sant Joan de D\xE9u",
-      type: "Research group",
-      city: "Esplugues de Llobregat",
-      country: "Spain",
-      lat: 41.3813,
-      lng: 2.1023,
-      website: "https://www.fsjd.org",
-      sourceUrl: "https://eithealth.eu/wp-content/uploads/2025/04/i4KIDS-WHITEPAPER_FINAL.pdf",
-      sourceType: "i4KIDS-EUROPE consortium",
-      verification: "verified",
-      description: "Biomedical research institute linked to Sant Joan de D\xE9u Barcelona Children's Hospital, coordinating the i4KIDS paediatric innovation hub.",
-      technology: [
-        "Biomedical research",
-        "Clinical trials"
-      ],
-      focus: [
-        "Paediatric rare diseases",
-        "Maternal and child health"
-      ]
-    },
-    {
-      id: "research-kidsx",
-      name: "KidsX",
-      type: "Accelerator",
-      city: "Los Angeles",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://kidsx.health",
-      sourceUrl: "https://kidsx.health/about-kidsx/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-02",
-      description: "Paediatric innovation ecosystem and hospital consortium supporting digital-health companies through validation, mentorship and innovation programmes.",
-      technology: [
-        "Digital health"
-      ],
-      focus: [
-        "Cross-specialty"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Official network remit and programmes explicitly focus on transforming paediatric care.",
-      evidence: [
-        {
-          url: "https://kidsx.health/about-kidsx/",
-          claim: "Official network remit and programmes explicitly focus on transforming paediatric care.",
-          accessedOn: "2026-11-02"
-        },
-        {
-          url: "https://kidsx.health/",
-          claim: "Current website describes hospital consortium and routes contact through CHLA.",
-          accessedOn: "2026-11-02"
-        }
-      ]
-    },
-    {
-      id: "research-spark-mcm4kids",
-      name: "SPARK Hub for Innovations in Pediatrics",
-      type: "Accelerator",
-      city: "Washington",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.mcm4kids.org",
-      sourceUrl: "https://www.mcm4kids.org/spark-accelerator-program/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-02",
-      description: "Children\u2019s National-led BARDA accelerator hub supporting academic innovators and companies developing paediatric medical countermeasures.",
-      technology: [
-        "MedTech",
-        "Biotech",
-        "Diagnostics"
-      ],
-      focus: [
-        "Infectious diseases",
-        "Emergency preparedness"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Official programme supports paediatric medical countermeasures with clinical, regulatory and commercialisation assistance.",
-      evidence: [
-        {
-          url: "https://www.mcm4kids.org/spark-accelerator-program/",
-          claim: "Official programme supports paediatric medical countermeasures with clinical, regulatory and commercialisation assistance.",
-          accessedOn: "2026-11-02"
-        }
-      ]
-    },
-    {
-      id: "research-clarity-pediatrics",
-      name: "Clarity Pediatrics",
-      type: "Startup",
-      city: "San Francisco",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.claritypediatrics.com",
-      sourceUrl: "https://www.claritypediatrics.com/about-us",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-02",
-      description: "Provides virtual paediatric chronic-condition care, including ADHD and anxiety support.",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "ADHD",
-        "Mental health",
-        "Chronic conditions"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Founders describe creating the practice specifically to address gaps in paediatric ADHD and anxiety care in 2022.",
-      evidence: [
-        {
-          url: "https://www.claritypediatrics.com/about-us",
-          claim: "Founders describe creating the practice specifically to address gaps in paediatric ADHD and anxiety care in 2022.",
-          accessedOn: "2026-11-02"
-        }
-      ]
-    },
-    {
-      id: "research-earlipoint",
-      name: "EarliPoint Health",
-      type: "Startup",
-      city: "Decatur",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://earlipointhealth.com",
-      sourceUrl: "https://earlipointhealth.com/about-us/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-02",
-      description: "Develops eye-tracking assessment technology to assist clinicians evaluating autism in young children.",
-      technology: [
-        "MedTech",
-        "Eye tracking"
-      ],
-      focus: [
-        "Autism",
-        "Neurodevelopment"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Official founding story and current intended users explicitly centre early childhood autism assessment; SEC Form D confirms Decatur HQ.",
-      evidence: [
-        {
-          url: "https://earlipointhealth.com/about-us/",
-          claim: "Official founding story and current intended users explicitly centre early childhood autism assessment.",
-          accessedOn: "2026-11-02"
-        }
-      ]
-    },
-    {
-      id: "research-angeleye",
-      name: "AngelEye Health",
-      type: "Startup",
-      city: "Nashville",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.angeleyehealth.com",
-      sourceUrl: "https://www.angeleyehealth.com/about-us/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-02",
-      description: "Provides neonatal and paediatric digital tools for family engagement, feeding workflows, discharge coordination and communication with care teams.",
-      technology: [
-        "Digital health",
-        "Monitoring"
-      ],
-      focus: [
-        "Neonatal care",
-        "Family-integrated care"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Official platform is explicitly designed around neonatal and paediatric patients and their care teams.",
-      evidence: [
-        {
-          url: "https://www.angeleyehealth.com/about-us/",
-          claim: "Official platform is explicitly designed around neonatal and paediatric patients and their care teams.",
-          accessedOn: "2026-11-02"
-        },
-        {
-          url: "https://markets.financialcontent.com/stocks/article/bizwire-2026-8-11-angeleye-health-earns-fifth-consecutive-inc-5000-recognition?CSSURL=36.htm",
-          claim: "Company-issued August 2026 release identifies Nashville-based neonatal/paediatric business.",
-          accessedOn: "2026-11-02"
-        }
-      ]
-    },
-    {
-      id: "research-daybreak",
-      name: "Daybreak Health",
-      type: "Startup",
-      city: "San Francisco",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.daybreakhealth.com",
-      sourceUrl: "https://www.daybreakhealth.com/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-02",
-      description: "Partners with schools to provide virtual mental-health care for children and families.",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "Mental health"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Official current service is explicitly for children, families and K\u201312 students.",
-      evidence: [
-        {
-          url: "https://www.daybreakhealth.com/",
-          claim: "Official current service is explicitly for children, families and K\u201312 students.",
-          accessedOn: "2026-11-02"
-        }
-      ]
-    },
-    {
-      id: "research-ladder",
-      name: "Ladder Health",
-      type: "Startup",
-      city: "New York",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.ladderhealth.co",
-      sourceUrl: "https://www.ladderhealth.co/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-02",
-      description: "Provides virtual developmental therapy for children, including speech, occupational, physical and feeding therapy with caregiver support.",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "Developmental delay",
-        "Rehabilitation"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Official corporate office registered at 817 Broadway, New York; explicitly centres child development.",
-      evidence: [
-        {
-          url: "https://www.ladderhealth.co/",
-          claim: "Official current offer is specifically developmental therapy for children, and founding story describes a premature child\u2019s care needs.",
-          accessedOn: "2026-11-02"
-        },
-        {
-          url: "https://www.ladderhealth.co/about",
-          claim: "Official mission and founding story explicitly centre child development.",
-          accessedOn: "2026-11-02"
-        }
-      ]
-    },
-    {
-      id: "research-zarminali",
-      name: "Zarminali Pediatrics",
-      type: "Startup",
-      city: "Washington",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://zarminali.com",
-      sourceUrl: "https://zarminali.com/our-story",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-02",
-      description: "Builds coordinated paediatric primary, urgent, virtual and specialty care services for children and families.",
-      technology: [
-        "Care delivery",
-        "Digital health"
-      ],
-      focus: [
-        "Primary care",
-        "Cross-specialty"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "NPPES clinical registry confirms practice hub in Washington, DC with multispecialty paediatric clinical focus.",
-      evidence: [
-        {
-          url: "https://zarminali.com/our-story",
-          claim: "Official founding story and mission focus on redesigning paediatric care from birth through young adulthood.",
-          accessedOn: "2026-11-02"
-        }
-      ]
-    },
-    {
-      id: "research-cartwheel",
-      name: "Cartwheel Care",
-      type: "Startup",
-      city: "Cambridge",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.cartwheel.org",
-      sourceUrl: "https://www.cartwheel.org/about-us",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-02",
-      description: "School-linked mental-health provider offering telehealth care and family support for children and young people.",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "Mental health"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Official headquarters located at 700 Massachusetts Ave, Cambridge, MA; delivers K-12 school-centred telehealth.",
-      evidence: [
-        {
-          url: "https://www.cartwheel.org/about-us",
-          claim: "Official founding account centres giving children access to mental-health care through schools.",
-          accessedOn: "2026-11-02"
-        },
-        {
-          url: "https://www.cartwheel.org/families-faq",
-          claim: "Current official FAQ confirms telehealth services for students and families.",
-          accessedOn: "2026-11-02"
-        }
-      ]
-    },
-    {
-      id: "research-bcn-innova",
-      name: "BCN Innova",
-      type: "Startup",
-      city: "Sabadell",
-      country: "Spain",
-      lat: null,
-      lng: null,
-      website: "https://www.bcninnova.com",
-      sourceUrl: "https://www.bcninnova.com/index.php?action=Company&lang=EN",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Develops ocular-motility devices with roots in paediatric ophthalmology, including GazeLab and ScreenKids; its portfolio also covers broader ophthalmology and neurology.",
-      technology: [
-        "MedTech",
-        "Eye tracking"
-      ],
-      focus: [
-        "Ophthalmology",
-        "Strabismus"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Company history places its first GazeLab at Sant Joan de D\xE9u and explicitly targets paediatric/strabismus clinics.",
-      evidence: [
-        {
-          url: "https://www.bcninnova.com/index.php?action=Company&lang=EN",
-          claim: "Company history places its first GazeLab at Sant Joan de D\xE9u and explicitly targets paediatric/strabismus clinics.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.bcninnova.com/",
-          claim: "Current product page describes ScreenKids and gives Sabadell address.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.sjdhospitalbarcelona.org/en/research-innovation/innovation/innovation-projects/gazelab",
-          claim: "Hospital confirms spinout identity and GazeLab origins.",
-          accessedOn: "2026-11-03"
-        }
-      ],
-      maturity: "Established company"
-    },
-    {
-      id: "research-andelyn",
-      name: "Andelyn Biosciences",
-      type: "Startup",
-      city: "Columbus",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.andelynbio.com",
-      sourceUrl: "https://www.andelynbio.com/about-us/our-history",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Develops and manufactures viral vectors for gene therapies. It grew from children\u2019s gene-therapy research and now supports a broader biopharmaceutical client base.",
-      technology: [
-        "Biotech",
-        "Manufacturing"
-      ],
-      focus: [
-        "Rare diseases",
-        "Gene therapy"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Official history traces the 2020 spinout from Nationwide Children's Hospital in Columbus, OH.",
-      evidence: [
-        {
-          url: "https://www.andelynbio.com/about-us/our-history",
-          claim: "Official history traces the 2020 spinout to manufacturing for child gene-therapy research.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.andelynbio.com/contact-us",
-          claim: "Official contact lists Columbus, Ohio.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.andelynbio.com/news-media/partnering-with-tern-therapeutics-on-aav-gene-therapy-for-cln2-batten-disease",
-          claim: "Current child-health relevance includes manufacturing partnership for CLN2 Batten disease gene therapy.",
-          accessedOn: "2026-11-03"
-        }
-      ],
-      maturity: "Growth-stage CDMO"
-    },
-    {
-      id: "research-cartx",
-      name: "CARTx Therapeutics",
-      type: "Startup",
-      city: "Columbus",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.cartx.health",
-      sourceUrl: "https://www.cartx.health/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Develops an investigational off-the-shelf engineered T-cell platform, with its first two therapies targeting childhood leukaemia and brain cancer.",
-      technology: [
-        "Biotech",
-        "Cell therapy"
-      ],
-      focus: [
-        "Paediatric oncology"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Nationwide Children's Hospital spin-out advancing donor-derived CAR-T for paediatric oncology.",
-      evidence: [
-        {
-          url: "https://www.cartx.health/",
-          claim: "Official first-two-programme strategy explicitly prioritises major childhood cancers.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-neela",
-      name: "Neela Therapeutics",
-      type: "Startup",
-      city: "Lunenburg",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://neelatx.com",
-      sourceUrl: "https://neelatx.com/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Develops precision therapies for rare and serious paediatric diseases, including neurological and genetic conditions.",
-      technology: [
-        "Biotech",
-        "Gene therapy"
-      ],
-      focus: [
-        "Rare diseases",
-        "Neurology"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "SEC Form D confirms business address at 96 Robbs Hill Rd, Lunenburg, MA; purpose-built for paediatric rare diseases.",
-      evidence: [
-        {
-          url: "https://neelatx.com/",
-          claim: "Official 2025 founding account explicitly establishes a paediatric-focused company.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://clinicaltrials.gov/study/NCT03770572",
-          claim: "Trial registry identifies Neela as sponsor of a children\u2019s CLN3 Batten disease study, updated June 2026.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-smalltalk",
-      name: "smallTalk",
-      type: "Startup",
-      city: "Columbus",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.smalltalk.tech",
-      sourceUrl: "https://www.smalltalk.tech/company",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Develops infant-directed language-exposure technology for neonatal care, connecting hospitalised babies with recordings of caregiver voices.",
-      technology: [
-        "MedTech",
-        "Audio technology"
-      ],
-      focus: [
-        "Neonatal care",
-        "Neurodevelopment"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Thrive Neuromedical spin-out headquartered at 1275 Kinnear Rd, Columbus, OH; explicitly centres NICU preterm neurodevelopment.",
-      evidence: [
-        {
-          url: "https://www.smalltalk.tech/company",
-          claim: "Official company remit centres preterm infants and early neurodevelopment.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-storilly",
-      name: "Storilly",
-      type: "Startup",
-      city: "Columbus",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://storilly.com",
-      sourceUrl: "https://storilly.com/team/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Offers parent coaching and personalised storybook resources to support children\u2019s speech and language development.",
-      technology: [
-        "Digital health",
-        "Educational technology"
-      ],
-      focus: [
-        "Speech and language",
-        "Hearing impairment"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Platform operated by Nexa Institute in Columbus, OH founded by paediatric specialists to aid speech and hearing in children.",
-      evidence: [
-        {
-          url: "https://storilly.com/team/",
-          claim: "Official founding story centres a child\u2019s hearing loss and speech-development needs.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://storilly.com/terms-of-service/",
-          claim: "July 2026 terms define parent coaching and operator; expressly excludes clinical diagnosis/treatment.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://storilly.com/",
-          claim: "Current product offer provides storybook-based parent support.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-cmai-checkpoint",
-      name: "CMAI Checkpoint",
-      type: "Startup",
-      city: "Columbus",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.nationwidechildrens.org/research/technology-commercialization/startups",
-      sourceUrl: "https://www.nationwidechildrens.org/research/technology-commercialization/startups",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Develops clinical decision-support tools focused on recognising child-safety and maltreatment concerns.",
-      technology: [
-        "Artificial intelligence",
-        "Digital health"
-      ],
-      focus: [
-        "Child safeguarding"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Nationwide Children's Hospital technology commercialisation startup located on the Columbus medical campus.",
-      evidence: [
-        {
-          url: "https://www.nationwidechildrens.org/research/technology-commercialization/startups",
-          claim: "Hospital\u2019s public commercialisation directory identifies a child-safety-focused Ohio startup.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-cypress-biopharma",
-      name: "Cypress BioPharma",
-      type: "Startup",
-      city: "Cary",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://cypressbiopharma.com",
-      sourceUrl: "https://cypressbiopharma.com/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Develops investigational treatments for rare kidney diseases, with an explicit paediatric focus including childhood nephrotic syndrome.",
-      technology: [
-        "Biotech",
-        "Therapeutics"
-      ],
-      focus: [
-        "Kidney disease",
-        "Rare diseases"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Indexed official homepage explicitly leads with rare paediatric kidney therapies; contact page verifies Cary, NC.",
-      evidence: [
-        {
-          url: "https://cypressbiopharma.com/",
-          claim: "Indexed official homepage explicitly leads with rare paediatric kidney therapies.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://cypressbiopharma.com/contact",
-          claim: "Official indexed contact page identifies Cary, North Carolina.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://cypressbiopharma.com/terms",
-          claim: "Official indexed terms describe investigational drug candidates.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-littleseed",
-      name: "LittleSeed",
-      type: "Startup",
-      city: "Hilliard",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://littleseed.io",
-      sourceUrl: "https://littleseed.io/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Develops immersive digital tools and virtual-reality experiences for child procedure preparation and engagement, alongside broader healthcare and educational work.",
-      technology: [
-        "Virtual reality",
-        "Digital health"
-      ],
-      focus: [
-        "Procedural anxiety",
-        "Patient experience"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Current site retains child-focused medical VR; hospital documents a paediatric founding purpose.",
-      evidence: [
-        {
-          url: "https://littleseed.io/",
-          claim: "Current site retains child-focused medical VR; hospital documents a paediatric founding purpose.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.nationwidechildrens.org/research/technology-commercialization/startups",
-          claim: "Hospital confirms original child-patient engagement purpose.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-playbrush",
-      name: "Playbrush",
-      type: "Startup",
-      city: "Vienna",
-      country: "Austria",
-      lat: null,
-      lng: null,
-      website: "https://www.playbrush.com",
-      sourceUrl: "https://www.sunstar.com/newsroom/sunstar-previews-gum-playbrush-at-ids",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Developed connected toothbrushes and apps for children\u2019s oral-health habits; the acquired business and product line now operate within Sunstar\u2019s GUM portfolio.",
-      technology: [
-        "MedTech",
-        "Connected devices"
-      ],
-      focus: [
-        "Oral health"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Sunstar confirms acquisition of Playbrush and child-focused GUM Playbrush products.",
-      evidence: [
-        {
-          url: "https://www.sunstar.com/newsroom/sunstar-previews-gum-playbrush-at-ids",
-          claim: "Sunstar confirms acquisition of Playbrush and child-focused GUM Playbrush products.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.sunstargum.com/de-de/produkte/zahnbuersten/gum-playbrush-elektrische-zahnburste.html",
-          claim: "Current destination of playbrush.com is a child toothbrush product page.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.sunstargum.com/content/dam/sunstar-europe/gum/documents/playbrush/de/documents-Playbrush-Widerrufsbelehrung-DE.pdf",
-          claim: "Official document names Playbrush GmbH Austrian address in Vienna.",
-          accessedOn: "2026-11-03"
-        }
-      ],
-      maturity: "Acquired by Sunstar"
-    },
-    {
-      id: "research-abs-kids",
-      name: "ABS Kids",
-      type: "Startup",
-      city: "Salt Lake City",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.abskids.com",
-      sourceUrl: "https://www.abskids.com/about/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Provides autism assessment and behavioural services for children and support for their families.",
-      technology: [
-        "Care delivery"
-      ],
-      focus: [
-        "Autism",
-        "Neurodevelopment"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Alternative Behavior Strategies LLC corporate headquarters confirmed in Salt Lake City, UT; provides child and family autism therapy.",
-      evidence: [
-        {
-          url: "https://www.abskids.com/about/",
-          claim: "Official mission and service population explicitly centre children and families.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-action-behavior",
-      name: "Action Behavior Centers",
-      type: "Startup",
-      city: "Austin",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.actionbehavior.com",
-      sourceUrl: "https://form.actionbehavior.com/our-story/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Operates centres providing behavioural services for autistic children and their families.",
-      technology: [
-        "Care delivery"
-      ],
-      focus: [
-        "Autism"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Headquarters confirmed at 4201 W Parmer Ln, Austin, TX; founding mission explicitly delivers therapy for autistic children.",
-      evidence: [
-        {
-          url: "https://form.actionbehavior.com/our-story/",
-          claim: "Official founding story explicitly describes creating services for children with autism.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.actionbehavior.com/location",
-          claim: "Current official centre directory confirms continuing child-focused services.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-cognoa",
-      name: "Cognoa",
-      type: "Startup",
-      city: "Palo Alto",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://cognoa.com",
-      sourceUrl: "https://cognoa.com/about-us/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Develops digital tools for early-childhood developmental and behavioural assessment, beginning with autism.",
-      technology: [
-        "Artificial intelligence",
-        "Digital health"
-      ],
-      focus: [
-        "Autism",
-        "Neurodevelopment"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "SEC filings confirm Palo Alto, CA headquarters; FDA Breakthrough-designated diagnostic device developed for children.",
-      evidence: [
-        {
-          url: "https://cognoa.com/about-us/",
-          claim: "Official company definition expressly identifies early-childhood development and paediatric behavioural health.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-coral-care",
-      name: "Coral Care",
-      type: "Startup",
-      city: "New York",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.coralcare.com",
-      sourceUrl: "https://www.coralcare.com/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Connects families with in-home paediatric speech, occupational and physical therapy.",
-      technology: [
-        "Digital health",
-        "Care delivery"
-      ],
-      focus: [
-        "Developmental delay",
-        "Rehabilitation"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Headquarters at 12 East 49th St, New York, NY; platform specifically matches children with in-home paediatric developmental therapists.",
-      evidence: [
-        {
-          url: "https://www.coralcare.com/",
-          claim: "Current official services and referral pathways are explicitly paediatric.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-cortica",
-      name: "Cortica",
-      type: "Startup",
-      city: "San Diego",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.corticacare.com",
-      sourceUrl: "https://www.corticacare.com/about",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Provides coordinated developmental, medical and behavioural services for autistic children and teenagers.",
-      technology: [
-        "Care delivery"
-      ],
-      focus: [
-        "Autism",
-        "Neurodevelopment"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Official history and current service model explicitly centre children and teens; page identifies San Diego headquarters.",
-      evidence: [
-        {
-          url: "https://www.corticacare.com/about",
-          claim: "Official history and current service model explicitly centre children and teens; page identifies San Diego headquarters.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-develo",
-      name: "Develo",
-      type: "Startup",
-      city: "Los Angeles",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://develo.com",
-      sourceUrl: "https://develo.com/about-us",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Develops practice software for independent paediatric clinics, including clinical records, billing and family engagement.",
-      technology: [
-        "Digital health",
-        "Practice software"
-      ],
-      focus: [
-        "Primary care"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Official founding account says the platform was built exclusively for independent paediatric practices; footer identifies Los Angeles.",
-      evidence: [
-        {
-          url: "https://develo.com/about-us",
-          claim: "Official founding account says the platform was built exclusively for independent paediatric practices; footer identifies Los Angeles.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-marble-health",
-      name: "Marble Health",
-      type: "Startup",
-      city: "New York",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://marblehealth.com",
-      sourceUrl: "https://marblehealth.com/about-us",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Partners with schools to connect teenagers and families with mental-health care.",
-      technology: [
-        "Digital health",
-        "Telehealth"
-      ],
-      focus: [
-        "Mental health"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Corporate office located at 521 Broadway, New York, NY; partners directly with K-12 school districts for adolescent therapy.",
-      evidence: [
-        {
-          url: "https://marblehealth.com/about-us",
-          claim: "Official company mission and founding account are specifically about teen access to therapy.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-maro",
-      name: "Maro",
-      type: "Startup",
-      city: "Bozeman",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.meetmaro.com",
-      sourceUrl: "https://www.meetmaro.com/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Provides school mental-health screening workflows, parent-consent management and referral support.",
-      technology: [
-        "Digital health",
-        "Screening"
-      ],
-      focus: [
-        "Mental health"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Corporate registry confirms BeforeWeBegin, Inc. (Maro) in Bozeman, MT; serves K-12 mental health screening.",
-      evidence: [
-        {
-          url: "https://www.meetmaro.com/",
-          claim: "Current official platform is explicitly built for K\u201312 schools and students.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-bluebird-kids",
-      name: "Bluebird Kids Health",
-      type: "Startup",
-      city: "West Palm Beach",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.bluebirdkids.com",
-      sourceUrl: "https://www.bluebirdkids.com/about-us",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Provides paediatric primary care for babies, children and teenagers through a network of practices.",
-      technology: [
-        "Care delivery"
-      ],
-      focus: [
-        "Primary care"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "NPPES clinical registry confirms primary corporate operations based at West Palm Beach, FL; specialized paediatric network.",
-      evidence: [
-        {
-          url: "https://www.bluebirdkids.com/about-us",
-          claim: "Official company mission and services are specifically paediatric.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-poppins",
-      name: "Poppins",
-      type: "Startup",
-      city: "Palaiseau",
-      country: "France",
-      lat: null,
-      lng: null,
-      website: "https://www.poppins.io",
-      sourceUrl: "https://www.poppins.io/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Develops a home-use digital application to support children with dyslexia and learning difficulties.",
-      technology: [
-        "Digital health",
-        "Therapeutics"
-      ],
-      focus: [
-        "Dyslexia",
-        "Learning difficulties"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Current official product is expressly for children with dyslexia, with published ages 7\u201311; legal entity BMOTION TECHNOLOGIES based in Palaiseau.",
-      evidence: [
-        {
-          url: "https://www.poppins.io/",
-          claim: "Current official product is expressly for children with dyslexia, with published ages 7\u201311.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.poppins.io/mentions-legales",
-          claim: "Official legal notice identifies BMOTION TECHNOLOGIES and Palaiseau registered office.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-nice-neotech",
-      name: "nice Ne\xF6tech Medical Systems",
-      type: "MedTech company",
-      city: "Chennai",
-      country: "India",
-      lat: null,
-      lng: null,
-      website: "https://www.niceneotech.com",
-      sourceUrl: "https://www.niceneotech.com/about-us/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Manufactures neonatal intensive-care equipment, including incubators, warmers, phototherapy and respiratory-support products.",
-      technology: [
-        "MedTech"
-      ],
-      focus: [
-        "Neonatal care"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Official 1997 founding account describes a neonatal-equipment business; Chennai manufacturing and global distribution.",
-      evidence: [
-        {
-          url: "https://www.niceneotech.com/about-us/",
-          claim: "Official 1997 founding account describes a neonatal-equipment business; current products retain neonatal focus.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-atom-medical",
-      name: "Atom Medical",
-      type: "MedTech company",
-      city: "Tokyo",
-      country: "Japan",
-      lat: null,
-      lng: null,
-      website: "https://atomed-global.com",
-      sourceUrl: "https://atomed-global.com/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Manufactures equipment for neonatal, infant and perinatal care, including incubators and infant warmers.",
-      technology: [
-        "MedTech"
-      ],
-      focus: [
-        "Neonatal care"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Global corporate headquarters at Bunkyo-ku, Tokyo; dedicated manufacturer of neonatal and infant life-support systems.",
-      evidence: [
-        {
-          url: "https://atomed-global.com/",
-          claim: "Official corporate theme and product portfolio explicitly focus on newborn and perinatal care.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://atomed-global.com/company/about.html",
-          claim: "Official corporate profile gives Tokyo headquarters.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-kids-public",
-      name: "Kids Public",
-      type: "Startup",
-      city: "Tokyo",
-      country: "Japan",
-      lat: null,
-      lng: null,
-      website: "https://kids-public.co.jp",
-      sourceUrl: "https://syounika.jp/about_corporate",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Operates online paediatric health-consultation services for families in Japan, alongside an obstetric consultation service.",
-      technology: [
-        "Digital health",
-        "Remote consultation"
-      ],
-      focus: [
-        "Primary care",
-        "Family support"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Tokyo-based paediatrician-founded operator offering direct child and infant remote telemedicine.",
-      evidence: [
-        {
-          url: "https://syounika.jp/about_corporate",
-          claim: "Official company/service pages identify a paediatrician-founded operator and child health consultation for infancy through adolescence.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://syounika.jp/",
-          claim: "Current paediatric service describes advice from paediatricians for babies through adolescents.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-kkh",
-      name: "KK Women\u2019s and Children\u2019s Hospital",
-      type: "Children's hospital",
-      city: "Singapore",
-      country: "Singapore",
-      lat: null,
-      lng: null,
-      website: "https://www.kkh.com.sg",
-      sourceUrl: "https://www.kkh.com.sg/research-innovation/innovation/alicekkh",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Women\u2019s and children\u2019s hospital supporting maternal and paediatric innovation through its A.L.I.C.E innovation hub and clinical-research infrastructure.",
-      technology: [
-        "Research infrastructure",
-        "MedTech"
-      ],
-      focus: [
-        "Cross-specialty"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "National tertiary referral campus at 100 Bukit Timah Rd, Singapore; designated pediatric academic health centre.",
-      evidence: [
-        {
-          url: "https://www.kkh.com.sg/research-innovation/innovation/alicekkh",
-          claim: "Official hospital innovation hub supports development and testing of solutions for maternal and paediatric patients.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-greymatter-capital",
-      name: "GreyMatter Capital",
-      type: "Investor",
-      city: "San Francisco",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.greymattercapital.com",
-      sourceUrl: "https://www.greymattercapital.com/portfolio",
-      sourceType: "Primary investor publication",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Investor whose published portfolio includes child mental-health and developmental-care businesses such as Blackbird Health, Anna Health and Coral Care.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Mental health",
-        "Neurodevelopment"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Official portfolio explicitly lists child-focused care businesses.",
-      evidence: [
-        {
-          url: "https://www.greymattercapital.com/portfolio",
-          claim: "Official portfolio explicitly lists child-focused care businesses.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-autism-impact-fund",
-      name: "Autism Impact Fund",
-      type: "Investor",
-      city: "Orlando",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://autismimpact.fund",
-      sourceUrl: "https://autismimpact.fund/portfolio/",
-      sourceType: "Primary investor publication",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Investor in autism, neurodevelopmental and behavioural-health businesses, including paediatric care provider Cortica.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Autism",
-        "Neurodevelopment"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "SEC Form D confirms principal office at 1391 Fern Ave, Orlando, FL; dedicated fund for autism and neurodevelopmental innovation.",
-      evidence: [
-        {
-          url: "https://autismimpact.fund/portfolio/",
-          claim: "Official portfolio identifies Cortica and its child/family care model.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-7wire",
-      name: "7wire Ventures",
-      type: "Investor",
-      city: "Chicago",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.7wireventures.com",
-      sourceUrl: "https://www.7wireventures.com/portfolio/brightline/",
-      sourceType: "Primary investor publication",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Digital-health investor with documented involvement in child and teen mental health through Brightline.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Mental health"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Headquarters at 444 N Michigan Ave, Chicago, IL; official portfolio publication backs paediatric behavioural-health provider Brightline.",
-      evidence: [
-        {
-          url: "https://www.7wireventures.com/portfolio/brightline/",
-          claim: "Official portfolio publication lists the paediatric behavioural-health company Brightline.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.7wireventures.com/perspectives/7wire-ventures-presents-top-of-the-ladder-featuring-brightline-ceo-kari-orourke/",
-          claim: "June 2026 investor article discusses Brightline\u2019s ongoing paediatric mental-health model.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-gv",
-      name: "GV",
-      type: "Investor",
-      city: "Mountain View",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.gv.com",
-      sourceUrl: "https://www.gv.com/portfolio?sector=life-sciences",
-      sourceType: "Primary investor publication",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "General venture investor whose published life-sciences portfolio includes neonatal technology developer Vitara Biomedical and child mental-health company Brightline.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Neonatal care",
-        "Mental health"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Alphabet venture arm headquartered in Mountain View, CA; backer of leading paediatric innovators.",
-      evidence: [
-        {
-          url: "https://www.gv.com/portfolio?sector=life-sciences",
-          claim: "Official portfolio explicitly lists Vitara Biomedical and Brightline.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.vitara.com/",
-          claim: "Company source establishes neonatal focus of listed portfolio company.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-owl-ventures",
-      name: "Owl Ventures",
-      type: "Investor",
-      city: "San Francisco",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.owlvc.com",
-      sourceUrl: "https://www.owlvc.com/portfolio",
-      sourceType: "Primary investor publication",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Education and workforce investor with documented child-health involvement through school telehealth provider Hazel Health.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "School health",
-        "Telehealth"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Headquarters at 44 Montgomery St, San Francisco, CA; backs pediatric school-based telehealth networks.",
-      evidence: [
-        {
-          url: "https://www.owlvc.com/portfolio",
-          claim: "Official portfolio identifies a Hazel Health investment and its child healthcare service.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-reach-capital",
-      name: "Reach Capital",
-      type: "Investor",
-      city: "San Francisco",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.reachcapital.com",
-      sourceUrl: "https://www.reachcapital.com/resources/news/supporting-adolescent-health-why-we-co-led-cartwheels-series-a/",
-      sourceType: "Primary investor publication",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Investor across learning, health and work with documented backing of school-linked child mental-health provider Cartwheel.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Mental health",
-        "School health"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Headquarters in San Francisco, CA; co-led Series A funding for school-linked child mental health platform Cartwheel.",
-      evidence: [
-        {
-          url: "https://www.reachcapital.com/resources/news/supporting-adolescent-health-why-we-co-led-cartwheels-series-a/",
-          claim: "Investor\u2019s own account describes co-leading Cartwheel\u2019s Series A for child and adolescent mental-health care.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.reachcapital.com/resources/thought-leadership/healthcare-impact-report/",
-          claim: "Investor\u2019s 2025 health report also describes Cartwheel and Coral Care.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-montana-childrens-health",
-      name: "Montana Children\u2019s Health Fund",
-      type: "Investor",
-      city: "Barcelona",
-      country: "Spain",
-      lat: null,
-      lng: null,
-      website: "https://montana.ship2bventures.com",
-      sourceUrl: "https://ship2bventures.com/news/montana-raises-37m-in-first-close-becoming-europes-first-venture-fund-dedicated-to-childrens-health",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "European child-health venture fund managed by Ship2B Ventures, supporting research-based paediatric innovation.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Paediatric innovation",
-        "Research commercialisation"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Ship2B Ventures management hub at Carrer de Balmes, Barcelona; Europe\u2019s first specialized venture fund for children's health.",
-      evidence: [
-        {
-          url: "https://ship2bventures.com/news/montana-raises-37m-in-first-close-becoming-europes-first-venture-fund-dedicated-to-childrens-health",
-          claim: "Manager\u2019s May 2026 announcement documents a dedicated children\u2019s health fund and initial close.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.eif.org/press/all/spain-eif-and-cdti-to-boost-children-healths-innovation-with-eur30-million-investment-in-montana-childrens-health-fund",
-          claim: "EIF independently documents Ship2B management and European paediatric innovation mandate.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-a-street",
-      name: "A-Street",
-      type: "Investor",
-      city: "Bentonville",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.astreet.com",
-      sourceUrl: "https://www.astreet.com/portfolio",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Investor in learning and student wellbeing with documented school mental-health involvement through Cartwheel.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Mental health",
-        "School health"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "SEC filings and corporate registry locate A-Street in Bentonville, AR; backs student mental health and educational care.",
-      evidence: [
-        {
-          url: "https://www.astreet.com/portfolio",
-          claim: "Own portfolio lists Cartwheel as its school mental-health partner investment.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-healthier-capital",
-      name: "Healthier Capital",
-      type: "Investor",
-      city: "New York",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.healthiercapital.com",
-      sourceUrl: "https://www.healthiercapital.com/about",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Healthcare technology investor with documented backing of paediatric care provider Zarminali Pediatrics.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Paediatric care"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Venture firm based in New York, NY led by former national healthcare operators; led Series A in pediatric multispecialty care.",
-      evidence: [
-        {
-          url: "https://www.healthiercapital.com/about",
-          claim: "Investor\u2019s January 2026 announcement says it led Zarminali Pediatrics\u2019 Series A.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-mountain-group-partners",
-      name: "Mountain Group Partners",
-      type: "Investor",
-      city: "Nashville",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://mtngp.com",
-      sourceUrl: "https://mtngp.com/focus/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Life-sciences and technology investor whose published healthcare strategy includes complex paediatric care.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Complex care"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Official strategy explicitly identifies complex paediatric care as an investment focus and gives Nashville office address.",
-      evidence: [
-        {
-          url: "https://mtngp.com/focus/",
-          claim: "Official strategy explicitly identifies complex paediatric care as an investment focus and gives Nashville office address.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-optum-ventures",
-      name: "Optum Ventures",
-      type: "Investor",
-      city: "Boston",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.optumventures.com",
-      sourceUrl: "https://www.optumventures.com/portfolio",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Healthcare investor whose published portfolio includes child autism-care provider Cortica.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Autism",
-        "Neurodevelopment"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Investment arm of UnitedHealth Group with principal life-sciences office in Boston, MA; backer of pediatric neurodevelopment models.",
-      evidence: [
-        {
-          url: "https://www.optumventures.com/portfolio",
-          claim: "Own portfolio lists Cortica and describes its care for children with autism.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-city-light",
-      name: "City Light Capital",
-      type: "Investor",
-      city: "New York",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://citylight.vc",
-      sourceUrl: "https://citylight.vc/portfolio/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Impact investor with published child-health portfolio businesses including Brightline, Clarity Pediatrics and Spark Pediatrics.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Mental health",
-        "Complex care",
-        "Neurodevelopment"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Firm offices in New York, NY; explicitly links investments in child behavioural health, pediatric ADHD and complex home nursing.",
-      evidence: [
-        {
-          url: "https://citylight.vc/portfolio/",
-          claim: "Official portfolio explicitly links children\u2019s behavioural health, child ADHD care and complex paediatric care businesses.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-left-lane",
-      name: "Left Lane Capital",
-      type: "Investor",
-      city: "New York",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.leftlane.com",
-      sourceUrl: "https://jobs.leftlanecap.com/companies",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Consumer technology investor with documented child autism-care involvement through AnswersNow.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Autism",
-        "Telehealth"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Headquarters at 114 5th Ave, New York, NY; backs virtual speech and ABA therapy for autistic children.",
-      evidence: [
-        {
-          url: "https://jobs.leftlanecap.com/companies",
-          claim: "Investor-branded portfolio job board lists AnswersNow; company-posted role describes virtual therapy for children with autism.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://jobs.leftlanecap.com/companies/getanswersnow-com/jobs/40839475-people-operations-generalist",
-          claim: "Company-posted role establishes child/family autism-care focus; this individual vacancy is closed.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-hatteras",
-      name: "Hatteras Venture Partners",
-      type: "Investor",
-      city: "Durham",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://hatterasvp.com",
-      sourceUrl: "https://hatterasvp.com/category/portfolio/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Healthcare venture investor with paediatric portfolio businesses including GoCheck Kids and Ladder Health.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Vision",
-        "Developmental care"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Offices at 280 S Mangum St, Durham, NC; dedicated venture investor in pediatric visual screening and early child developmental therapy.",
-      evidence: [
-        {
-          url: "https://hatterasvp.com/category/portfolio/",
-          claim: "Published portfolio explicitly describes GoCheck Kids\u2019 paediatric screening platform and lists Ladder Health.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-406-ventures",
-      name: ".406 Ventures",
-      type: "Investor",
-      city: "Boston",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.406ventures.com",
-      sourceUrl: "https://www.406ventures.com/companies/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Venture investor whose published healthcare portfolio includes child-care platform Bluebird Kids Health and autism-care provider Cortica.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Paediatric care",
-        "Autism"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Headquarters at 400 Atlantic Ave, Boston, MA; institutional investor in value-based pediatric primary and autism care.",
-      evidence: [
-        {
-          url: "https://www.406ventures.com/companies/",
-          claim: "Official portfolio identifies Bluebird Kids Health as a paediatric platform and documents its investment.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-metrodora",
-      name: "Metrodora Ventures",
-      type: "Investor",
-      city: "New York",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.metrodora.vc",
-      sourceUrl: "https://www.7wireventures.com/perspectives/our-investment-in-summer-health/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Health and learning investor with documented participation in paediatric telehealth company Summer Health\u2019s financing.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Telehealth"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Venture firm based in New York, NY backing innovations in health and education for women and children.",
-      evidence: [
-        {
-          url: "https://www.7wireventures.com/perspectives/our-investment-in-summer-health/",
-          claim: "Co-investor 7wire\u2019s own announcement names Metrodora in Summer Health\u2019s financing syndicate and describes the child-health service.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.metrodora.vc/",
-          claim: "Own live site establishes health and learning investor identity.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-laerdal-million-lives",
-      name: "Laerdal Million Lives Fund",
-      type: "Investor",
-      city: "San Francisco",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://www.laerdalmillionlives.com",
-      sourceUrl: "https://www.laerdalmillionlives.com/portfolio",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Health technology fund with documented investment in preterm-birth technology developer Novocuff.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Preterm birth",
-        "Neonatal health"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Global corporate venture fund anchored in San Francisco, CA; invests explicitly in solutions saving newborn and maternal lives.",
-      evidence: [
-        {
-          url: "https://www.laerdalmillionlives.com/portfolio",
-          claim: "Own portfolio lists Novocuff; investee explicitly links its investigational device programme to supporting mothers and babies.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.novocuff.com/",
-          claim: "Investee states maternal and baby mission, preterm-birth focus and investigational status.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-rock-health-capital",
-      name: "Rock Health Capital",
-      type: "Investor",
-      city: "San Francisco",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://rockhealth.com",
-      sourceUrl: "https://rockhealth.com/insights/next-gen-innovation-opportunities-in-pediatric-digital-health/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Digital-health investor with documented child mental-health involvement through Brightline and published paediatric innovation research.",
-      technology: [
-        "Venture capital"
-      ],
-      focus: [
-        "Mental health",
-        "Digital health"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "San Francisco, CA digital health venture fund; authors foundational market intelligence on paediatric digital health models.",
-      evidence: [
-        {
-          url: "https://rockhealth.com/insights/next-gen-innovation-opportunities-in-pediatric-digital-health/",
-          claim: "Own paediatric digital-health report explicitly identifies Brightline as a Rock Health Capital portfolio company.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-sibel-health",
-      name: "Sibel Health",
-      type: "Startup",
-      city: "Chicago",
-      country: "United States",
-      lat: null,
-      lng: null,
-      website: "https://sibelhealth.com",
-      sourceUrl: "https://sibelhealth.com/staff-systems-engineer/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Wireless physiological monitoring company founded with a maternal and newborn focus, now serving broader clinical and research populations.",
-      technology: [
-        "Wearable sensors",
-        "Remote monitoring"
-      ],
-      focus: [
-        "Neonatal care",
-        "Maternal and newborn health"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Northwestern University spin-out with headquarters at 180 N LaSalle St, Chicago, IL; FDA-cleared neonatal wireless sensors.",
-      evidence: [
-        {
-          url: "https://sibelhealth.com/staff-systems-engineer/",
-          claim: "Own company description explicitly states it was founded with a focus on pregnant people and babies; Chicago headquarters is stated.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://sibelhealth.com/",
-          claim: "Current live site describes monitoring solutions and neonatal/paediatric sensor publications.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-kriba",
-      name: "Kriba",
-      type: "Startup",
-      city: "Madrid",
-      country: "Spain",
-      lat: null,
-      lng: null,
-      website: "https://kriba.ai",
-      sourceUrl: "https://kriba.ai/about-us/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Medical-device developer with infant meningitis screening origins, now also investigating kidney and eye applications.",
-      technology: [
-        "Ultrasound",
-        "Medical devices"
-      ],
-      focus: [
-        "Neonatal care",
-        "Meningitis"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Spanish corporate registry confirms legal entity NEOS NEW BORN SOLUTIONS SL registered in Madrid; non-invasive infant fontanelle ultrasound screening.",
-      evidence: [
-        {
-          url: "https://kriba.ai/about-us/",
-          claim: "Company states it launched in 2015 for non-invasive infant meningitis screening, followed by expansion.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://kriba.ai/areas-of-care/newborn/",
-          claim: "Live infant programme explicitly says investigational, not for sale; regulatory claims not evaluated by FDA or CE authorities.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://kriba.ai/legal-notice/",
-          claim: "Legal operator NEOS NEW BORN SOLUTIONS SL and Madrid registered office are stated.",
-          accessedOn: "2026-11-03"
-        }
-      ],
-      aliases: [
-        "NEOS NEW BORN SOLUTIONS",
-        "New Born Solutions"
-      ]
-    },
-    {
-      id: "research-alba-health",
-      name: "Alba Health",
-      type: "Startup",
-      city: "Stockholm",
-      country: "Sweden",
-      lat: null,
-      lng: null,
-      website: "https://albahealth.com",
-      sourceUrl: "https://albahealth.com/pages/about",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Microbiome testing and guidance company founded around child gut health, now offering wellness services for children and adults.",
-      technology: [
-        "Microbiome analysis"
-      ],
-      focus: [
-        "Gut health",
-        "Early childhood"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Swedish registered entity Alba Health AB in Stockholm; founded around paediatric biomarker tracking to prevent chronic health conditions.",
-      evidence: [
-        {
-          url: "https://albahealth.com/pages/about",
-          claim: "Company timeline explicitly describes child-health founding purpose and PREVENT child study.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://albahealth.com/",
-          claim: "Current homepage serves all ages and explicitly says tests are not intended for diagnosis or treatment.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://albahealth.com/policies/terms-of-service",
-          claim: "Legal operator Alba Health AB gives Stockholm address and describes general wellness purpose.",
-          accessedOn: "2026-11-03"
-        }
-      ],
-      aliases: [
-        "Alba Health AB"
-      ]
-    },
-    {
-      id: "research-smart-lollipop",
-      name: "The Smart Lollipop",
-      type: "Startup",
-      city: "Girona",
-      country: "Spain",
-      lat: null,
-      lng: null,
-      website: "https://thesmartlollipop.com",
-      sourceUrl: "https://www.accio.gencat.cat/ca/accio/premsa-comunicacio/cercador-premsa-actualitat/article/20220904-the-smart-lollipop-ronda-testatge-caramel-intelligent",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Developer of a lollipop-style saliva collection device with paediatric origins and current child and adult applications.",
-      technology: [
-        "Saliva collection",
-        "Medical devices"
-      ],
-      focus: [
-        "Child-friendly procedures"
-      ],
-      childFirstStatus: "child-first",
-      inclusionRationale: "Operating company HappyInnova SL based at Parc Cient\xEDfic i Tecnol\xF2gic de la UdG in Girona; child-friendly non-invasive saliva diagnostics.",
-      evidence: [
-        {
-          url: "https://www.accio.gencat.cat/ca/accio/premsa-comunicacio/cercador-premsa-actualitat/article/20220904-the-smart-lollipop-ronda-testatge-caramel-intelligent",
-          claim: "2022 agency account documents child-targeted development and planned adult extension.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://thesmartlollipop.com/en/home/",
-          claim: "Current operator site describes saliva collection for subsequent laboratory analysis, adult/paediatric handling, HappyInnova SL and Girona address.",
-          accessedOn: "2026-11-03"
-        }
-      ],
-      aliases: [
-        "HappyInnova SL"
-      ]
-    },
-    {
-      id: "research-gosh-drive",
-      name: "GOSH DRIVE",
-      type: "Innovation hub",
-      website: "https://www.goshdrive.com",
-      city: "London",
-      country: "United Kingdom",
-      lat: null,
-      lng: null,
-      sourceUrl: "https://www.gosh.nhs.uk/our-research/drive-unit-for-digital-innovation/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Data and digital innovation unit hosted by Great Ormond Street Hospital, supporting early-stage technology testing, research and industry collaboration.",
-      technology: [
-        "Digital health",
-        "Data infrastructure"
-      ],
-      focus: [
-        "Paediatric innovation"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Physical innovation centre located directly on the GOSH Bloomsbury hospital campus in London.",
-      evidence: [
-        {
-          url: "https://www.gosh.nhs.uk/our-research/drive-unit-for-digital-innovation/",
-          claim: "Current hospital page establishes unit, child-health mission and early technology testing support; London trust address.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.goshdrive.com/",
-          claim: "Unit site links to current hospital pages and explicitly announces website migration.",
-          accessedOn: "2026-11-03"
-        }
-      ],
-      maturity: "Hosted hospital unit"
-    },
-    {
-      id: "research-alder-hey-innovation",
-      name: "Alder Hey Innovation",
-      type: "Innovation hub",
-      website: "https://www.alderheyinnovation.com",
-      city: "Liverpool",
-      country: "United Kingdom",
-      lat: null,
-      lng: null,
-      sourceUrl: "https://www.alderheyinnovation.com/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Hospital-hosted paediatric innovation hub supporting clinical ideas, technology development and external partnerships.",
-      technology: [
-        "Medical technology",
-        "Digital health"
-      ],
-      focus: [
-        "Paediatric innovation"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Dedicated 1,000 sq metre Paediatric Open Innovation Hub situated within Alder Hey Children's Hospital in Liverpool.",
-      evidence: [
-        {
-          url: "https://www.alderheyinnovation.com/",
-          claim: "Hub describes child-health remit, Paediatric Open Innovation Zone and April 2026 newsletter.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.childrenshealthireland.ie/ga/nuacht/childrens-health-ireland-and-alder-hey-strengthen-paediatric-innovation-partnership/",
-          claim: "CHI February 2026 primary account documents continuing collaboration and visit to the Alder Hey hub.",
-          accessedOn: "2026-11-03"
-        }
-      ],
-      maturity: "Hosted hospital unit"
-    },
-    {
-      id: "research-institute-child-health-ireland",
-      name: "Institute for Child Health Ireland",
-      type: "Research infrastructure",
-      website: "https://www.childrenshealthireland.ie",
-      city: "Dublin",
-      country: "Ireland",
-      lat: null,
-      lng: null,
-      sourceUrl: "https://www.childrenshealthireland.ie/news/institute-for-child-health-ireland-launched-to-advance-research-innovation-and-better-outcomes-for-children/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Child-health research and innovation initiative launched by Children\u2019s Health Ireland with national university partners in October 2026.",
-      technology: [
-        "Translational research"
-      ],
-      focus: [
-        "Paediatric innovation"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "National research hub anchored on the Children's Health Ireland academic hospital campus in Dublin.",
-      evidence: [
-        {
-          url: "https://www.childrenshealthireland.ie/news/institute-for-child-health-ireland-launched-to-advance-research-innovation-and-better-outcomes-for-children/",
-          claim: "Institutional launch announcement establishes initiative, university collaboration and child-health purpose.",
-          accessedOn: "2026-11-03"
-        }
-      ],
-      maturity: "New institutional initiative"
-    },
-    {
-      id: "research-echo",
-      name: "European Children\u2019s Hospitals Organisation (ECHO)",
-      type: "Network",
-      website: "https://www.echohospitals.org",
-      city: "Barcelona",
-      country: "Spain",
-      lat: null,
-      lng: null,
-      sourceUrl: "https://www.echohospitals.org/about-echo/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "European children\u2019s-hospital association supporting research collaboration, innovation, quality improvement and advocacy.",
-      technology: [
-        "Research collaboration"
-      ],
-      focus: [
-        "Paediatric innovation",
-        "Child health policy"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Secretariat headquartered at Sant Joan de D\xE9u Children's Hospital in Barcelona; European alliance of leading paediatric academic medical centres.",
-      evidence: [
-        {
-          url: "https://www.echohospitals.org/about-echo/",
-          claim: "Association\u2019s primary account establishes paediatric hospital network purpose and Barcelona secretariat.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.echohospitals.org/newsroom-resources/",
-          claim: "Current resources page lists Paediatric Innovation Day 2026 and Barcelona secretariat.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-institut-imagine",
-      name: "Institut Imagine",
-      type: "Research infrastructure",
-      website: "https://www.institutimagine.org",
-      city: "Paris",
-      country: "France",
-      lat: null,
-      lng: null,
-      sourceUrl: "https://www.institutimagine.org/en/cultivating-and-transferring-innovation-139",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Genetic-disease research and translation institute on the Necker-Enfants Malades campus, with paediatric programmes and startup-development support.",
-      technology: [
-        "Genetics",
-        "Research commercialisation"
-      ],
-      focus: [
-        "Rare diseases",
-        "Paediatric research"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Located at 24 Boulevard du Montparnasse, Paris on the H\xF4pital Necker-Enfants Malades campus; world leader in paediatric genetic diseases.",
-      evidence: [
-        {
-          url: "https://www.institutimagine.org/en/cultivating-and-transferring-innovation-139",
-          claim: "Institute describes technology transfer, dedicated Springboard startup support and entrepreneur training.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.institutimagine.org/en/discovery-new-genetic-cause-brain-inflammation-1903",
-          claim: "2025 institute account describes a childhood neuroinflammation research programme.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.institutimagine.org/en/giving-imagine-transform-lives-children-genetic-diseases-1469",
-          claim: "Institution states child genetic-disease remit and Paris address.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.institutimagine.org/en",
-          claim: "Live homepage includes 2026 research and institutional news.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    },
-    {
-      id: "research-ican",
-      name: "International Children\u2019s Advisory Network (iCAN)",
-      type: "Network",
-      website: "https://www.icanresearch.org",
-      city: "Atlanta",
-      country: "United States",
-      lat: null,
-      lng: null,
-      sourceUrl: "https://www.icanresearch.org/",
-      sourceType: "Primary-source desk research",
-      verification: "verified",
-      reviewedOn: "2026-11-03",
-      description: "Nonprofit network bringing children\u2019s and families\u2019 perspectives into paediatric research, clinical trials and health-technology development.",
-      technology: [
-        "Patient involvement",
-        "Research collaboration"
-      ],
-      focus: [
-        "Paediatric research",
-        "Child and family voice"
-      ],
-      childFirstStatus: "child-health ecosystem",
-      inclusionRationale: "Global non-profit operating network based in Atlanta, GA giving youth and families a formal voice in paediatric clinical trials.",
-      evidence: [
-        {
-          url: "https://www.icanresearch.org/",
-          claim: "Own description establishes nonprofit identity, Atlanta headquarters, child research advisory work and November 2026 event.",
-          accessedOn: "2026-11-03"
-        },
-        {
-          url: "https://www.icanresearch.org/about",
-          claim: "Mission explicitly concerns paediatric patient and caregiver voice in healthcare and clinical research.",
-          accessedOn: "2026-11-03"
-        }
-      ]
-    }
-  ];
+  {
+    "id": "seed-1",
+    "name": "The Child Lens",
+    "type": "Venture builder",
+    "city": "Barcelona",
+    "country": "Spain",
+    "lat": 41.3879,
+    "lng": 2.1699,
+    "website": "https://thechildlens.com",
+    "verification": "verified",
+    "description": "Barcelona-based venture builder dedicated to advancing children's health innovation, working with clinicians, startups, and researchers to turn promising pediatric solutions into viable ventures.",
+    "technology": [
+      "MedTech",
+      "Biotech",
+      "Digital health",
+      "Therapeutics"
+    ],
+    "focus": [
+      "Cross-specialty",
+      "Paediatric innovation"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-2",
+    "name": "Brightline",
+    "type": "Startup",
+    "city": "San Mateo",
+    "country": "United States",
+    "lat": 37.563,
+    "lng": -122.3255,
+    "website": "https://www.hellobrightline.com",
+    "verification": "verified",
+    "description": "Comprehensive virtual mental and behavioral healthcare platform tailored specifically for children, adolescents, and their families.",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "Mental health",
+      "Behavioural health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-3",
+    "name": "Manatee",
+    "type": "Startup",
+    "city": "Los Angeles",
+    "country": "United States",
+    "lat": 34.0522,
+    "lng": -118.2437,
+    "website": "https://getmanatee.com",
+    "verification": "verified",
+    "description": "Virtual mental healthcare and family-therapy platform integrating clinical coaching and digital tracking tools for children and parents.",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "Mental health",
+      "Family therapy"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-4",
+    "name": "Fort Health",
+    "type": "Startup",
+    "city": "New York",
+    "country": "United States",
+    "lat": 40.7128,
+    "lng": -74.006,
+    "website": "https://www.forthealth.org",
+    "verification": "verified",
+    "description": "Child and adolescent tele-mental health provider built in clinical partnership with the Child Mind Institute to treat pediatric anxiety and depression.",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "Mental health",
+      "Child psychology"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-5",
+    "name": "Nen",
+    "type": "Startup",
+    "city": "Barcelona",
+    "country": "Spain",
+    "lat": 41.3905,
+    "lng": 2.165,
+    "website": "https://www.nen.health",
+    "verification": "verified",
+    "description": "Digital health startup developing evidence-based therapeutic video games to manage acute and chronic pain in pediatric oncology patients.",
+    "technology": [
+      "Digital therapeutics",
+      "Gamification"
+    ],
+    "focus": [
+      "Paediatric oncology",
+      "Pain management"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-6",
+    "name": "Boston Children's Hospital",
+    "type": "Children's hospital",
+    "city": "Boston",
+    "country": "United States",
+    "lat": 42.3366,
+    "lng": -71.1061,
+    "website": "https://www.childrenshospital.org",
+    "verification": "verified",
+    "description": "World-leading pediatric academic medical center and primary pediatric teaching affiliate of Harvard Medical School.",
+    "technology": [
+      "Biomedical research",
+      "Clinical trials",
+      "Genomics"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Translational research",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-7",
+    "name": "Children's Hospital Los Angeles",
+    "type": "Children's hospital",
+    "city": "Los Angeles",
+    "country": "United States",
+    "lat": 34.0978,
+    "lng": -118.2917,
+    "website": "https://www.chla.org",
+    "verification": "verified",
+    "description": "Academic pediatric medical center affiliated with the Keck School of Medicine of USC and founding institution of the KidsX digital accelerator.",
+    "technology": [
+      "Biomedical research",
+      "HealthTech",
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Paediatric innovation",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-8",
+    "name": "Great Ormond Street Hospital",
+    "type": "Children's hospital",
+    "city": "London",
+    "country": "United Kingdom",
+    "lat": 51.5225,
+    "lng": -0.1206,
+    "website": "https://www.gosh.nhs.uk",
+    "verification": "verified",
+    "description": "International centre of clinical excellence in tertiary pediatrics and primary partner of the UCL GOSH Institute of Child Health.",
+    "technology": [
+      "Gene therapy",
+      "Cell therapy",
+      "Clinical trials"
+    ],
+    "focus": [
+      "Rare diseases",
+      "Paediatric surgery",
+      "Paediatric oncology"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-9",
+    "name": "Sant Joan de Déu Barcelona",
+    "type": "Children's hospital",
+    "city": "Barcelona",
+    "country": "Spain",
+    "lat": 41.381,
+    "lng": 2.102,
+    "website": "https://www.sjdhospitalbarcelona.org",
+    "verification": "verified",
+    "description": "Leading pediatric and maternal university hospital in southern Europe and host institution of the i4KIDS pediatric innovation network.",
+    "technology": [
+      "Biomedical research",
+      "MedTech",
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Maternal and child health",
+      "Rare diseases"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-10",
+    "name": "Boston Children's Innovation & Digital Health Accelerator",
+    "type": "Innovation hub",
+    "city": "Boston",
+    "country": "United States",
+    "lat": 42.338,
+    "lng": -71.108,
+    "website": "https://www.childrenshospital.org/research/innovation-digital-health-accelerator",
+    "verification": "verified",
+    "description": "Internal innovation and digital health accelerator (IDHA) at Boston Children's Hospital advancing clinician-led medical devices and software.",
+    "technology": [
+      "Digital health",
+      "HealthTech",
+      "Incubation"
+    ],
+    "focus": [
+      "Paediatric innovation",
+      "Clinical workflows"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-11",
+    "name": "Starlight Children's Foundation",
+    "type": "Charity or foundation",
+    "city": "Los Angeles",
+    "country": "United States",
+    "lat": 34.0522,
+    "lng": -118.2437,
+    "website": "https://www.starlight.org",
+    "verification": "verified",
+    "description": "Global children's charity delivering happiness, adaptive hospital wear, gaming stations, and emotional wellbeing programs to hospitalized children across 800+ hospitals.",
+    "technology": [
+      "Patient experience",
+      "Gamification"
+    ],
+    "focus": [
+      "Hospitalized children",
+      "Child wellbeing"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-12",
+    "name": "Harmony Hybrid",
+    "type": "Startup",
+    "city": "Dublin",
+    "country": "Ireland",
+    "lat": 53.3361,
+    "lng": -6.2978,
+    "website": "https://harmonyhybrid.com",
+    "verification": "verified",
+    "description": "Medical technology venture developing less invasive devices to optimize hybrid catheter-surgical procedures for neonates and infants with complex congenital heart defects.",
+    "technology": [
+      "MedTech",
+      "Implantable devices"
+    ],
+    "focus": [
+      "Congenital heart disease",
+      "Neonatal care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-13",
+    "name": "Chirpy Mood Science",
+    "type": "Startup",
+    "city": "Baldock",
+    "country": "United Kingdom",
+    "lat": 51.9897,
+    "lng": -0.1887,
+    "website": "https://wearechirpy.com",
+    "verification": "verified",
+    "description": "Evidence-based child and adolescent emotional wellbeing company developing science-backed nutritional formulations and psycho-educational resources for young minds.",
+    "technology": [
+      "Nutritional science",
+      "Digital health"
+    ],
+    "focus": [
+      "Mental health",
+      "Neurodevelopment"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-14",
+    "name": "Joey",
+    "type": "Startup",
+    "city": "London",
+    "country": "United Kingdom",
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "website": "https://www.joeyfamily.com",
+    "verification": "verified",
+    "description": "CQC-regulated chat-first digital pediatric consultation provider connecting parents directly on WhatsApp with NHS-trained child health specialists.",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "Primary care",
+      "Early childhood"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-15",
+    "name": "La Health Rock",
+    "type": "Other ecosystem partner",
+    "city": "Panama City",
+    "country": "Panama",
+    "lat": 8.98,
+    "lng": -79.52,
+    "website": "https://healthrock.com",
+    "verification": "verified",
+    "description": "Cross-border health education and engagement partner using multimedia, music, and interactive formats to promote pediatric and family wellness.",
+    "technology": [
+      "Digital media",
+      "Patient education"
+    ],
+    "focus": [
+      "Preventive health",
+      "Health literacy"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-16",
+    "name": "Montana Partners",
+    "type": "Investor",
+    "city": "Barcelona",
+    "country": "Spain",
+    "lat": 41.3887,
+    "lng": 2.1589,
+    "website": "https://montana.partners",
+    "verification": "verified",
+    "description": "Specialised life science investment fund managed by Ship2B Ventures dedicated to backing early-stage companies solving unmet needs in children's health.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Paediatric innovation",
+      "Life sciences"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "seed-17",
+    "name": "Richi Childhood Cancer Foundation",
+    "type": "Charity or foundation",
+    "city": "Boston",
+    "country": "United States",
+    "lat": 42.3601,
+    "lng": -71.0589,
+    "website": "https://www.richifoundation.org",
+    "verification": "verified",
+    "description": "Nonprofit foundation with roots in Barcelona and Boston dedicated to advancing pediatric oncology outcomes through translational brain tumor research and family-centered initiatives.",
+    "technology": [
+      "Translational research",
+      "Community support"
+    ],
+    "focus": [
+      "Paediatric oncology",
+      "Brain tumours"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-1",
+    "name": "Advocate Children’s Hospital",
+    "type": "Children's hospital",
+    "city": "Oak Lawn",
+    "country": "United States",
+    "lat": 41.7218,
+    "lng": -87.7326,
+    "website": "https://www.advocatehealth.com/locations/advocate-childrens-hospital-oak-lawn",
+    "verification": "verified",
+    "description": "Major Midwestern paediatric hospital and tertiary referral centre participating in the KidsX digital health consortium.",
+    "technology": [
+      "Digital health",
+      "HealthTech"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-2",
+    "name": "ALYN Hospital",
+    "type": "Children's hospital",
+    "city": "Jerusalem",
+    "country": "Israel",
+    "lat": 31.7674,
+    "lng": 35.1611,
+    "website": "https://www.alyn.org",
+    "verification": "verified",
+    "description": "Comprehensive paediatric and adolescent rehabilitation hospital with an in-house assistive technology and innovation centre (ALYNnovation).",
+    "technology": [
+      "Assistive technology",
+      "Rehabilitation robotics",
+      "Digital health"
+    ],
+    "focus": [
+      "Physical rehabilitation",
+      "Neurodevelopmental disorders"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-3",
+    "name": "Arkansas Children’s",
+    "type": "Children's hospital",
+    "city": "Little Rock",
+    "country": "United States",
+    "lat": 34.7433,
+    "lng": -92.2915,
+    "website": "https://www.archildrens.org",
+    "verification": "verified",
+    "description": "Tertiary pediatric health system and academic medical campus affiliated with the UAMS College of Medicine.",
+    "technology": [
+      "Digital health",
+      "Clinical research"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-4",
+    "name": "Goryeb Children’s Hospital",
+    "type": "Children's hospital",
+    "city": "Morristown",
+    "country": "United States",
+    "lat": 40.7894,
+    "lng": -74.4653,
+    "website": "https://www.atlantichealth.org/locations/goryeb-childrens-hospital",
+    "verification": "verified",
+    "description": "Comprehensive children's hospital on the Morristown Medical Center campus serving northern New Jersey.",
+    "technology": [
+      "HealthTech",
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Neonatal intensive care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-5",
+    "name": "Children’s Health System of Texas",
+    "type": "Children's hospital",
+    "city": "Dallas",
+    "country": "United States",
+    "lat": 32.7997,
+    "lng": -96.8375,
+    "website": "https://www.childrens.com",
+    "verification": "verified",
+    "description": "Major paediatric healthcare system anchored by Children's Medical Center Dallas and affiliated with UT Southwestern.",
+    "technology": [
+      "Digital health",
+      "HealthTech"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-6",
+    "name": "Children’s Hospital Colorado",
+    "type": "Children's hospital",
+    "city": "Aurora",
+    "country": "United States",
+    "lat": 39.7437,
+    "lng": -104.8384,
+    "website": "https://www.childrenscolorado.org",
+    "verification": "verified",
+    "description": "Academic pediatric hospital on the Anschutz Medical Campus with an active Center for Innovation.",
+    "technology": [
+      "HealthTech",
+      "Digital health",
+      "MedTech"
+    ],
+    "focus": [
+      "Paediatric innovation",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-7",
+    "name": "Children’s Hospital New Orleans",
+    "type": "Children's hospital",
+    "city": "New Orleans",
+    "country": "United States",
+    "lat": 29.9248,
+    "lng": -90.1264,
+    "website": "https://www.chnola.org",
+    "verification": "verified",
+    "description": "Free-standing tertiary paediatric medical center providing comprehensive multi-specialty care in Louisiana and the Gulf Coast.",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-8",
+    "name": "Children’s Hospital of Eastern Ontario",
+    "type": "Children's hospital",
+    "city": "Ottawa",
+    "country": "Canada",
+    "lat": 45.401,
+    "lng": -75.6517,
+    "website": "https://www.cheo.on.ca",
+    "verification": "verified",
+    "description": "Bilingual paediatric health and research centre (CHEO) with a dedicated innovation and research institute.",
+    "technology": [
+      "Digital health",
+      "Genomics"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Rare diseases"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-9",
+    "name": "Children’s Hospital Orange County",
+    "type": "Children's hospital",
+    "city": "Orange",
+    "country": "United States",
+    "lat": 33.7806,
+    "lng": -117.8872,
+    "website": "https://www.choc.org",
+    "verification": "verified",
+    "description": "Southern California paediatric healthcare system (CHOC) and co-founding institution of the KidsX accelerator.",
+    "technology": [
+      "HealthTech",
+      "Digital health",
+      "Artificial intelligence"
+    ],
+    "focus": [
+      "Paediatric innovation",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-10",
+    "name": "Children’s Mercy Hospital",
+    "type": "Children's hospital",
+    "city": "Kansas City",
+    "country": "United States",
+    "lat": 39.0837,
+    "lng": -94.5804,
+    "website": "https://www.childrensmercy.org",
+    "verification": "verified",
+    "description": "Comprehensive paediatric medical centre known for the Children's Mercy Research Institute and genomic medicine programs.",
+    "technology": [
+      "Genomics",
+      "Precision medicine",
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric genomics",
+      "Rare diseases"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-11",
+    "name": "Children’s Nebraska",
+    "type": "Children's hospital",
+    "city": "Omaha",
+    "country": "United States",
+    "lat": 41.2619,
+    "lng": -96.0401,
+    "website": "https://www.childrensnebraska.org",
+    "verification": "verified",
+    "description": "Regional paediatric specialty healthcare center and teaching hospital affiliated with UNMC and Creighton.",
+    "technology": [
+      "Digital health",
+      "HealthTech"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-12",
+    "name": "Children’s Wisconsin",
+    "type": "Children's hospital",
+    "city": "Milwaukee",
+    "country": "United States",
+    "lat": 43.0416,
+    "lng": -88.0227,
+    "website": "https://www.childrenswi.org",
+    "verification": "verified",
+    "description": "Independent paediatric health system and research hospital partnered with the Medical College of Wisconsin.",
+    "technology": [
+      "Digital health",
+      "Genomics"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-13",
+    "name": "Children’s Hospital of Philadelphia",
+    "type": "Children's hospital",
+    "city": "Philadelphia",
+    "country": "United States",
+    "lat": 39.9492,
+    "lng": -75.1938,
+    "website": "https://www.chop.edu",
+    "verification": "verified",
+    "description": "World-leading paediatric academic medical center (CHOP) with major cell and gene therapy commercialisation programs.",
+    "technology": [
+      "Cell therapy",
+      "Gene therapy",
+      "Biotech",
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric oncology",
+      "Rare diseases",
+      "Paediatric innovation"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-14",
+    "name": "Cincinnati Children’s Hospital Medical Center",
+    "type": "Children's hospital",
+    "city": "Cincinnati",
+    "country": "United States",
+    "lat": 39.1415,
+    "lng": -84.5009,
+    "website": "https://www.cincinnatichildrens.org",
+    "verification": "verified",
+    "description": "Top-tier academic paediatric medical institution with an active tech transfer office and biomedical research foundation.",
+    "technology": [
+      "Biotech",
+      "MedTech",
+      "Digital health"
+    ],
+    "focus": [
+      "Translational research",
+      "Paediatric innovation"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-15",
+    "name": "Dayton Children’s Hospital",
+    "type": "Children's hospital",
+    "city": "Dayton",
+    "country": "United States",
+    "lat": 39.7766,
+    "lng": -84.1755,
+    "website": "https://www.childrensdayton.org",
+    "verification": "verified",
+    "description": "Regional paediatric referral centre serving the Miami Valley with specialised clinical and surgical services.",
+    "technology": [
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Mental health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-16",
+    "name": "Janet Weis Children’s Hospital",
+    "type": "Children's hospital",
+    "city": "Danville",
+    "country": "United States",
+    "lat": 40.9678,
+    "lng": -76.6046,
+    "website": "https://www.geisinger.org/patient-care/find-a-location/janet-weis-childrens-hospital",
+    "verification": "verified",
+    "description": "Paediatric specialty hospital within the Geisinger health system serving central and northeastern Pennsylvania.",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "Rural paediatric care",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-17",
+    "name": "Gillette Children’s",
+    "type": "Children's hospital",
+    "city": "St Paul",
+    "country": "United States",
+    "lat": 44.9575,
+    "lng": -93.0858,
+    "website": "https://www.gillettechildrens.org",
+    "verification": "verified",
+    "description": "Speciality children's hospital internationally recognized for complex neuromusculoskeletal, brain, and movement disorders.",
+    "technology": [
+      "Assistive technology",
+      "Biomechanics",
+      "Surgical MedTech"
+    ],
+    "focus": [
+      "Cerebral palsy",
+      "Neurodevelopmental disorders",
+      "Orthopaedics"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-18",
+    "name": "Primary Children’s Hospital",
+    "type": "Children's hospital",
+    "city": "Salt Lake City",
+    "country": "United States",
+    "lat": 40.7711,
+    "lng": -111.8398,
+    "website": "https://intermountainhealthcare.org/primary-childrens",
+    "verification": "verified",
+    "description": "Intermountain Healthcare's tertiary paediatric hospital and primary teaching facility for the University of Utah.",
+    "technology": [
+      "Precision genomics",
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric surgical care",
+      "Genomics"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-19",
+    "name": "Joe DiMaggio Children’s Hospital",
+    "type": "Children's hospital",
+    "city": "Hollywood",
+    "country": "United States",
+    "lat": 26.0195,
+    "lng": -80.1775,
+    "website": "https://www.jdch.com",
+    "verification": "verified",
+    "description": "Freestanding tertiary paediatric facility part of Memorial Healthcare System serving South Florida.",
+    "technology": [
+      "Digital health",
+      "MedTech"
+    ],
+    "focus": [
+      "Paediatric cardiology",
+      "Paediatric care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-20",
+    "name": "Ann & Robert H. Lurie Children’s Hospital of Chicago",
+    "type": "Children's hospital",
+    "city": "Chicago",
+    "country": "United States",
+    "lat": 41.8967,
+    "lng": -87.6217,
+    "website": "https://www.luriechildrens.org",
+    "verification": "verified",
+    "description": "Major urban academic paediatric medical centre affiliated with Northwestern University Feinberg School of Medicine.",
+    "technology": [
+      "Digital health",
+      "MedTech",
+      "Biotech"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Translational research"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-21",
+    "name": "Shawn Jenkins Children’s Hospital",
+    "type": "Children's hospital",
+    "city": "Charleston",
+    "country": "United States",
+    "lat": 32.7844,
+    "lng": -79.9547,
+    "website": "https://musckids.org/our-locations/shawn-jenkins-childrens-hospital",
+    "verification": "verified",
+    "description": "State-of-the-art maternal and children's hospital facility at the Medical University of South Carolina (MUSC).",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "Maternal and fetal care",
+      "Paediatric cardiac care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-22",
+    "name": "Nicklaus Children’s Health System",
+    "type": "Children's hospital",
+    "city": "Miami",
+    "country": "United States",
+    "lat": 25.7431,
+    "lng": -80.2934,
+    "website": "https://www.nicklauschildrens.org",
+    "verification": "verified",
+    "description": "Comprehensive South Florida children's hospital system with a designated Baby's Heart and Brain Institute.",
+    "technology": [
+      "Digital health",
+      "AI diagnostics"
+    ],
+    "focus": [
+      "Paediatric neurology",
+      "Paediatric cardiology"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-23",
+    "name": "Doernbecher Children’s Hospital",
+    "type": "Children's hospital",
+    "city": "Portland",
+    "country": "United States",
+    "lat": 45.4988,
+    "lng": -122.6888,
+    "website": "https://www.ohsu.edu/doernbecher",
+    "verification": "verified",
+    "description": "Full-service academic paediatric medical centre integrated into Oregon Health & Science University (OHSU).",
+    "technology": [
+      "Biotech",
+      "Clinical trials"
+    ],
+    "focus": [
+      "Paediatric oncology",
+      "Rare diseases"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-24",
+    "name": "OSF Children’s Hospital of Illinois",
+    "type": "Children's hospital",
+    "city": "Peoria",
+    "country": "United States",
+    "lat": 40.7022,
+    "lng": -89.5857,
+    "website": "https://www.osfhealthcare.org/childrens-hospital/",
+    "verification": "verified",
+    "description": "Downstate Illinois comprehensive children's teaching hospital and clinical simulation partner via Jump Trading Simulation.",
+    "technology": [
+      "Medical simulation",
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric critical care",
+      "Congenital heart care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-25",
+    "name": "Riley Hospital for Children",
+    "type": "Children's hospital",
+    "city": "Indianapolis",
+    "country": "United States",
+    "lat": 39.7788,
+    "lng": -86.1798,
+    "website": "https://www.rileychildrens.org",
+    "verification": "verified",
+    "description": "Indiana University Health's comprehensive paediatric and adolescent academic hospital.",
+    "technology": [
+      "Biotech",
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Translational research"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-26",
+    "name": "Schneider Children’s Medical Center of Israel",
+    "type": "Children's hospital",
+    "city": "Petah Tikva",
+    "country": "Israel",
+    "lat": 32.0888,
+    "lng": 34.8697,
+    "website": "https://www.schneider.org.il",
+    "verification": "verified",
+    "description": "Dedicated tertiary paediatric hospital in Israel, leading in organ transplantation and paediatric innovation partnerships.",
+    "technology": [
+      "MedTech",
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric surgery",
+      "Organ transplantation",
+      "Paediatric oncology"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-27",
+    "name": "Seattle Children’s Hospital",
+    "type": "Children's hospital",
+    "city": "Seattle",
+    "country": "United States",
+    "lat": 47.6627,
+    "lng": -122.2828,
+    "website": "https://www.seattlechildrens.org",
+    "verification": "verified",
+    "description": "Pacific Northwest paediatric referral centre and home to Seattle Children's Research Institute, pioneered in CAR-T cell trials.",
+    "technology": [
+      "Immunotherapy",
+      "Cell therapy",
+      "Biotech"
+    ],
+    "focus": [
+      "Paediatric oncology",
+      "Immunotherapy"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-28",
+    "name": "Helen DeVos Children’s Hospital",
+    "type": "Children's hospital",
+    "city": "Grand Rapids",
+    "country": "United States",
+    "lat": 42.9709,
+    "lng": -85.6601,
+    "website": "https://www.corewellhealth.org/helen-devos-childrens-hospital",
+    "verification": "verified",
+    "description": "Tertiary children's hospital part of Corewell Health serving western Michigan with comprehensive pediatric services.",
+    "technology": [
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-29",
+    "name": "Texas Children’s Hospital",
+    "type": "Children's hospital",
+    "city": "Houston",
+    "country": "United States",
+    "lat": 29.7093,
+    "lng": -95.3995,
+    "website": "https://www.texaschildrens.org",
+    "verification": "verified",
+    "description": "Largest children's hospital in the United States, affiliated with Baylor College of Medicine in the Texas Medical Center.",
+    "technology": [
+      "Biotech",
+      "MedTech",
+      "Genomics",
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric cardiology",
+      "Paediatric oncology",
+      "Fetal medicine"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "kidsx-30",
+    "name": "UVA Children’s",
+    "type": "Children's hospital",
+    "city": "Charlottesville",
+    "country": "United States",
+    "lat": 38.0326,
+    "lng": -78.4987,
+    "website": "https://childrens.uvahealth.com",
+    "verification": "verified",
+    "description": "Academic pediatric hospital affiliated with the University of Virginia Health System.",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "i4kids-1",
+    "name": "Children’s Clinical University Hospital",
+    "type": "Children's hospital",
+    "city": "Riga",
+    "country": "Latvia",
+    "lat": 56.9225,
+    "lng": 24.0856,
+    "website": "https://www.bkus.lv",
+    "verification": "verified",
+    "description": "Latvia's primary specialised tertiary paediatric university hospital (BKUS) and i4KIDS-EUROPE consortium member.",
+    "technology": [
+      "Digital health",
+      "Clinical research"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Rare diseases"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "i4kids-2",
+    "name": "HUS Helsinki University Hospital",
+    "type": "Children's hospital",
+    "city": "Helsinki",
+    "country": "Finland",
+    "lat": 60.1887,
+    "lng": 24.9073,
+    "website": "https://www.hus.fi/en/patient/hospitals-and-units/new-childrens-hospital",
+    "verification": "verified",
+    "description": "Nordic centre of excellence at the New Children's Hospital (Uusi lastensairaala) participating in i4KIDS-EUROPE.",
+    "technology": [
+      "Digital health",
+      "Paediatric MedTech"
+    ],
+    "focus": [
+      "Paediatric surgery",
+      "Rare diseases"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "i4kids-3",
+    "name": "Rigshospitalet / Mary Elizabeths Hospital",
+    "type": "Children's hospital",
+    "city": "Copenhagen",
+    "country": "Denmark",
+    "lat": 55.6967,
+    "lng": 12.5683,
+    "website": "https://www.rigshospitalet.dk/maryelizabethshospital",
+    "verification": "verified",
+    "description": "Denmark's specialised hospital for children, teenagers and expectant families (Børneriget) and i4KIDS partner.",
+    "technology": [
+      "Digital health",
+      "Human-centred design"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Maternal-fetal health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "i4kids-4",
+    "name": "K.I.D.S. Children’s Hospitals Innovators’ Club",
+    "type": "Innovation hub",
+    "city": "Warsaw",
+    "country": "Poland",
+    "lat": 52.2472,
+    "lng": 21.0042,
+    "website": "https://kids.org.pl",
+    "verification": "verified",
+    "description": "Polish accelerator and innovation foundation partnering with children's hospitals to introduce digital transformation and patient-centred improvements.",
+    "technology": [
+      "Digital health",
+      "Patient experience"
+    ],
+    "focus": [
+      "Paediatric innovation",
+      "Hospital operations"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "i4kids-5",
+    "name": "Inveniam Group",
+    "type": "Other ecosystem partner",
+    "city": "Barcelona",
+    "country": "Spain",
+    "lat": 41.3934,
+    "lng": 2.1472,
+    "website": "https://inveniam-group.com",
+    "verification": "verified",
+    "description": "Barcelona-based strategic innovation and corporate finance boutique specialising in tech transfer for health and impact innovations.",
+    "technology": [
+      "Technology transfer",
+      "Venture creation"
+    ],
+    "focus": [
+      "Paediatric innovation",
+      "Research commercialisation"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "i4kids-6",
+    "name": "EIT Health Spain",
+    "type": "Innovation hub",
+    "city": "Barcelona",
+    "country": "Spain",
+    "lat": 41.3831,
+    "lng": 2.1189,
+    "website": "https://eithealth.eu/who-we-are/regional-innovation-hubs/eit-health-spain/",
+    "verification": "verified",
+    "description": "Spanish regional hub of the European Institute of Innovation & Technology located at Parc Científic de Barcelona, co-driving health venture creation.",
+    "technology": [
+      "HealthTech",
+      "Digital health"
+    ],
+    "focus": [
+      "Healthcare entrepreneurship",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "i4kids-7",
+    "name": "Fundació de Recerca Sant Joan de Déu",
+    "type": "Research group",
+    "city": "Esplugues de Llobregat",
+    "country": "Spain",
+    "lat": 41.3813,
+    "lng": 2.1023,
+    "website": "https://www.fsjd.org",
+    "verification": "verified",
+    "description": "Biomedical research institute linked to Sant Joan de Déu Barcelona Children's Hospital, coordinating the i4KIDS paediatric innovation hub.",
+    "technology": [
+      "Biomedical research",
+      "Clinical trials"
+    ],
+    "focus": [
+      "Paediatric rare diseases",
+      "Maternal and child health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-kidsx",
+    "name": "KidsX",
+    "type": "Accelerator",
+    "city": "Los Angeles",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://kidsx.health",
+    "verification": "verified",
+    "description": "Paediatric innovation ecosystem and hospital consortium supporting digital-health companies through validation, mentorship and innovation programmes.",
+    "technology": [
+      "Digital health"
+    ],
+    "focus": [
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-spark-mcm4kids",
+    "name": "SPARK Hub for Innovations in Pediatrics",
+    "type": "Accelerator",
+    "city": "Washington",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.mcm4kids.org",
+    "verification": "verified",
+    "description": "Children’s National-led BARDA accelerator hub supporting academic innovators and companies developing paediatric medical countermeasures.",
+    "technology": [
+      "MedTech",
+      "Biotech",
+      "Diagnostics"
+    ],
+    "focus": [
+      "Infectious diseases",
+      "Emergency preparedness"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-clarity-pediatrics",
+    "name": "Clarity Pediatrics",
+    "type": "Startup",
+    "city": "San Francisco",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.claritypediatrics.com",
+    "verification": "verified",
+    "description": "Provides virtual paediatric chronic-condition care, including ADHD and anxiety support.",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "ADHD",
+      "Mental health",
+      "Chronic conditions"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-earlipoint",
+    "name": "EarliPoint Health",
+    "type": "Startup",
+    "city": "Decatur",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://earlipointhealth.com",
+    "verification": "verified",
+    "description": "Develops eye-tracking assessment technology to assist clinicians evaluating autism in young children.",
+    "technology": [
+      "MedTech",
+      "Eye tracking"
+    ],
+    "focus": [
+      "Autism",
+      "Neurodevelopment"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-angeleye",
+    "name": "AngelEye Health",
+    "type": "Startup",
+    "city": "Nashville",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.angeleyehealth.com",
+    "verification": "verified",
+    "description": "Provides neonatal and paediatric digital tools for family engagement, feeding workflows, discharge coordination and communication with care teams.",
+    "technology": [
+      "Digital health",
+      "Monitoring"
+    ],
+    "focus": [
+      "Neonatal care",
+      "Family-integrated care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-daybreak",
+    "name": "Daybreak Health",
+    "type": "Startup",
+    "city": "San Francisco",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.daybreakhealth.com",
+    "verification": "verified",
+    "description": "Partners with schools to provide virtual mental-health care for children and families.",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "Mental health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-ladder",
+    "name": "Ladder Health",
+    "type": "Startup",
+    "city": "New York",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.ladderhealth.co",
+    "verification": "verified",
+    "description": "Provides virtual developmental therapy for children, including speech, occupational, physical and feeding therapy with caregiver support.",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "Developmental delay",
+      "Rehabilitation"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-zarminali",
+    "name": "Zarminali Pediatrics",
+    "type": "Startup",
+    "city": "Washington",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://zarminali.com",
+    "verification": "verified",
+    "description": "Builds coordinated paediatric primary, urgent, virtual and specialty care services for children and families.",
+    "technology": [
+      "Care delivery",
+      "Digital health"
+    ],
+    "focus": [
+      "Primary care",
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-cartwheel",
+    "name": "Cartwheel Care",
+    "type": "Startup",
+    "city": "Cambridge",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.cartwheel.org",
+    "verification": "verified",
+    "description": "School-linked mental-health provider offering telehealth care and family support for children and young people.",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "Mental health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-bcn-innova",
+    "name": "BCN Innova",
+    "type": "Startup",
+    "city": "Sabadell",
+    "country": "Spain",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.bcninnova.com",
+    "verification": "verified",
+    "description": "Develops ocular-motility devices with roots in paediatric ophthalmology, including GazeLab and ScreenKids; its portfolio also covers broader ophthalmology and neurology.",
+    "technology": [
+      "MedTech",
+      "Eye tracking"
+    ],
+    "focus": [
+      "Ophthalmology",
+      "Strabismus"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-andelyn",
+    "name": "Andelyn Biosciences",
+    "type": "Startup",
+    "city": "Columbus",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.andelynbio.com",
+    "verification": "verified",
+    "description": "Develops and manufactures viral vectors for gene therapies. It grew from children’s gene-therapy research and now supports a broader biopharmaceutical client base.",
+    "technology": [
+      "Biotech",
+      "Manufacturing"
+    ],
+    "focus": [
+      "Rare diseases",
+      "Gene therapy"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-cartx",
+    "name": "CARTx Therapeutics",
+    "type": "Startup",
+    "city": "Columbus",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.cartx.health",
+    "verification": "verified",
+    "description": "Develops an investigational off-the-shelf engineered T-cell platform, with its first two therapies targeting childhood leukaemia and brain cancer.",
+    "technology": [
+      "Biotech",
+      "Cell therapy"
+    ],
+    "focus": [
+      "Paediatric oncology"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-neela",
+    "name": "Neela Therapeutics",
+    "type": "Startup",
+    "city": "Lunenburg",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://neelatx.com",
+    "verification": "verified",
+    "description": "Develops precision therapies for rare and serious paediatric diseases, including neurological and genetic conditions.",
+    "technology": [
+      "Biotech",
+      "Gene therapy"
+    ],
+    "focus": [
+      "Rare diseases",
+      "Neurology"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-smalltalk",
+    "name": "smallTalk",
+    "type": "Startup",
+    "city": "Columbus",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.smalltalk.tech",
+    "verification": "verified",
+    "description": "Develops infant-directed language-exposure technology for neonatal care, connecting hospitalised babies with recordings of caregiver voices.",
+    "technology": [
+      "MedTech",
+      "Audio technology"
+    ],
+    "focus": [
+      "Neonatal care",
+      "Neurodevelopment"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-storilly",
+    "name": "Storilly",
+    "type": "Startup",
+    "city": "Columbus",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://storilly.com",
+    "verification": "verified",
+    "description": "Offers parent coaching and personalised storybook resources to support children’s speech and language development.",
+    "technology": [
+      "Digital health",
+      "Educational technology"
+    ],
+    "focus": [
+      "Speech and language",
+      "Hearing impairment"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-cmai-checkpoint",
+    "name": "CMAI Checkpoint",
+    "type": "Startup",
+    "city": "Columbus",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.nationwidechildrens.org/research/technology-commercialization/startups",
+    "verification": "verified",
+    "description": "Develops clinical decision-support tools focused on recognising child-safety and maltreatment concerns.",
+    "technology": [
+      "Artificial intelligence",
+      "Digital health"
+    ],
+    "focus": [
+      "Child safeguarding"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-cypress-biopharma",
+    "name": "Cypress BioPharma",
+    "type": "Startup",
+    "city": "Cary",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://cypressbiopharma.com",
+    "verification": "verified",
+    "description": "Develops investigational treatments for rare kidney diseases, with an explicit paediatric focus including childhood nephrotic syndrome.",
+    "technology": [
+      "Biotech",
+      "Therapeutics"
+    ],
+    "focus": [
+      "Kidney disease",
+      "Rare diseases"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-littleseed",
+    "name": "LittleSeed",
+    "type": "Startup",
+    "city": "Hilliard",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://littleseed.io",
+    "verification": "verified",
+    "description": "Develops immersive digital tools and virtual-reality experiences for child procedure preparation and engagement, alongside broader healthcare and educational work.",
+    "technology": [
+      "Virtual reality",
+      "Digital health"
+    ],
+    "focus": [
+      "Procedural anxiety",
+      "Patient experience"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-playbrush",
+    "name": "Playbrush",
+    "type": "Startup",
+    "city": "Vienna",
+    "country": "Austria",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.playbrush.com",
+    "verification": "verified",
+    "description": "Developed connected toothbrushes and apps for children’s oral-health habits; the acquired business and product line now operate within Sunstar’s GUM portfolio.",
+    "technology": [
+      "MedTech",
+      "Connected devices"
+    ],
+    "focus": [
+      "Oral health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-abs-kids",
+    "name": "ABS Kids",
+    "type": "Startup",
+    "city": "Salt Lake City",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.abskids.com",
+    "verification": "verified",
+    "description": "Provides autism assessment and behavioural services for children and support for their families.",
+    "technology": [
+      "Care delivery"
+    ],
+    "focus": [
+      "Autism",
+      "Neurodevelopment"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-action-behavior",
+    "name": "Action Behavior Centers",
+    "type": "Startup",
+    "city": "Austin",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.actionbehavior.com",
+    "verification": "verified",
+    "description": "Operates centres providing behavioural services for autistic children and their families.",
+    "technology": [
+      "Care delivery"
+    ],
+    "focus": [
+      "Autism"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-cognoa",
+    "name": "Cognoa",
+    "type": "Startup",
+    "city": "Palo Alto",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://cognoa.com",
+    "verification": "verified",
+    "description": "Develops digital tools for early-childhood developmental and behavioural assessment, beginning with autism.",
+    "technology": [
+      "Artificial intelligence",
+      "Digital health"
+    ],
+    "focus": [
+      "Autism",
+      "Neurodevelopment"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-coral-care",
+    "name": "Coral Care",
+    "type": "Startup",
+    "city": "New York",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.coralcare.com",
+    "verification": "verified",
+    "description": "Connects families with in-home paediatric speech, occupational and physical therapy.",
+    "technology": [
+      "Digital health",
+      "Care delivery"
+    ],
+    "focus": [
+      "Developmental delay",
+      "Rehabilitation"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-cortica",
+    "name": "Cortica",
+    "type": "Startup",
+    "city": "San Diego",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.corticacare.com",
+    "verification": "verified",
+    "description": "Provides coordinated developmental, medical and behavioural services for autistic children and teenagers.",
+    "technology": [
+      "Care delivery"
+    ],
+    "focus": [
+      "Autism",
+      "Neurodevelopment"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-develo",
+    "name": "Develo",
+    "type": "Startup",
+    "city": "Los Angeles",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://develo.com",
+    "verification": "verified",
+    "description": "Develops practice software for independent paediatric clinics, including clinical records, billing and family engagement.",
+    "technology": [
+      "Digital health",
+      "Practice software"
+    ],
+    "focus": [
+      "Primary care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-marble-health",
+    "name": "Marble Health",
+    "type": "Startup",
+    "city": "New York",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://marblehealth.com",
+    "verification": "verified",
+    "description": "Partners with schools to connect teenagers and families with mental-health care.",
+    "technology": [
+      "Digital health",
+      "Telehealth"
+    ],
+    "focus": [
+      "Mental health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-maro",
+    "name": "Maro",
+    "type": "Startup",
+    "city": "Bozeman",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.meetmaro.com",
+    "verification": "verified",
+    "description": "Provides school mental-health screening workflows, parent-consent management and referral support.",
+    "technology": [
+      "Digital health",
+      "Screening"
+    ],
+    "focus": [
+      "Mental health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-bluebird-kids",
+    "name": "Bluebird Kids Health",
+    "type": "Startup",
+    "city": "West Palm Beach",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.bluebirdkids.com",
+    "verification": "verified",
+    "description": "Provides paediatric primary care for babies, children and teenagers through a network of practices.",
+    "technology": [
+      "Care delivery"
+    ],
+    "focus": [
+      "Primary care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-poppins",
+    "name": "Poppins",
+    "type": "Startup",
+    "city": "Palaiseau",
+    "country": "France",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.poppins.io",
+    "verification": "verified",
+    "description": "Develops a home-use digital application to support children with dyslexia and learning difficulties.",
+    "technology": [
+      "Digital health",
+      "Therapeutics"
+    ],
+    "focus": [
+      "Dyslexia",
+      "Learning difficulties"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-nice-neotech",
+    "name": "nice Neötech Medical Systems",
+    "type": "MedTech company",
+    "city": "Chennai",
+    "country": "India",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.niceneotech.com",
+    "verification": "verified",
+    "description": "Manufactures neonatal intensive-care equipment, including incubators, warmers, phototherapy and respiratory-support products.",
+    "technology": [
+      "MedTech"
+    ],
+    "focus": [
+      "Neonatal care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-atom-medical",
+    "name": "Atom Medical",
+    "type": "MedTech company",
+    "city": "Tokyo",
+    "country": "Japan",
+    "lat": null,
+    "lng": null,
+    "website": "https://atomed-global.com",
+    "verification": "verified",
+    "description": "Manufactures equipment for neonatal, infant and perinatal care, including incubators and infant warmers.",
+    "technology": [
+      "MedTech"
+    ],
+    "focus": [
+      "Neonatal care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-kids-public",
+    "name": "Kids Public",
+    "type": "Startup",
+    "city": "Tokyo",
+    "country": "Japan",
+    "lat": null,
+    "lng": null,
+    "website": "https://kids-public.co.jp",
+    "verification": "verified",
+    "description": "Operates online paediatric health-consultation services for families in Japan, alongside an obstetric consultation service.",
+    "technology": [
+      "Digital health",
+      "Remote consultation"
+    ],
+    "focus": [
+      "Primary care",
+      "Family support"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-kkh",
+    "name": "KK Women’s and Children’s Hospital",
+    "type": "Children's hospital",
+    "city": "Singapore",
+    "country": "Singapore",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.kkh.com.sg",
+    "verification": "verified",
+    "description": "Women’s and children’s hospital supporting maternal and paediatric innovation through its A.L.I.C.E innovation hub and clinical-research infrastructure.",
+    "technology": [
+      "Research infrastructure",
+      "MedTech"
+    ],
+    "focus": [
+      "Cross-specialty"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-greymatter-capital",
+    "name": "GreyMatter Capital",
+    "type": "Investor",
+    "city": "San Francisco",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.greymattercapital.com",
+    "verification": "verified",
+    "description": "Investor whose published portfolio includes child mental-health and developmental-care businesses such as Blackbird Health, Anna Health and Coral Care.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Mental health",
+      "Neurodevelopment"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-autism-impact-fund",
+    "name": "Autism Impact Fund",
+    "type": "Investor",
+    "city": "Orlando",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://autismimpact.fund",
+    "verification": "verified",
+    "description": "Investor in autism, neurodevelopmental and behavioural-health businesses, including paediatric care provider Cortica.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Autism",
+      "Neurodevelopment"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-7wire",
+    "name": "7wire Ventures",
+    "type": "Investor",
+    "city": "Chicago",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.7wireventures.com",
+    "verification": "verified",
+    "description": "Digital-health investor with documented involvement in child and teen mental health through Brightline.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Mental health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-gv",
+    "name": "GV",
+    "type": "Investor",
+    "city": "Mountain View",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.gv.com",
+    "verification": "verified",
+    "description": "General venture investor whose published life-sciences portfolio includes neonatal technology developer Vitara Biomedical and child mental-health company Brightline.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Neonatal care",
+      "Mental health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-owl-ventures",
+    "name": "Owl Ventures",
+    "type": "Investor",
+    "city": "San Francisco",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.owlvc.com",
+    "verification": "verified",
+    "description": "Education and workforce investor with documented child-health involvement through school telehealth provider Hazel Health.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "School health",
+      "Telehealth"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-reach-capital",
+    "name": "Reach Capital",
+    "type": "Investor",
+    "city": "San Francisco",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.reachcapital.com",
+    "verification": "verified",
+    "description": "Investor across learning, health and work with documented backing of school-linked child mental-health provider Cartwheel.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Mental health",
+      "School health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-montana-childrens-health",
+    "name": "Montana Children’s Health Fund",
+    "type": "Investor",
+    "city": "Barcelona",
+    "country": "Spain",
+    "lat": null,
+    "lng": null,
+    "website": "https://montana.ship2bventures.com",
+    "verification": "verified",
+    "description": "European child-health venture fund managed by Ship2B Ventures, supporting research-based paediatric innovation.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Paediatric innovation",
+      "Research commercialisation"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-a-street",
+    "name": "A-Street",
+    "type": "Investor",
+    "city": "Bentonville",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.astreet.com",
+    "verification": "verified",
+    "description": "Investor in learning and student wellbeing with documented school mental-health involvement through Cartwheel.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Mental health",
+      "School health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-healthier-capital",
+    "name": "Healthier Capital",
+    "type": "Investor",
+    "city": "New York",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.healthiercapital.com",
+    "verification": "verified",
+    "description": "Healthcare technology investor with documented backing of paediatric care provider Zarminali Pediatrics.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Paediatric care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-mountain-group-partners",
+    "name": "Mountain Group Partners",
+    "type": "Investor",
+    "city": "Nashville",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://mtngp.com",
+    "verification": "verified",
+    "description": "Life-sciences and technology investor whose published healthcare strategy includes complex paediatric care.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Complex care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-optum-ventures",
+    "name": "Optum Ventures",
+    "type": "Investor",
+    "city": "Boston",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.optumventures.com",
+    "verification": "verified",
+    "description": "Healthcare investor whose published portfolio includes child autism-care provider Cortica.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Autism",
+      "Neurodevelopment"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-city-light",
+    "name": "City Light Capital",
+    "type": "Investor",
+    "city": "New York",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://citylight.vc",
+    "verification": "verified",
+    "description": "Impact investor with published child-health portfolio businesses including Brightline, Clarity Pediatrics and Spark Pediatrics.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Mental health",
+      "Complex care",
+      "Neurodevelopment"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-left-lane",
+    "name": "Left Lane Capital",
+    "type": "Investor",
+    "city": "New York",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.leftlane.com",
+    "verification": "verified",
+    "description": "Consumer technology investor with documented child autism-care involvement through AnswersNow.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Autism",
+      "Telehealth"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-hatteras",
+    "name": "Hatteras Venture Partners",
+    "type": "Investor",
+    "city": "Durham",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://hatterasvp.com",
+    "verification": "verified",
+    "description": "Healthcare venture investor with paediatric portfolio businesses including GoCheck Kids and Ladder Health.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Vision",
+      "Developmental care"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-406-ventures",
+    "name": ".406 Ventures",
+    "type": "Investor",
+    "city": "Boston",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.406ventures.com",
+    "verification": "verified",
+    "description": "Venture investor whose published healthcare portfolio includes child-care platform Bluebird Kids Health and autism-care provider Cortica.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Paediatric care",
+      "Autism"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-metrodora",
+    "name": "Metrodora Ventures",
+    "type": "Investor",
+    "city": "New York",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.metrodora.vc",
+    "verification": "verified",
+    "description": "Health and learning investor with documented participation in paediatric telehealth company Summer Health’s financing.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Telehealth"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-laerdal-million-lives",
+    "name": "Laerdal Million Lives Fund",
+    "type": "Investor",
+    "city": "San Francisco",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.laerdalmillionlives.com",
+    "verification": "verified",
+    "description": "Health technology fund with documented investment in preterm-birth technology developer Novocuff.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Preterm birth",
+      "Neonatal health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-rock-health-capital",
+    "name": "Rock Health Capital",
+    "type": "Investor",
+    "city": "San Francisco",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://rockhealth.com",
+    "verification": "verified",
+    "description": "Digital-health investor with documented child mental-health involvement through Brightline and published paediatric innovation research.",
+    "technology": [
+      "Venture capital"
+    ],
+    "focus": [
+      "Mental health",
+      "Digital health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-sibel-health",
+    "name": "Sibel Health",
+    "type": "Startup",
+    "city": "Chicago",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://sibelhealth.com",
+    "verification": "verified",
+    "description": "Wireless physiological monitoring company founded with a maternal and newborn focus, now serving broader clinical and research populations.",
+    "technology": [
+      "Wearable sensors",
+      "Remote monitoring"
+    ],
+    "focus": [
+      "Neonatal care",
+      "Maternal and newborn health"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-kriba",
+    "name": "Kriba",
+    "type": "Startup",
+    "city": "Madrid",
+    "country": "Spain",
+    "lat": null,
+    "lng": null,
+    "website": "https://kriba.ai",
+    "verification": "verified",
+    "description": "Medical-device developer with infant meningitis screening origins, now also investigating kidney and eye applications.",
+    "technology": [
+      "Ultrasound",
+      "Medical devices"
+    ],
+    "focus": [
+      "Neonatal care",
+      "Meningitis"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-alba-health",
+    "name": "Alba Health",
+    "type": "Startup",
+    "city": "Stockholm",
+    "country": "Sweden",
+    "lat": null,
+    "lng": null,
+    "website": "https://albahealth.com",
+    "verification": "verified",
+    "description": "Microbiome testing and guidance company founded around child gut health, now offering wellness services for children and adults.",
+    "technology": [
+      "Microbiome analysis"
+    ],
+    "focus": [
+      "Gut health",
+      "Early childhood"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-smart-lollipop",
+    "name": "The Smart Lollipop",
+    "type": "Startup",
+    "city": "Girona",
+    "country": "Spain",
+    "lat": null,
+    "lng": null,
+    "website": "https://thesmartlollipop.com",
+    "verification": "verified",
+    "description": "Developer of a lollipop-style saliva collection device with paediatric origins and current child and adult applications.",
+    "technology": [
+      "Saliva collection",
+      "Medical devices"
+    ],
+    "focus": [
+      "Child-friendly procedures"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-gosh-drive",
+    "name": "GOSH DRIVE",
+    "type": "Innovation hub",
+    "city": "London",
+    "country": "United Kingdom",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.goshdrive.com",
+    "verification": "verified",
+    "description": "Data and digital innovation unit hosted by Great Ormond Street Hospital, supporting early-stage technology testing, research and industry collaboration.",
+    "technology": [
+      "Digital health",
+      "Data infrastructure"
+    ],
+    "focus": [
+      "Paediatric innovation"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-alder-hey-innovation",
+    "name": "Alder Hey Innovation",
+    "type": "Innovation hub",
+    "city": "Liverpool",
+    "country": "United Kingdom",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.alderheyinnovation.com",
+    "verification": "verified",
+    "description": "Hospital-hosted paediatric innovation hub supporting clinical ideas, technology development and external partnerships.",
+    "technology": [
+      "Medical technology",
+      "Digital health"
+    ],
+    "focus": [
+      "Paediatric innovation"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-institute-child-health-ireland",
+    "name": "Institute for Child Health Ireland",
+    "type": "Research infrastructure",
+    "city": "Dublin",
+    "country": "Ireland",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.childrenshealthireland.ie",
+    "verification": "verified",
+    "description": "Child-health research and innovation initiative launched by Children’s Health Ireland with national university partners in October 2026.",
+    "technology": [
+      "Translational research"
+    ],
+    "focus": [
+      "Paediatric innovation"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-echo",
+    "name": "European Children’s Hospitals Organisation (ECHO)",
+    "type": "Network",
+    "city": "Barcelona",
+    "country": "Spain",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.echohospitals.org",
+    "verification": "verified",
+    "description": "European children’s-hospital association supporting research collaboration, innovation, quality improvement and advocacy.",
+    "technology": [
+      "Research collaboration"
+    ],
+    "focus": [
+      "Paediatric innovation",
+      "Child health policy"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-institut-imagine",
+    "name": "Institut Imagine",
+    "type": "Research infrastructure",
+    "city": "Paris",
+    "country": "France",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.institutimagine.org",
+    "verification": "verified",
+    "description": "Genetic-disease research and translation institute on the Necker-Enfants Malades campus, with paediatric programmes and startup-development support.",
+    "technology": [
+      "Genetics",
+      "Research commercialisation"
+    ],
+    "focus": [
+      "Rare diseases",
+      "Paediatric research"
+    ],
+    "founding_year_verified": false
+  },
+  {
+    "id": "research-ican",
+    "name": "International Children’s Advisory Network (iCAN)",
+    "type": "Network",
+    "city": "Atlanta",
+    "country": "United States",
+    "lat": null,
+    "lng": null,
+    "website": "https://www.icanresearch.org",
+    "verification": "verified",
+    "description": "Nonprofit network bringing children’s and families’ perspectives into paediatric research, clinical trials and health-technology development.",
+    "technology": [
+      "Patient involvement",
+      "Research collaboration"
+    ],
+    "focus": [
+      "Paediatric research",
+      "Child and family voice"
+    ],
+    "founding_year_verified": false
+  }
+];
 
   // relationships/OrgRelationships.jsx
   var import_react4 = __toESM(require_react());
