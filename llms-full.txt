@@ -106,7 +106,7 @@ For academic or structured citations:
 ## Links
 
 - [Homepage](https://thechildlens.com/)
-- [Children’s health organisation directory](https://thechildlens.com/directory/): Public profiles in the Mapping Children’s Health project, with organisation details and available source links.
+- [Children’s health organisation directory](https://thechildlens.com/directory/): Public profiles in the Mapping Children’s Health project, with organisation details, teams and affiliations.
 - [About Us](https://thechildlens.com/about/)
 - [Design System](https://thechildlens.com/design-system/)
 - [llms.txt](https://thechildlens.com/llms.txt)

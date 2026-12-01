@@ -665,6 +665,7 @@
   const suggestionOpener = document.getElementById('openSubmitModal');
   let restoreFocus;
   function openAccount(nextRoute, trigger) {
+    document.dispatchEvent(new Event('mch:private-view'));
     if (dialog.open) return;
     restoreFocus = trigger?.closest?.('.nav-more')?.querySelector('summary') ?? trigger;
     suggestFromAccount = false;

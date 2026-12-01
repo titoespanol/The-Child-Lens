@@ -17,15 +17,8 @@
   let started = false;
   const clarityId = 'zmg56ajjde';
   function startClarity() {
-    // Record public reading pages only; account, search and auth flows stay outside recordings.
     const readingPage = ['/', '/index.html', '/about/', '/about/index.html'].includes(location.pathname) || profile;
-    if (!readingPage || location.search || location.hash) return;
-    const mask = () => { if (document.documentElement.getAttribute('data-clarity-mask') !== 'true') document.documentElement.setAttribute('data-clarity-mask', 'true'); };
-    mask();
-    new MutationObserver(mask).observe(document.documentElement, {attributes:true, attributeFilter:['data-clarity-mask']});
-    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-    window.clarity('consentv2', {analytics_Storage: 'granted', ad_Storage: 'denied'});
-    script('https://www.clarity.ms/tag/' + clarityId);
+    if (readingPage || discovery) window.MCHClarityPrivacy?.start({projectId:clarityId,allowed:() => allowed});
   }
   function script(url) {
     const tag = document.createElement('script');
@@ -48,11 +41,12 @@
     script('https://www.googletagmanager.com/gtag/js?id=' + gaId);
     startClarity();
   }
-  const events = new Set(['map_pin_open','map_search','map_filter','profile_open','source_open',
+  const events = new Set(['map_pin_open','map_search','map_filter','profile_open',
     'website_open','profile_to_map','listing_link_copy','fit_map']);
   window.MCHMeasure = name => {
     if (!allowed || !events.has(name)) return;
     window.gtag?.('event', name, {page_location: canonical, page_referrer: ''});
+    window.MCHClarityPrivacy?.event(name);
   };
   document.addEventListener('click', e => {
     const target = e.target.closest('[data-usage], #fitMap, .legend-item[data-type]');
@@ -63,6 +57,7 @@
     if (['country','type','stage','technology','focus'].includes(e.target.id)) window.MCHMeasure('map_filter');
   });
   function revoke() {
+    window.MCHClarityPrivacy?.block();
     window['ga-disable-' + gaId] = true;
     window.gtag?.('consent', 'update', {analytics_storage:'denied'});
     window.clarity?.('consentv2', {analytics_Storage:'denied', ad_Storage:'denied'});
