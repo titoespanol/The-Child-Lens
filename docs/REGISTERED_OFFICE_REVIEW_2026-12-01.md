@@ -1,6 +1,6 @@
 # Registered-office review — 1 December 2026
 
-66 of 105 eligible institutional listings now have verified registered-office addresses and map coordinates. 39 remain. Street addresses remain hidden for other organisation types.
+70 of 105 eligible institutional listings now have verified registered-office addresses and map coordinates. 35 remain. Street addresses remain hidden for other organisation types.
 
 Batch 2 adds 15 listings. Legal entities were checked against institutional legal notices, government registers, constitutions or statutory headquarters records. Coordinate lookups were reviewed before publication; road-only and transport-stop matches were rejected.
 
@@ -57,3 +57,9 @@ Supporting evidence is retained privately under `registered-offices-2026-12-01-b
 Added EMERGENCY’s Milan legal office for Entebbe, ARNAS Civico’s Palermo parent-office campus for Di Cristina, Region Hovedstaden’s Hillerød office for Rigshospitalet and HUS-yhtymä’s legal street/postal address. Legal postal routing is retained where different from the physical campus postcode. Pins use the verified parent address or named parent-office campus; no city centroids or transport stops were substituted. Denmark’s announced January 2027 regional merger has not been applied ahead of its effective date.
 
 Supporting legal and coordinate evidence is retained privately under `registered-offices-2026-12-01-batch06`.
+
+## Batch 7
+
+Added Nicklaus’s legal parent Miami Children’s Health System from its 2026 Florida registered-office filing; Filatov’s own legal public institution from its explicit accounting-policy legal address; OHSU’s statutory corporate principal office from its formal Oregon market-oversight legal-entities filing; and Västra Götalandsregionen’s legal Regionens Hus postal address with the named parent council office mapped. OHSU’s lapsed LEI is corroborative only; the formal primary filing supplies the legal-office evidence. Unrelated fundraising entities were excluded.
+
+Supporting evidence is retained privately under `registered-offices-2026-12-01-batch07`.

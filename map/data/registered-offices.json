@@ -606,5 +606,43 @@
     "country": "Finland",
     "lat": 60.1869019,
     "lng": 24.9067929
+  },
+  "kidsx-22": {
+    "legal_name": "Miami Children’s Health System, Inc.",
+    "street": "C/O Legal Department, 3100 SW 62nd Avenue",
+    "postal_code": "33155",
+    "city": "Miami",
+    "region": "FL",
+    "country": "United States",
+    "lat": 25.7417114,
+    "lng": -80.2945435
+  },
+  "kidsx-23": {
+    "legal_name": "Oregon Health and Science University",
+    "street": "3181 SW Sam Jackson Park Road",
+    "postal_code": "97239",
+    "city": "Portland",
+    "region": "OR",
+    "country": "United States",
+    "lat": 45.4981929,
+    "lng": -122.6864957
+  },
+  "hospital-filatov-children-s-city-clinical-hospital-ru": {
+    "legal_name": "ГБУЗ «ДГКБ им. Н.Ф. Филатова ДЗМ»",
+    "street": "15 Sadovaya-Kudrinskaya Street",
+    "postal_code": "123001",
+    "city": "Moscow",
+    "country": "Russia",
+    "lat": 55.7652924,
+    "lng": 37.5858247
+  },
+  "hospital-queen-silvia-children-s-hospital-se": {
+    "legal_name": "Västra Götalandsregionen",
+    "street": "C/O Regionens Hus",
+    "postal_code": "462 80",
+    "city": "Vänersborg",
+    "country": "Sweden",
+    "lat": 58.3815182,
+    "lng": 12.3212014
   }
 }
