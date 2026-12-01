@@ -1,6 +1,6 @@
 # Registered-office review — 1 December 2026
 
-62 of 105 eligible institutional listings now have verified registered-office addresses and map coordinates. 43 remain. Street addresses remain hidden for other organisation types.
+66 of 105 eligible institutional listings now have verified registered-office addresses and map coordinates. 39 remain. Street addresses remain hidden for other organisation types.
 
 Batch 2 adds 15 listings. Legal entities were checked against institutional legal notices, government registers, constitutions or statutory headquarters records. Coordinate lookups were reviewed before publication; road-only and transport-stop matches were rejected.
 
@@ -51,3 +51,9 @@ Resolved address conflicts using the current source with the strongest legal evi
 US Census address-range locations were used for two verified US legal addresses after exact street/city/state/postcode matches; these are address interpolation points, not entrance guarantees. The Cardiff point is the verified postcode unit, with precision retained in the private evidence record. Parent-campus coordinates are not replaced with city centroids.
 
 Supporting evidence is retained privately under `registered-offices-2026-12-01-batch05`.
+
+## Batch 6
+
+Added EMERGENCY’s Milan legal office for Entebbe, ARNAS Civico’s Palermo parent-office campus for Di Cristina, Region Hovedstaden’s Hillerød office for Rigshospitalet and HUS-yhtymä’s legal street/postal address. Legal postal routing is retained where different from the physical campus postcode. Pins use the verified parent address or named parent-office campus; no city centroids or transport stops were substituted. Denmark’s announced January 2027 regional merger has not been applied ahead of its effective date.
+
+Supporting legal and coordinate evidence is retained privately under `registered-offices-2026-12-01-batch06`.

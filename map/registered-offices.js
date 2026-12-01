@@ -573,6 +573,42 @@
     "country": "South Korea",
     "lat": 35.8664692,
     "lng": 128.6048336
+  },
+  "hospital-children-s-surgical-hospital-in-entebbe-ug": {
+    "legal_name": "EMERGENCY – Life Support for Civilian War Victims ONG ETS",
+    "street": "Via Santa Croce 19",
+    "postal_code": "20122",
+    "city": "Milano",
+    "country": "Italy",
+    "lat": 45.4536757,
+    "lng": 9.1818401
+  },
+  "hospital-ospedale-dei-bambini-giovanni-di-cristina-it": {
+    "legal_name": "Azienda Ospedaliera di Rilievo Nazionale e di Alta Specializzazione Civico Di Cristina Benfratelli",
+    "street": "Piazza Nicola Leotta 4",
+    "postal_code": "90127",
+    "city": "Palermo",
+    "country": "Italy",
+    "lat": 38.1033119,
+    "lng": 13.3582682
+  },
+  "i4kids-3": {
+    "legal_name": "REGION HOVEDSTADEN",
+    "street": "KONGENS VÆNGE 2",
+    "postal_code": "3400",
+    "city": "HILLERØD",
+    "country": "Denmark",
+    "lat": 55.9321399,
+    "lng": 12.3509483
+  },
+  "i4kids-2": {
+    "legal_name": "HUS-yhtymä",
+    "street": "Stenbäckinkatu 9, PL 100",
+    "postal_code": "00029 HUS",
+    "city": "Helsinki",
+    "country": "Finland",
+    "lat": 60.1869019,
+    "lng": 24.9067929
   }
 };
   for (const office of Object.values(offices)) Object.freeze(office);
