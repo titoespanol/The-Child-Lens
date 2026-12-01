@@ -13,14 +13,14 @@ async function overflow(){assert.equal(await page.evaluate(()=>document.document
 async function footerCoverage(){const coverage=await page.evaluate(()=>{const links=[...document.querySelectorAll('footer[data-moved-to-more] a[href]')].map(e=>e.href);const menu=[...document.querySelectorAll('.nav-more-actions a[href]')].map(e=>e.href);return {total:links.length,missing:links.filter(href=>!menu.includes(href)),visibleFooters:[...document.querySelectorAll('footer[data-moved-to-more]')].filter(e=>e.getBoundingClientRect().height>0).length}});assert.ok(coverage.total>0);assert.deepEqual(coverage.missing,[]);assert.equal(coverage.visibleFooters,0);}
 for(const width of [320,390,430]){
  await page.setViewportSize({width,height:844});
- await page.goto(base+'/',{waitUntil:'domcontentloaded'});await page.locator('.tcl-root-more').waitFor();await dismissCookies();await page.locator('.tcl-mobile-hero-actions').waitFor();await page.evaluate(()=>document.fonts.ready);await overflow();
+ await page.goto(base+'/',{waitUntil:'domcontentloaded'});await page.locator('.tcl-root-more').waitFor();await page.locator('.tcl-mobile-hero-actions').waitFor();await page.evaluate(()=>document.fonts.ready);await overflow();
  const hero=page.locator('.tcl-mobile-hero-actions');assert.equal(await hero.getByRole('link',{name:'Explore the map',exact:true}).getAttribute('href'),'/map/');
  await page.locator('.tcl-root-more>summary').click();await page.locator('.tcl-root-more-links').getByRole('link',{name:'Privacy',exact:true}).waitFor();await page.keyboard.press('Escape');assert.equal(await page.locator('.tcl-root-more').evaluate(e=>e.open),false);
  assert.equal(await page.locator('header .tcl-root-updates').isVisible(),false);
  if(width===390)await page.waitForFunction(()=>![...document.querySelectorAll('button')].some(button=>button.textContent.trim()==='Skip'&&button.getClientRects().length));
  if(width===390)await page.screenshot({path:path.join(output,'mobile-home-final.png'),animations:'disabled'});
  for(const route of ['/map/','/directory/']){
-  await page.goto(base+route,{waitUntil:'domcontentloaded'});await page.locator('.nav-more>summary').waitFor();await page.locator('.filter-chip').first().waitFor({state:'attached'});
+  await page.goto(base+route,{waitUntil:'domcontentloaded'});await page.locator('.nav-more>summary').waitFor();await dismissCookies();await page.locator('.filter-chip').first().waitFor({state:'attached'});
   await page.waitForFunction(()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tcl-global-header-height'))<75);
   await overflow();await footerCoverage();
   const headers=await page.evaluate(()=>({global:document.querySelector('.tcl-global-header').getBoundingClientRect().bottom,app:document.querySelector('.ecosystem-header').getBoundingClientRect().toJSON()}));
