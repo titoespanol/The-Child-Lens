@@ -32,125 +32,88 @@
  async function ensureEligible(client,user,target,onReady) {
   const pending = pendingEmailChoices(user.id);
   if (confirmed.has(user.id) && !pending) return true;
-  let ageConfirmed;
+  let ageConfirmed, saved;
   try {
    const age = await query(client.from('member_account_eligibility').select('confirmed_at')
     .eq('user_id', user.id).abortSignal(AbortSignal.timeout(8000)).maybeSingle());
    ageConfirmed = Boolean(age?.confirmed_at);
-   if (ageConfirmed && !pending) {
-    confirmed.add(user.id);
-    return true;
-   }
+   if (ageConfirmed && !pending) { confirmed.add(user.id); return true; }
+   saved = await query(client.from('member_contact_preferences').select('tcl_opt_in,partner_opportunities_opt_in')
+    .eq('user_id', user.id).abortSignal(AbortSignal.timeout(8000)).maybeSingle());
   } catch {
-   const root = target();
-   if (!root) return false;
+   const root = target(); if (!root) return false;
    add(root, 'p', 'We could not load your account setup.');
-   const retry = add(root, 'button', 'Try again', {type: 'button', className: 'btn-secondary'});
-   retry.onclick = async () => {
-    root.replaceChildren();
-    if (await ensureEligible(client, user, target, onReady)) onReady();
-   };
+   const retry = add(root, 'button', 'Try again', {type: 'button', className: 'btn-secondary profile-provider'});
+   retry.onclick = async () => { root.replaceChildren(); if (await ensureEligible(client,user,target,onReady)) onReady(); };
    return false;
   }
-
-  let saved;
-  let emailAvailable = true;
-  try {
-   if (pending) saved = await query(client.from('member_contact_preferences').select('tcl_opt_in,partner_opportunities_opt_in')
-    .eq('user_id', user.id).abortSignal(AbortSignal.timeout(8000)).maybeSingle());
-  } catch { emailAvailable = false; }
-  const savedTcl = saved?.tcl_opt_in === true;
-  const savedPartner = saved?.partner_opportunities_opt_in === true;
-  if (ageConfirmed && emailAvailable && pending && pending.tcl === savedTcl && pending.partner === savedPartner) {
-   pendingEmailChoices(user.id, null);
-   confirmed.add(user.id);
-   return true;
-  }
-
-  const root = target();
-  if (!root) return false;
+  const newlyConfirmed = !ageConfirmed;
+  const savedTcl = saved?.tcl_opt_in === true, savedPartner = saved?.partner_opportunities_opt_in === true;
+  const root = target(); if (!root) return false;
   const form = add(root, 'form', '', {noValidate: true});
   const fields = add(form, 'fieldset', '', {className: 'account-setup-fields'});
-  const ageFields = add(fields, 'div', '', {hidden: ageConfirmed});
-  add(ageFields, 'h3', 'Confirm your age');
-  add(ageFields, 'p', 'You need to be 16 or older to have an account. We keep the eligibility confirmation and discard your date of birth.');
-  const birthDate = add(add(ageFields, 'label', 'Date of birth', {className: 'profile-field'}),
-   'input', '', {type: 'date', required: !ageConfirmed, autocomplete: 'off'});
-  const emailFields = add(fields, 'fieldset', '', {className: 'account-setup-email', hidden: !pending, disabled: !pending || !emailAvailable});
-  add(emailFields, 'legend', 'Email preferences (optional)');
-  add(emailFields, 'p', emailAvailable
-   ? 'Choose the emails you’d like to receive. You can change your choices in My account.'
-   : 'Email choices could not be loaded. You can continue and manage them later in My account.');
+  const emailFields = add(fields, 'section', '', {className: 'account-setup-email'});
+  add(emailFields, 'h3', 'Email updates');
+  add(emailFields, 'p', 'Choose what you’d like to receive. Both are optional.', {className: 'account-subtitle'});
   const tcl = checkbox(emailFields, contactChoices.tcl, pending?.tcl ?? savedTcl);
   const partner = checkbox(emailFields, contactChoices.partner, pending?.partner ?? savedPartner);
-  add(emailFields, 'p', 'The Child Lens sends both types of email and keeps your email address private.');
-  const contact = add(add(emailFields, 'label', 'Enter your verified sign-in email', {className: 'profile-field'}),
-   'input', '', {type: 'email', maxLength: 254, autocomplete: 'off'});
-  const contactLabel = contact.parentElement;
-  function updateContact() {
-   contactLabel.hidden = !pending || !(tcl.checked || partner.checked);
-   contact.required = !contactLabel.hidden;
-  }
-  tcl.onchange = partner.onchange = updateContact;
-  updateContact();
-  add(form, 'a', 'Privacy notice', {href: pending ? '/map/privacy.html#policy-optional-contact-preferences' : '/map/privacy.html#age-eligibility'});
-  const next = add(form, 'button', ageConfirmed ? 'Save and continue' : 'Confirm and continue', {type: 'submit', className: 'btn-primary profile-provider'});
+  add(emailFields, 'p', 'Sent by The Child Lens. Your email stays private. Change your choices in My account.', {className: 'account-hint'});
+  const ageFields = add(fields, 'section', '', {hidden: true});
+  add(ageFields, 'h3', 'Confirm your age');
+  add(ageFields, 'p', 'You need to be 16 or older to have an account.', {className: 'account-subtitle'});
+  const birthDate = add(add(ageFields, 'label', 'Date of birth', {className: 'profile-field'}),
+   'input', '', {type: 'date', autocomplete: 'off'});
+  add(ageFields, 'p', 'We keep your age confirmation, not your date of birth.', {className: 'account-hint'});
+  const next = add(form, 'button', 'Continue', {type: 'submit', className: 'btn-primary profile-provider'});
+  const back = add(form, 'button', 'Back', {type: 'button', className: 'account-text-button', hidden: true});
+  back.onclick = () => {
+   birthDate.value = ''; ageFields.hidden = true; emailFields.hidden = false;
+   back.hidden = true; next.textContent = 'Continue'; msg.textContent = '';
+  };
   const msg = status(form);
-  if (ageConfirmed) msg.textContent = 'Your age is confirmed. You can finish saving your email choices below.';
   form.onsubmit = async event => {
-   event.preventDefault();
-   if (next.disabled) return;
+   event.preventDefault(); if (next.disabled) return;
+   const choices = {tcl: tcl.checked, partner: partner.checked};
+   if (!emailFields.hidden && !ageConfirmed) {
+    pendingEmailChoices(user.id, choices);
+    emailFields.hidden = true; ageFields.hidden = false; back.hidden = false;
+    next.textContent = 'Continue to map'; birthDate.focus(); return;
+   }
    const date = birthDate.value;
    if (!ageConfirmed) {
     const eligible = window.MCHAgeGate?.eligible(date);
     if (eligible !== true) {
-     msg.textContent = eligible === false
-      ? 'Accounts are available to people aged 16 and over. You can return to the public map.'
-      : 'Enter a valid date of birth.';
+     msg.textContent = eligible === false ? 'Accounts are available to people aged 16 and over.' : 'Enter a valid date of birth.';
      if (eligible === false) {
-      birthDate.value = '';
-      fields.disabled = next.disabled = true;
+      birthDate.value = ''; fields.disabled = next.disabled = back.disabled = true;
       pendingEmailChoices(user.id, null);
+      add(msg, 'a', 'Back to map', {href: '/map/'});
      } else birthDate.focus();
      return;
     }
    }
-   const choices = {tcl: tcl.checked, partner: partner.checked};
-   const changed = Boolean(pending) && emailAvailable && (choices.tcl !== savedTcl || choices.partner !== savedPartner);
-   const address = contact.value.trim();
-   if (changed && (choices.tcl || choices.partner) &&
-       (!address || !contact.checkValidity() || address.toLowerCase() !== user.email?.toLowerCase())) {
-    msg.textContent = 'Enter the verified email address you used to sign in, or leave both choices unticked.';
-    contact.focus();
-    return;
-   }
-   fields.disabled = next.disabled = true;
+   const changed = choices.tcl !== savedTcl || choices.partner !== savedPartner;
+   fields.disabled = next.disabled = back.disabled = true;
    msg.textContent = ageConfirmed ? 'Saving your email choices…' : 'Confirming your age…';
-   pendingEmailChoices(user.id, changed ? choices : null);
+   pendingEmailChoices(user.id, choices);
    try {
     const auth = await query(client.auth.getUser());
     if (auth?.user?.id !== user.id) throw new Error('Account changed during setup.');
     if (!ageConfirmed) {
      await query(client.rpc('confirm_member_age', {p_birth_date: date}).abortSignal(AbortSignal.timeout(10000)));
-     ageConfirmed = true;
-     birthDate.value = '';
-     ageFields.hidden = true;
-     next.textContent = 'Save and continue';
+     ageConfirmed = true; birthDate.value = ''; ageFields.hidden = true;
     }
-    if (changed) {
-     await query(client.rpc('save_contact_preferences', {
-      p_contact: address, p_tcl: choices.tcl, p_partner_opportunities: choices.partner
-     }).abortSignal(AbortSignal.timeout(10000)));
-    }
-    pendingEmailChoices(user.id, null);
-    confirmed.add(user.id);
-    if (root.isConnected) onReady({emailChoicesSaved: changed, optedIn: choices.tcl || choices.partner});
+    if (changed) await query(client.rpc('save_contact_preferences', {
+     p_contact: user.email || '', p_tcl: choices.tcl, p_partner_opportunities: choices.partner
+    }).abortSignal(AbortSignal.timeout(10000)));
+    pendingEmailChoices(user.id, null); confirmed.add(user.id);
+    if (root.isConnected) onReady({emailChoicesSaved: changed, optedIn: choices.tcl || choices.partner, newlyConfirmed});
    } catch {
     birthDate.value = '';
-    msg.textContent = ageConfirmed
-     ? 'Your age is confirmed. We could not confirm that your email choices were saved. Please try again.'
-     : 'We could not confirm your age. Please enter your date of birth and try again.';
-    fields.disabled = next.disabled = false;
+    msg.textContent = ageConfirmed ? 'Your age is confirmed. Your email choices could not be saved. Try again.'
+     : 'We could not confirm your age. Enter your date of birth and try again.';
+    if (ageConfirmed) { emailFields.hidden = false; next.textContent = 'Save and continue'; back.hidden = true; }
+    fields.disabled = next.disabled = back.disabled = false;
    }
   };
   return false;

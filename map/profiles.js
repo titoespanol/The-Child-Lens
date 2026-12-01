@@ -3,7 +3,8 @@
   const config = window.MCH_PROFILES || { enabled: false };
   const dialog = document.getElementById('authModal');
   let modal = dialog;
-  let modalHeader, modalHeading;
+  let modalHeader, modalHeading, modalScroll;
+  let loginMode = false;
   const opener = document.getElementById('authBtn');
   if (!modal || !opener) return;
   function authReturnUrl() {
@@ -87,18 +88,24 @@
     return input;
   }
   function shell(title) {
+    dialog.classList.remove('account-card');
+    modalHeader?.querySelector('.account-card-email')?.remove();
     if (!modalHeader) {
       dialog.replaceChildren();
-      modal = node('div', '', dialog, { className: 'account-modal-scroll' });
-      modalHeader = node('div', '', modal, { className: 'modal-header' });
-      modalHeading = node('h2', title, modalHeader, { id: 'authTitle' });
+      dialog.classList.add('account-drawer');
+      modalScroll = node('div', '', dialog, { className: 'account-modal-scroll' });
+      modalHeader = node('div', '', modalScroll, { className: 'modal-header' });
+      modalHeading = node('h2', title, modalHeader, { id: 'authTitle', tabIndex: -1 });
       const close = node('button', '×', modalHeader, { type: 'button', className: 'modal-close' });
       close.onclick = () => dialog.close();
+      modal = node('div', '', modalScroll, { className: 'account-panel-body' });
     } else {
-      modal.replaceChildren(); modal.append(modalHeader); modalHeading.textContent = title;
+      modal.replaceChildren(); modalHeading.textContent = title;
+      modal.className = 'account-panel-body';
     }
     modalHeader.querySelector('.modal-close').setAttribute('aria-label', route === 'suggest' ? 'Close suggestion' : 'Close account');
-    modal.scrollTop = 0;
+    modalScroll.scrollTop = 0;
+    if (dialog.open) modalHeading.focus({preventScroll: true});
   }
   function message(parent) {
     const p = node('p', '', parent, { className: 'form-msg' });
@@ -119,13 +126,6 @@
     try { await operation(); } catch { status.textContent = 'Something went wrong. Try again or email map@thechildlens.com.'; }
     finally { button.disabled = false; }
   }
-  function legal(parent) {
-    const p = node('p', 'By signing in, you agree to the ', parent);
-    node('a', 'Terms of use', p, { href: config.termsUrl });
-    p.append(' and acknowledge the ');
-    node('a', 'Privacy notice', p, { href: config.privacyUrl });
-    p.append('.');
-  }
   function showUnavailable() {
     shell('Sign-in unavailable');
     node('p', 'Check your connection and try again.', modal);
@@ -139,58 +139,86 @@
     note.append(' with the organisation’s name and a public link to its work in children’s health.');
   }
   function login() {
-    shell(route === 'updates' ? 'Get email updates' : route === 'suggest' ? 'Suggest an organisation' : 'Sign in');
+    shell(loginMode ? 'Log in' : 'Create an account');
+    modal.classList.add('account-entry');
+    node('h3', loginMode ? 'Welcome back' : 'Create your account', modal);
+    node('p', route === 'updates' ? 'Choose the emails you’d like to receive.'
+      : route === 'suggest' ? 'Sign in to suggest an organisation.'
+      : loginMode ? 'Log in to your account.' : 'Save organisations and return to them later.', modal, {className: 'account-subtitle'});
     if (!config.enabled || !client) {
       node('p', config.enabled ? 'Connecting to sign-in…' : 'Sign-in is unavailable. You can still browse the map and directory.', modal);
       if (!config.enabled && route === 'suggest') suggestByEmail(modal);
       return;
     }
-    node('p', route === 'updates'
-      ? 'Sign in to choose which updates you’d like. Accounts are for ages 16 and over.'
-      : route === 'suggest' ? 'Sign in to send your suggestion. Accounts are for ages 16 and over.'
-      : 'Accounts are for ages 16 and over. You can browse without signing in.', modal);
-    const status = message(modal);
-    for (const [provider, name] of [['google', 'Google']]) {
-      if (provider === 'google' && config.googleEnabled === false) {
-        node('p', 'Sign in with an email link.', modal);
-        continue;
-      }
-      const b = node('button', `Continue with ${name}`, modal, { type: 'button', className: 'btn-primary profile-provider' });
-      b.onclick = () => action(b, status, async () => {
-        try { window.sessionStorage?.setItem('mch-account-route', route); } catch {}
-        const { error } = await client.auth.signInWithOAuth({ provider,
-          options: { redirectTo: authReturnUrl(), scopes: 'openid profile email' } });
-        if (error) throw error;
-        status.textContent = `Continuing to ${name}…`;
-      });
-    }
     const form = node('form', '', modal);
-    const email = field(form, 'Email address', 'email', '', true, 254);
-    email.autocomplete = 'email';
-    const send = node('button', 'Send sign-in link', form, { type: 'submit', className: 'btn-primary' });
-    form.onsubmit = event => {
-      event.preventDefault();
-      action(send, status, async () => {
-        try { window.sessionStorage?.setItem('mch-account-route', route); } catch {}
-        const { error } = await client.auth.signInWithOtp({ email: email.value.trim(), options: {
-          emailRedirectTo: authReturnUrl()
-        } });
+    const email = field(form, 'Email', 'email', '', true, 254);
+    email.autocomplete = 'email'; email.placeholder = 'you@example.com';
+    const send = node('button', 'Continue with email', form, { type: 'submit', className: 'btn-primary profile-provider' });
+    const status = message(modal);
+    let busy = false;
+    const rememberRoute = () => { try { window.sessionStorage?.setItem('mch-account-route', route); } catch {} };
+    const google = config.googleEnabled !== false ? node('button', 'Continue with Google', null,
+      {type: 'button', className: 'btn-secondary profile-provider'}) : null;
+    async function sendLink(address, button, output, onSent) {
+      if (busy) return;
+      busy = true; button.disabled = true; if (google) google.disabled = true;
+      output.textContent = 'Sending sign-in link…';
+      try {
+        rememberRoute();
+        const {error} = await bounded(client.auth.signInWithOtp({email: address, options: {emailRedirectTo: authReturnUrl()}}));
         if (error) {
-          status.textContent = ['over_email_send_rate_limit', 'over_request_rate_limit'].includes(error.code)
-            ? 'Too many sign-in requests. Please wait a few minutes before trying again.'
-            : error.code === 'email_address_not_authorized'
-              ? 'Email sign-in is not yet available for this address. Contact map@thechildlens.com.'
-              : 'We could not send a sign-in link. Please try again later.';
+          output.textContent = ['over_email_send_rate_limit', 'over_request_rate_limit'].includes(error.code)
+            ? 'Too many requests. Wait a few minutes and try again.' : 'We could not send a sign-in link. Please try again later.';
           return;
         }
-        status.textContent = 'Check your inbox for the sign-in link. It may take a few minutes.';
-      });
+        if (button.isConnected && dialog.open) onSent();
+      } catch { output.textContent = 'We could not confirm the email was sent. Wait a few minutes and try again.'; }
+      finally { busy = false; button.disabled = false; if (google) google.disabled = false; }
+    }
+    function inbox(address) {
+      shell('Check your email'); modal.classList.add('account-entry');
+      node('h3', 'Check your email', modal);
+      node('p', 'We’ve sent a sign-in link to', modal, {className: 'account-subtitle'});
+      node('p', address, modal, {className: 'account-recipient'});
+      node('p', 'Open the link to continue.', modal, {className: 'account-subtitle'});
+      const resend = node('button', 'Resend email', modal, {type: 'button', className: 'btn-secondary profile-provider'});
+      const result = message(modal);
+      resend.onclick = () => sendLink(address, resend, result, () => { result.textContent = 'Another sign-in link has been sent.'; });
+      const change = node('button', 'Use another email', modal, {type: 'button', className: 'account-text-button'});
+      change.onclick = login;
+    }
+    form.onsubmit = event => {
+      event.preventDefault();
+      sendLink(email.value.trim(), send, status, () => inbox(email.value.trim()));
     };
-    if (route === 'suggest') suggestByEmail(modal);
-    const privacy = node('details', '', modal, { className: 'account-help' });
-    node('summary', 'What we use to sign you in', privacy);
-    node('p', 'We use your name and email to set up your account. We don’t access your inbox or contacts. Email updates are optional.', privacy);
-    legal(modal);
+    if (google) {
+      node('p', 'or', modal, {className: 'account-divider'}); modal.append(google);
+      google.onclick = async () => {
+        if (busy) return;
+        busy = true; google.disabled = send.disabled = true; status.textContent = 'Connecting to Google…';
+        try {
+          rememberRoute();
+          const {error} = await bounded(client.auth.signInWithOAuth({provider: 'google', options: {redirectTo: authReturnUrl(), scopes: 'openid profile email'}}));
+          if (error) throw error;
+        } catch { status.textContent = 'Google sign-in could not start. Try again or use email.'; }
+        finally { busy = false; google.disabled = send.disabled = false; }
+      };
+    }
+    const fine = node('p', 'By continuing, you agree to our ', modal, {className: 'account-legal'});
+    node('a', 'Terms', fine, {href: config.termsUrl}); fine.append('. ');
+    node('a', 'Privacy notice', fine, {href: config.privacyUrl});
+    const switcher = node('p', loginMode ? 'New here? ' : 'Already have an account? ', modal, {className: 'account-switch'});
+    const switchButton = node('button', loginMode ? 'Create an account' : 'Log in', switcher, {type: 'button', className: 'account-inline-button'});
+    switchButton.onclick = () => { loginMode = !loginMode; login(); };
+  }
+  function onboardingDone() {
+    shell('My account'); modal.classList.add('account-entry');
+    node('h3', 'You’re signed in', modal);
+    node('p', 'You can now save organisations.', modal, {className: 'account-subtitle'});
+    const back = node('button', 'Back to map', modal, {type: 'button', className: 'btn-primary profile-provider'});
+    back.onclick = () => { dialog.close(); if (!/\/map\/(?:index.html)?$/.test(location.pathname)) location.href = authReturnUrl(); };
+    const profile = node('button', 'Add profile details (optional)', modal, {type: 'button', className: 'account-text-button'});
+    profile.onclick = () => { route = 'profile'; refresh().catch(showUnavailable); };
   }
   function addSignOut(parent) {
     const logout = node('button', 'Sign out', parent, { type: 'button', className: 'btn-secondary' });
@@ -211,57 +239,63 @@
     return message(modal);
   }
   async function account(user, stamp) {
-    accountShell('Your account');
+    shell('My account');
+    dialog.classList.add('account-card');
+    node('p', user.email || '', modalHeader, {className: 'account-card-email'});
     if (setupReceipt?.userId === user.id) {
       node('p', setupReceipt.message, modal, {className: 'form-msg', role: 'status'});
       setupReceipt = null;
     }
-    const overview = node('div', '', modal, { className: 'account-overview' });
-    const affiliations = node('section', '', overview, { className: 'account-affiliations' });
-    node('h3', 'Your affiliations', affiliations);
-    const summary = node('p', 'Loading…', affiliations, { className: 'account-summary' });
-    const names = node('div', '', affiliations, { className: 'account-affiliation-names' });
-    const edit = node('button', 'Edit profile', overview, { type: 'button', className: 'account-option' });
+    const grid = node('div', '', modal, {className: 'account-card-grid'});
+    const onMainSite = ['thechildlens.com', 'www.thechildlens.com'].includes(location.hostname);
+    const saved = node('a', '', grid, {
+      href: (onMainSite ? '/directory/' : 'directory.html') + '?saved=1',
+      className: 'account-card-tile account-card-saved'
+    });
+    node('h3', 'Saved organisations', saved);
+    const count = node('p', 'Loading…', saved, {className: 'account-card-caption'});
+    count.setAttribute('aria-live', 'polite');
+    const arrow = node('span', '↗', saved, {className: 'account-card-arrow'});
+    arrow.setAttribute('aria-hidden', 'true');
+    const edit = node('button', '', grid, {type: 'button', className: 'account-card-tile'});
+    node('h3', 'Profile', edit);
+    node('p', 'Optional details', edit, {className: 'account-card-caption'});
     edit.onclick = () => { route = 'profile'; refresh().catch(showUnavailable); };
-    const contact = node('button', 'Email preferences', overview, { type: 'button', className: 'account-option' });
+    const contact = node('button', '', grid, {type: 'button', className: 'account-card-tile'});
+    node('h3', 'Emails', contact);
+    node('p', 'Choose what you receive', contact, {className: 'account-card-caption'});
     contact.onclick = () => { route = 'updates'; refresh().catch(showUnavailable); };
-    const suggest = node('button', 'Suggest an organisation', overview, { type: 'button', className: 'account-option' });
+    const footer = node('div', '', modal, {className: 'account-card-footer'});
+    const help = node('details', '', footer, {className: 'account-card-help'});
+    node('summary', 'Privacy & help', help);
+    const links = node('div', '', help, {className: 'account-card-help-links'});
+    node('a', 'Privacy notice', links, {href: config.privacyUrl});
+    node('a', 'Contact us', links, {href: 'mailto:map@thechildlens.com'});
+    node('a', 'Request account deletion', links, {href: 'mailto:privacy@thechildlens.com?subject=Delete%20my%20Mapping%20Children%27s%20Health%20account'});
+    const suggest = node('button', 'Suggest an organisation', links, {type: 'button', className: 'account-inline-button'});
     suggest.onclick = () => { suggestFromAccount = true; route = 'suggest'; refresh().catch(showUnavailable); };
-    const reviewer = node('div', '', overview);
-    // A visible link is navigation only. Every moderation RPC still checks the caller.
+    addSignOut(footer);
+    // Navigation never grants moderator access; all moderation RPCs check the caller.
     bounded(client.rpc('moderator_access').abortSignal(AbortSignal.timeout(5000))).then(result => {
-      if (stamp !== generation || currentUser?.id !== user.id) return;
+      if (stamp !== generation || currentUser?.id !== user.id || !links.isConnected) return;
       if (!result.error && result.data === true) {
-        node('a', 'Moderation dashboard', reviewer, { href: 'moderation.html', className: 'account-option' });
+        node('a', 'Moderation dashboard', links, {href: 'moderation.html'});
       } else if (result.error) {
-        node('p', 'Reviewer access could not be checked. Reopen My account to try again.', reviewer, {className:'field-help',role:'status'});
+        node('p', 'Reviewer access could not be checked. Reopen My account to try again.', links, {className: 'field-help', role: 'status'});
       }
     }).catch(() => {
-      if (stamp === generation) node('p', 'Reviewer access could not be checked. Reopen My account to try again.', reviewer, {className:'field-help',role:'status'});
+      if (stamp === generation && links.isConnected) node('p', 'Reviewer access could not be checked. Reopen My account to try again.', links, {className: 'field-help', role: 'status'});
     });
-    node('a', 'Saved organisations', overview, { href: (window.location.hostname === 'thechildlens.com' || window.location.hostname === 'www.thechildlens.com' ? '/directory/' : 'directory.html') + '?saved=1', className: 'account-option' });
-    const help = node('details', '', overview, { className: 'account-help' });
-    node('summary', 'Privacy and account help', help);
-    node('a', 'Privacy notice', help, { href: config.privacyUrl });
-    node('a', 'Request account deletion', help, { href: 'mailto:privacy@thechildlens.com?subject=Delete%20my%20Mapping%20Children%27s%20Health%20account' });
-    const accountFooter = node('div', '', modal, { className: 'account-actions' });
-    addSignOut(accountFooter);
     try {
-      const result = await bounded(client.from('member_profiles').select('organisation_ids').eq('user_id', user.id).maybeSingle());
-      if (stamp !== generation) return;
-      if (result.error) throw result.error;
-      const ids = (result.data?.organisation_ids || []).map(String);
-      summary.textContent = ids.length ? '' : 'No affiliations yet.';
-      if (ids.length) {
-        const directory = await client.from('organisations').select('id,name,type,city,country').abortSignal(AbortSignal.timeout(5000));
-        if (stamp !== generation) return;
-        if (directory.error) throw directory.error;
-        for (const id of ids) {
-          const org = directory.data?.find(item => String(item.id) === id);
-          node('p', org?.name || 'Saved organisation currently unavailable', names);
-        }
-      }
-    } catch { if (stamp === generation) summary.textContent = 'Couldn’t load your affiliations. Open your profile to try again.'; }
+      const result = await bounded(client.from('member_saved_organisations').select('organisation_id')
+        .eq('user_id', user.id).abortSignal(AbortSignal.timeout(8000)));
+      if (stamp !== generation || currentUser?.id !== user.id || !count.isConnected) return;
+      if (result.error || !Array.isArray(result.data)) throw new Error('Saved list unavailable');
+      const total = new Set(result.data.map(row => row.organisation_id)).size;
+      count.textContent = total === 0 ? 'No saved organisations yet' : `${total} organisation${total === 1 ? '' : 's'}`;
+    } catch {
+      if (stamp === generation && count.isConnected) count.textContent = 'Open your saved list';
+    }
   }
   function suggestion(user) {
     accountShell('Suggest an organisation', suggestFromAccount);
@@ -572,12 +606,12 @@
       if (!window.MCHAccountExtras) { showUnavailable(); return; }
       const ready = await window.MCHAccountExtras.ensureEligible(client, currentUser, () => {
         if (stamp !== generation) return null;
-        shell('Finish account setup');
-        const actions = node('div', '', modal, { className: 'account-actions' });
-        addSignOut(actions);
+        shell('Account setup');
+        modal.classList.add('account-entry');
         return node('section', '', modal);
-      }, ({emailChoicesSaved, optedIn} = {}) => {
+      }, ({emailChoicesSaved, optedIn, newlyConfirmed} = {}) => {
         if (stamp !== generation) return;
+        if (newlyConfirmed && ['home', 'profile', 'updates'].includes(route)) { route = 'home'; onboardingDone(); return; }
         if (route === 'updates' && emailChoicesSaved) route = 'home';
         if (emailChoicesSaved && route === 'home') {
           setupReceipt = {
@@ -626,6 +660,7 @@
     restoreFocus = trigger?.closest?.('.nav-more')?.querySelector('summary') ?? trigger;
     suggestFromAccount = false;
     route = nextRoute;
+    loginMode = false;
     const opening = refresh();
     dialog.showModal();
     opening.catch(showUnavailable);

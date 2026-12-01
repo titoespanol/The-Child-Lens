@@ -1,0 +1,67 @@
+/* Account entry and settings share a native modal drawer over the current page. */
+#authModal.account-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(500px,100%);height:100dvh;max-height:100dvh;max-width:100%;padding:0;border:0;border-radius:0;background:#fff;color:#051d23;overflow:hidden;opacity:1;animation:none;transition:none;box-shadow:-12px 0 40px #051d2312}
+#authModal.account-drawer::backdrop{background:rgb(5 29 35 / .32)}
+#authModal.account-drawer .account-modal-scroll{width:100%;height:100%;max-height:100%;padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:auto;background:#fff}
+#authModal.account-drawer .modal-header{position:sticky;top:0;z-index:2;display:flex;justify-content:center;align-items:center;min-height:78px;margin:0;padding:16px 70px;border-bottom:1px solid #eceeed;background:#fff}
+#authModal.account-drawer .modal-header h2{margin:0;font:400 14px/1.4 'Helvetica Neue',Arial,sans-serif;text-align:center}
+#authModal.account-drawer .modal-close{position:absolute;inset:16px auto auto 20px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#051d23;font:300 28px/1 Arial;box-shadow:none}
+#authModal.account-drawer .account-panel-body{padding:32px;min-width:0}
+#authModal.account-drawer .account-entry{max-width:400px;margin:0 auto;padding:68px 32px 48px}
+#authModal.account-drawer .account-entry h3{margin:0 0 12px;font:400 30px/1.2 LeniaSans,'Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em}
+#authModal.account-drawer .account-subtitle{margin:0 0 28px;color:#586369;font-size:14px;line-height:1.55}
+#authModal.account-drawer .profile-field{font:500 13px/1.5 'Helvetica Neue',Arial,sans-serif;gap:8px;margin:0 0 14px}
+#authModal.account-drawer .profile-field :is(input,textarea,select){min-height:50px;padding:12px 14px;border:1px solid #aeb9bd;border-radius:9px;background:#fff;color:#051d23;font:400 16px/1.5 'Helvetica Neue',Arial,sans-serif}
+#authModal.account-drawer :is(.btn-primary,.btn-secondary){min-height:49px;padding:12px 18px;border-radius:28px;font:500 14px/1.5 'Helvetica Neue',Arial,sans-serif;box-shadow:none}
+#authModal.account-drawer .btn-primary{background:#051d23;color:#fff;border:1px solid #051d23}
+#authModal.account-drawer .btn-primary:hover{background:#163b45}
+#authModal.account-drawer .btn-secondary{background:#fff;color:#051d23;border:1px solid #aeb9bd}
+#authModal.account-drawer .profile-provider{width:100%;margin:14px 0 0}
+#authModal.account-drawer .account-divider{display:flex;align-items:center;gap:14px;margin:25px 0;color:#6b7579;font-size:12px}
+#authModal.account-drawer .account-divider::before,#authModal.account-drawer .account-divider::after{content:'';flex:1;height:1px;background:#dce1e2}
+#authModal.account-drawer .account-legal{margin:26px 0 0;text-align:center;color:#647075;font-size:11px;line-height:1.7}
+#authModal.account-drawer a{color:inherit;text-underline-offset:3px}
+#authModal.account-drawer .account-switch{margin:27px 0 0;text-align:center;color:#59656a;font-size:13px}
+#authModal.account-drawer .account-inline-button,#authModal.account-drawer .account-text-button{border:0;background:transparent;color:#051d23;text-decoration:underline;text-underline-offset:3px;font:inherit;box-shadow:none;padding:0;min-height:44px;cursor:pointer}
+#authModal.account-drawer .account-text-button{display:block;margin:16px auto 0;font-size:13px}
+#authModal.account-drawer .account-recipient{margin:0 0 28px;overflow-wrap:anywhere}
+#authModal.account-drawer .account-hint{margin:22px 0;color:#647075;font-size:12px;line-height:1.6}
+#authModal.account-drawer .form-msg{font-size:13px;line-height:1.6}
+#authModal.account-drawer .form-msg:empty{display:none}
+#authModal.account-drawer .form-msg:not(:empty){border:0;padding:0;margin:16px 0}
+#authModal.account-drawer .form-msg a{display:block;padding:12px 0}
+#authModal.account-drawer fieldset.account-setup-fields{padding:0;border:0;margin:0}
+#authModal.account-drawer .profile-choice{align-items:flex-start;gap:12px;font-size:14px;line-height:1.5;margin:20px 0}
+#authModal.account-drawer .profile-choice input{width:20px;height:20px;flex-shrink:0;margin:2px 0 0;accent-color:#051d23}
+#authModal.account-drawer [hidden]{display:none!important}
+#authModal.account-drawer :is(button,input,select,textarea,a):focus-visible{outline:3px solid #409dbf;outline-offset:3px}
+#authModal.account-drawer .modal-header h2:focus{outline:none}
+#authModal.account-drawer button:disabled{opacity:.55;cursor:wait}
+@media(max-width:600px){#authModal.account-drawer .modal-header{min-height:66px}#authModal.account-drawer .modal-close{top:10px}#authModal.account-drawer .account-panel-body{padding:24px}#authModal.account-drawer .account-entry{max-width:408px;padding:44px 24px 40px}}
+
+/* Option B: compact account overview. Detailed forms retain the side panel. */
+#authModal.account-drawer.account-card{inset:0;margin:auto;width:min(480px,calc(100% - 32px));height:fit-content;max-height:calc(100dvh - 32px);border-radius:22px;box-shadow:0 16px 70px #051d2333}
+#authModal.account-card .account-modal-scroll{height:auto;max-height:calc(100dvh - 32px)}
+#authModal.account-card .modal-header{position:relative;display:block;min-height:0;padding:40px 32px 32px;background:#051d23;border:0;color:#fff}
+#authModal.account-card .modal-header h2{padding-right:36px;color:#fff;font:400 34px/1.2 LeniaSans,'Helvetica Neue',Arial,sans-serif;text-align:left;letter-spacing:-.02em}
+#authModal.account-card .modal-close{inset:14px 16px auto auto;color:#fff}
+#authModal.account-card .account-card-email{margin:12px 0 0;color:#d8e2e4;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#authModal.account-card .account-panel-body{padding:24px}
+#authModal.account-card .account-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#authModal.account-card .account-card-tile{position:relative;display:block;width:100%;min-width:0;min-height:124px;padding:21px;border:0;border-radius:13px;background:#f3f3ef;color:#051d23;text-align:left;text-decoration:none;box-shadow:none;cursor:pointer}
+#authModal.account-card .account-card-saved{grid-column:1/-1;min-height:114px;padding-right:52px;background:#a4d7ec}
+#authModal.account-card .account-card-tile h3{margin:0;font:400 22px/1.2 LeniaSans,'Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em}
+#authModal.account-card .account-card-caption{margin:11px 0 0;color:#465b63;font-size:12px;line-height:1.5}
+#authModal.account-card .account-card-arrow{position:absolute;right:20px;top:17px;font-size:23px}
+#authModal.account-card .account-card-tile:hover{background:#e8eae6}
+#authModal.account-card .account-card-saved:hover{background:#91cce3}
+#authModal.account-card .account-card-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin:22px 2px 0}
+#authModal.account-card .account-card-help{flex:1;min-width:0;font-size:12px}
+#authModal.account-card .account-card-help summary{display:flex;align-items:center;width:fit-content;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
+#authModal.account-card .account-card-help summary::-webkit-details-marker{display:none}
+#authModal.account-card .account-card-help-links{display:grid;gap:4px;padding-top:8px}
+#authModal.account-card .account-card-help-links :is(a,button){display:flex;align-items:center;min-height:44px;padding:5px 0;font:400 12px/1.5 'Helvetica Neue',Arial,sans-serif;text-align:left}
+#authModal.account-card .account-card-footer>.form-msg{flex-basis:100%;margin:0}
+#authModal.account-card .account-card-help-links p{font-size:12px}
+#authModal.account-card .account-card-help summary:focus-visible{outline:3px solid #409dbf;outline-offset:3px}
+@media(max-width:380px){#authModal.account-card .account-panel-body{padding:18px}#authModal.account-card .modal-header{padding:34px 24px 25px}#authModal.account-card .account-card-tile{padding:17px 14px;min-height:118px}#authModal.account-card .account-card-saved{padding-right:42px;min-height:114px}#authModal.account-card .account-card-tile h3{font-size:20px}}
+#authModal.account-card .account-card-help summary{font-weight:400;color:#051d23}
