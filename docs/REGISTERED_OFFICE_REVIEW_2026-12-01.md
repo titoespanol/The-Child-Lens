@@ -1,6 +1,6 @@
 # Registered-office review — 1 December 2026
 
-70 of 105 eligible institutional listings now have verified registered-office addresses and map coordinates. 35 remain. Street addresses remain hidden for other organisation types.
+73 of 105 eligible institutional listings now have verified registered-office addresses and map coordinates. 32 remain. Street addresses remain hidden for other organisation types.
 
 Batch 2 adds 15 listings. Legal entities were checked against institutional legal notices, government registers, constitutions or statutory headquarters records. Coordinate lookups were reviewed before publication; road-only and transport-stop matches were rejected.
 
@@ -63,3 +63,11 @@ Supporting legal and coordinate evidence is retained privately under `registered
 Added Nicklaus’s legal parent Miami Children’s Health System from its 2026 Florida registered-office filing; Filatov’s own legal public institution from its explicit accounting-policy legal address; OHSU’s statutory corporate principal office from its formal Oregon market-oversight legal-entities filing; and Västra Götalandsregionen’s legal Regionens Hus postal address with the named parent council office mapped. OHSU’s lapsed LEI is corroborative only; the formal primary filing supplies the legal-office evidence. Unrelated fundraising entities were excluded.
 
 Supporting evidence is retained privately under `registered-offices-2026-12-01-batch07`.
+
+## Batch 8
+
+Added Boston Children’s and Gillette after directly checking their current state corporate registers in the browser. Massachusetts confirms the hospital corporation’s principal office at 300 Longwood Avenue; Minnesota explicitly confirms Gillette’s registered office at 200 E University Avenue, active and in good standing with renewal due December 2027.
+
+Added Corewell’s registered legal address with a campus-level point at its verified Corewell Health Place office complex. Its official campus map links Building A (100 Corewell Drive) and Building B (648 Monroe Avenue); the address-matched Building B point represents that office campus, not the exact Building A entrance. The unrelated 100 Michigan Street hospital and road-only Fairbanks candidates were rejected.
+
+Supporting evidence is retained privately under `registered-offices-2026-12-01-batch08`. California’s registry required a CAPTCHA and Pennsylvania’s registry blocked access; neither barrier was bypassed, and those unresolved addresses were not published from stale records alone.

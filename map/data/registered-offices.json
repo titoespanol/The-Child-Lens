@@ -644,5 +644,35 @@
     "country": "Sweden",
     "lat": 58.3815182,
     "lng": 12.3212014
+  },
+  "seed-6": {
+    "legal_name": "The Children’s Hospital Corporation",
+    "street": "300 Longwood Avenue",
+    "postal_code": "02115",
+    "city": "Boston",
+    "region": "MA",
+    "country": "United States",
+    "lat": 42.33775,
+    "lng": -71.105343
+  },
+  "kidsx-17": {
+    "legal_name": "Gillette Children’s Specialty Healthcare",
+    "street": "200 E University Avenue",
+    "postal_code": "55101",
+    "city": "Saint Paul",
+    "region": "MN",
+    "country": "United States",
+    "lat": 44.956445,
+    "lng": -93.095727
+  },
+  "kidsx-28": {
+    "legal_name": "COREWELL HEALTH",
+    "street": "100 COREWELL DRIVE NW, MAIL CODE 6481",
+    "postal_code": "49503",
+    "city": "GRAND RAPIDS",
+    "region": "MI",
+    "country": "United States",
+    "lat": 42.9743571,
+    "lng": -85.6723052
   }
 }
