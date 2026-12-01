@@ -50,7 +50,11 @@
     }).catch(error => { loadingClient = null; throw error; });
     return loadingClient;
   }
-  window.MCHAccountClient = { getClient };
+  window.MCHAccountClient = { getClient, open(nextRoute = 'home', trigger) {
+    if (!['home', 'profile', 'updates'].includes(nextRoute)) return;
+    if (dialog.open) { route = nextRoute; refresh().catch(showUnavailable); }
+    else openAccount(nextRoute, trigger);
+  } };
   const returnUrl = new URL(window.location.href);
   const entryQuery = returnUrl.searchParams;
   const fragment = new URLSearchParams(returnUrl.hash.slice(1));
@@ -88,7 +92,8 @@
     return input;
   }
   function shell(title) {
-    dialog.classList.remove('account-card');
+    dialog.classList.remove('account-card', 'account-detail-card');
+    modalHeader?.querySelector('.account-card-back')?.remove();
     modalHeader?.querySelector('.account-card-email')?.remove();
     if (!modalHeader) {
       dialog.replaceChildren();
@@ -397,7 +402,12 @@
   }
   async function saveRequest(button, status, rpc, values, success) {
     if (button.disabled) return;
+    const owner = currentUser?.id, stamp = generation;
     await action(button, status, async () => {
+      const auth = await bounded(client.auth.getUser());
+      if (auth.error || auth.data?.user?.id !== owner || stamp !== generation || !button.isConnected) {
+        feedback(status, 'Sign in again before saving your changes.'); return;
+      }
       let result;
       try { result = await client.rpc(rpc, values).abortSignal(AbortSignal.timeout(12000)); }
       catch { feedback(status, 'We could not confirm the save. Reopen this screen to check your saved values before trying again.'); return; }
@@ -416,43 +426,39 @@
       success();
     });
   }
+  function detailShell(title, subtitle) {
+    shell(title);
+    dialog.classList.add('account-card', 'account-detail-card');
+    const back = node('button', '← My account', null, {type: 'button', className: 'account-card-back'});
+    back.onclick = () => { route = 'home'; refresh().catch(showUnavailable); };
+    modalHeader.prepend(back);
+    node('p', subtitle, modalHeader, {className: 'account-card-email'});
+    return message(modal);
+  }
   async function preferences(user, stamp) {
-    const loading = accountShell('Your email preferences');
+    const loading = detailShell('Emails', user.email || 'Your sign-in email');
     loading.textContent = 'Loading your choices…';
     let result;
     try { result = await bounded(client.from('member_contact_preferences').select('contact_email,tcl_opt_in,partner_opportunities_opt_in').eq('user_id', user.id).maybeSingle()); }
     catch { feedback(loading, 'Your choices could not be loaded. Reopen this screen to retry.'); return; }
     if (stamp !== generation) return;
-    if (result.error) { feedback(loading, 'Contact preferences are unavailable. Your existing choices have not been changed.'); return; }
+    if (result.error) { feedback(loading, 'Your choices could not be loaded. Reopen this screen to retry.'); return; }
     loading.textContent = '';
     const saved = result.data;
-    const form = node('form', '', modal, { noValidate: true });
-    node('p', 'Choose which emails you’d like from The Child Lens. You can change your choices here at any time.', form);
-    const contact = field(form, 'Contact email', 'email', saved?.contact_email || '', false, 254);
-    contact.autocomplete = 'off';
-    node('p', user.email ? `Use your sign-in email: ${user.email}` : 'Use your verified sign-in email.', form, {className: 'field-help'});
-    const tcl = check(form, window.MCHAccountExtras.contactChoices.tcl, saved?.tcl_opt_in || false);
-    const partner = check(form, window.MCHAccountExtras.contactChoices.partner, saved?.partner_opportunities_opt_in || false);
-    node('p', 'We keep your address private, including when we email you about partners or sponsors.', form);
-    node('p', 'Saving replaces any earlier email choices.', form);
-    node('a', 'Privacy notice', form, { href: config.privacyUrl });
-    const save = node('button', 'Save email preferences', form, { type: 'submit', className: 'btn-primary profile-provider' });
+    const form = node('form', '', modal, {noValidate: true, className: 'account-email-form'});
+    node('p', 'Email me about', form, {className: 'account-email-legend'});
+    const tcl = check(form, 'Opportunities in children’s health', saved?.tcl_opt_in === true);
+    const partner = check(form, 'Partner and sponsor opportunities in children’s health', saved?.partner_opportunities_opt_in === true);
+    node('p', 'Sent by The Child Lens. Your email stays private. You can change these choices at any time.', form, {className: 'account-hint'});
+    const save = node('button', 'Save preferences', form, {type: 'submit', className: 'btn-primary profile-provider'});
     const status = message(form);
     form.onsubmit = event => {
       event.preventDefault();
       if (save.disabled) return;
-      if ((tcl.checked || partner.checked) && (!contact.value.trim() || !contact.checkValidity())) {
-        feedback(status, 'Enter a valid contact email, or untick both choices to withdraw.'); contact.focus(); return;
-      }
-      if ((tcl.checked || partner.checked) && contact.value.trim().toLowerCase() !== (user.email || '').toLowerCase()) {
-        feedback(status, 'For now, enter the verified sign-in email shown above. A different contact address needs separate verification.'); contact.focus(); return;
-      }
+      if ((tcl.checked || partner.checked) && !user.email) { feedback(status, 'Sign in with a verified email to receive updates.'); return; }
       saveRequest(save, status, 'save_contact_preferences', {
-        p_contact: contact.value.trim(), p_tcl: tcl.checked, p_partner_opportunities: partner.checked
-      }, () => {
-        if (!tcl.checked && !partner.checked) contact.value = '';
-        feedback(status, tcl.checked || partner.checked ? 'Email preferences saved.' : 'Email updates are off. We’ve removed your contact address.');
-      });
+        p_contact: user.email || '', p_tcl: tcl.checked, p_partner_opportunities: partner.checked
+      }, () => feedback(status, 'Email preferences saved.'));
     };
   }
   function providerPictures(user) {
@@ -470,7 +476,7 @@
     return photos;
   }
   async function profile(user, stamp) {
-    const loading = accountShell('Your profile');
+    const loading = detailShell('Profile', 'Optional');
     loading.textContent = 'Loading your profile…';
     let result;
     try { result = await bounded(client.from('member_profiles').select('display_name,role,bio,interests,organisation_ids,photo_provider,city,country,linkedin_url').eq('user_id', user.id).maybeSingle()); }
@@ -479,16 +485,18 @@
     if (result.error) { feedback(loading, 'Your profile could not be loaded. Reopen this screen to retry.'); return; }
     const saved = result.data;
     loading.textContent = '';
-    node('p', 'Your profile is private. You can choose which affiliations to share.', modal);
     const form = node('form', '', modal, { noValidate: true });
-    const name = field(form, 'Professional name', 'text', saved?.display_name || '', true, 120);
-    name.autocomplete = 'name';
-    const role = field(form, 'Role', 'text', saved?.role || '', false, 160);
-    const bio = field(form, 'Short bio', 'textarea', saved?.bio || '', false, 1000);
-    const interests = field(form, 'Areas of interest', 'text', saved?.interests || '', false, 500);
+    const name = field(form, 'Name', 'text', saved?.display_name || '', true, 120);
+    name.autocomplete = 'name'; name.placeholder = 'Your name';
+    const role = field(form, 'What you do', 'text', saved?.role || '', false, 160);
+    const bio = field(form, 'About you', 'textarea', saved?.bio || '', false, 1000);
+    const more = node('details', '', form, {className: 'account-profile-more'});
+    node('summary', 'Photo, interests and affiliations', more);
+    role.placeholder = 'Role or area of work'; bio.placeholder = 'A short introduction';
+    const interests = field(more, 'Areas of interest', 'text', saved?.interests || '', false, 500);
     const photos = providerPictures(user);
     let photoProvider = saved?.photo_provider || null;
-    const photoSection = node('fieldset', '', form);
+    const photoSection = node('fieldset', '', more);
     node('legend', 'Profile photo', photoSection);
     node('p', 'You can upload a photo or use one from your sign-in provider. Loading a provider photo contacts its image service.', photoSection);
     const picture = node('img', '', photoSection, { className: 'profile-avatar', alt: 'Your chosen profile picture', hidden: true, referrerPolicy: 'no-referrer' });
@@ -510,7 +518,7 @@
     showPicture();
     window.MCHAccountExtras.mountPhoto(client, user, photoSection, picture, pictureStatus);
     window.MCHAccountExtras.mountPhotoSharing(client, user, photoSection);
-    const orgs = node('fieldset', '', form);
+    const orgs = node('fieldset', '', more);
     node('legend', 'Affiliations', orgs);
     const selected = new Set((saved?.organisation_ids || []).map(String));
     const selectedList = node('div', '', orgs, { className: 'profile-selected-organisations' });
@@ -562,11 +570,11 @@
     search.oninput = renderMatches; renderSelection(); renderMatches();
     node('a', 'Suggest a missing organisation', orgs, { href: 'index.html?suggest=organisation', rel: 'noopener' });
     node('p', 'Affiliations are optional. Adding one does not give you permission to edit a listing.', orgs);
-    const visibilityPanel = node('section', '', modal);
+    const visibilityPanel = node('section', '', more);
     window.MCHAccountExtras.mountAffiliations(client,user,visibilityPanel,selected,organisations);
-    const preview = node('section', '', form, { className: 'profile-preview', hidden: true });
+    const preview = node('section', '', more, { className: 'profile-preview', hidden: true });
     preview.setAttribute('aria-label', 'Professional profile preview');
-    const previewButton = node('button', 'Preview', form, { type: 'button', className: 'btn-secondary profile-provider' });
+    const previewButton = node('button', 'Preview', more, { type: 'button', className: 'btn-secondary profile-provider' });
     previewButton.onclick = () => {
       preview.replaceChildren(); preview.hidden = false;
       if (!picture.hidden && picture.src) node('img', '', preview, { src: picture.src, alt: 'Your chosen profile picture', className: 'profile-avatar', referrerPolicy: 'no-referrer' });
@@ -580,6 +588,7 @@
       preview.scrollIntoView?.({ block: 'nearest' });
     };
     const save = node('button', 'Save profile', form, { type: 'submit', className: 'btn-primary profile-provider' });
+    node('p', 'Your profile is private. You choose which affiliations to share.', form, {className: 'account-hint'});
     const status = message(form);
     form.onsubmit = event => {
       event.preventDefault();

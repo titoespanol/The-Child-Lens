@@ -54,6 +54,8 @@
       const member = {name: row.name, role: row.role, sourceUrl: url};
       if (matching.length === 1) {
         const match = matching[0];
+        // Only an explicitly organisation-specific, reviewed title overrides a sourced role.
+        if (typeof match.jobTitle === 'string') member.role = match.jobTitle;
         member.photoPath = match.photoPath;
         member.photoUrl = match.photoUrl;
         remaining.splice(remaining.indexOf(match), 1);
@@ -182,7 +184,10 @@
   if (profileTeam) {
     load(profileTeam.dataset.profileTeam).then(({members, complete}) => {
       const status = profileTeam.querySelector('.profile-team-status');
-      if (members.length) profileTeam.append(list(members));
+      if (members.length) {
+        const edit = profileTeam.querySelector('.team-edit-link');
+        if (edit) edit.before(list(members)); else profileTeam.append(list(members));
+      }
       if (status) status.textContent = complete ? (members.length ? '' : 'No team members listed yet.')
         : 'Couldn’t load the full team. Refresh to try again.';
       profileTeam.hidden = false;

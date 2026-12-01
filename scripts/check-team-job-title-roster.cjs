@@ -1,0 +1,12 @@
+const fs=require('node:fs');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const source=fs.readFileSync(new URL('../map/organisation-team.js','file://'+__filename),'utf8');
+const helpers=source.slice(source.indexOf('  function sourceUrl('),source.indexOf('  function load('));
+const ctx={URL};vm.createContext(ctx);vm.runInContext(helpers+'\nthis.roster=roster;',ctx);
+const published=[{name:'Example Person',role:'Sourced role',sourceUrl:'https://example.com/team'}];
+assert.equal(ctx.roster(published,[{name:'Example Person',role:'General profile role'}])[0].role,'Sourced role');
+assert.equal(ctx.roster(published,[{name:'Example Person',role:'Adviser',jobTitle:'Adviser'}])[0].role,'Adviser');
+assert.equal(ctx.roster(published,[{name:'Example Person',role:'',jobTitle:''}])[0].role,'');
+assert.equal(ctx.roster(published,[{name:'Example Person',role:'A',jobTitle:'A'},{name:'Example Person',role:'B',jobTitle:'B'}])[0].role,'Sourced role');
+console.log('PASS: an explicit reviewed organisation title overrides a sourced title; a general role or ambiguous identity does not. Clearing a title is preserved.');

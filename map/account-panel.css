@@ -65,3 +65,25 @@
 #authModal.account-card .account-card-help summary:focus-visible{outline:3px solid #409dbf;outline-offset:3px}
 @media(max-width:380px){#authModal.account-card .account-panel-body{padding:18px}#authModal.account-card .modal-header{padding:34px 24px 25px}#authModal.account-card .account-card-tile{padding:17px 14px;min-height:118px}#authModal.account-card .account-card-saved{padding-right:42px;min-height:114px}#authModal.account-card .account-card-tile h3{font-size:20px}}
 #authModal.account-card .account-card-help summary{font-weight:400;color:#051d23}
+
+/* Profile and Emails use the approved compact card treatment. */
+#authModal.account-detail-card .modal-header{position:sticky;top:0;padding:19px 30px 28px}
+#authModal.account-detail-card .account-card-back{display:block;width:fit-content;min-height:44px;margin:0 40px 13px 0;padding:0;border:0;background:transparent;color:#d8e2e4;text-align:left;font:400 12px/1.5 'Helvetica Neue',Arial,sans-serif;cursor:pointer}
+#authModal.account-detail-card .modal-header h2{font-size:32px}
+#authModal.account-detail-card .account-card-email{font-size:13px;margin-top:9px}
+#authModal.account-detail-card .account-panel-body{padding:27px 30px 29px}
+#authModal.account-detail-card .profile-field{margin:0 0 19px}
+#authModal.account-detail-card .profile-field :is(input,textarea){min-height:48px;font-size:16px}
+#authModal.account-detail-card .profile-field textarea{min-height:82px;height:82px}
+#authModal.account-detail-card .account-profile-more{border-top:1px solid #e1e5e5;margin:2px 0 0;padding-top:16px;font-size:13px}
+#authModal.account-detail-card .account-profile-more>summary{min-height:44px;cursor:pointer;font-size:13px;color:#051d23;font-weight:400}
+#authModal.account-detail-card .account-profile-more[open]>summary{margin-bottom:20px}
+#authModal.account-detail-card .account-profile-more>summary:focus-visible{outline:3px solid #409dbf;outline-offset:3px}
+#authModal.account-detail-card .profile-provider{margin-top:20px}
+#authModal.account-detail-card .account-hint{margin:17px 0 0;font-size:12px;line-height:1.6}
+#authModal.account-detail-card .account-email-legend{font-size:14px;font-weight:500;margin:0}
+#authModal.account-detail-card .account-email-form .profile-choice{font-size:15px;line-height:1.5;min-height:46px;margin:23px 0}
+#authModal.account-detail-card .account-email-form .profile-provider{margin-top:27px}
+#authModal.account-detail-card .account-email-form .account-hint{margin-top:21px}
+@media(max-width:400px){#authModal.account-detail-card .modal-header{padding:18px 24px 25px}#authModal.account-detail-card .account-panel-body{padding:24px}#authModal.account-detail-card .account-email-form .profile-choice{font-size:14px}}
+#authModal.account-detail-card .account-email-form .profile-choice{font-weight:400}

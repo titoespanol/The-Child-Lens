@@ -185,6 +185,7 @@ ${located ? '<nav class="profile-actions" aria-label="Location links">' + link('
 ${details ? '<section class="profile-panel profile-details" aria-labelledby="details-title"><h2 id="details-title">Organisation details</h2><dl>' + details + '</dl></section>' : ''}
 <section class="profile-panel profile-team" id="team" aria-labelledby="profile-team-title" data-profile-team="${escape(org.id)}">
 <h2 id="profile-team-title">Team</h2><p class="profile-team-status" role="status">Loading team…</p>
+<a class="team-edit-link" href="/map/team.html?org=${slugs[org.id]}#teamJobTitle">Edit your job title</a>
 </section>
 <section class="profile-panel profile-affiliations" id="affiliations" aria-labelledby="affiliations-title" data-organisation-affiliations="${escape(org.id)}"><h2 id="affiliations-title">Affiliations</h2><p class="profile-affiliations-status" role="status">Loading affiliations…</p></section>
 </div>

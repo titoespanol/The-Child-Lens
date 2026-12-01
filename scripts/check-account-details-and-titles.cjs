@@ -1,0 +1,43 @@
+const {chromium}=require('@playwright/test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const base=process.env.MCH_TEST_BASE_URL||'http://127.0.0.1:8765';
+const output=process.env.MCH_OUTPUT||require('node:os').tmpdir();
+const fixture=fs.readFileSync(path.join(__dirname,'check-onboarding-panel.cjs'),'utf8');
+const init=fixture.slice(fixture.indexOf('await page.addInitScript('),fixture.indexOf('async function fresh('));
+(async()=>{
+const browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await new Function('page',`return(async()=>{${init}})()`)(page);
+await page.goto(base+'/map/',{waitUntil:'domcontentloaded'});
+await page.evaluate(()=>{qa.age=true;qa.user={id:'fixture-member',email:'member@example.com'};qa.profile={display_name:'Test Person',role:'Researcher',bio:'Existing bio',interests:'Existing interests',organisation_ids:['seed-1'],photo_provider:null}});
+await page.locator('#authBtn').click();await page.getByRole('button',{name:/^Profile/}).click();await page.getByRole('button',{name:'Save profile',exact:true}).waitFor();
+assert.equal(await page.locator('#authModal').evaluate(e=>e.classList.contains('account-detail-card')),true);
+assert.equal(await page.getByLabel('Name',{exact:true}).inputValue(),'Test Person');
+assert.equal(await page.getByLabel('Areas of interest',{exact:true}).isVisible(),false);
+await page.getByLabel('What you do',{exact:true}).fill('Updated general role');
+await page.getByRole('button',{name:'Save profile',exact:true}).click();await page.getByText('Profile saved.',{exact:true}).waitFor();
+const payload=await page.evaluate(()=>qa.calls.find(c=>c[0]==='save_professional_profile')[1]);
+assert.equal(payload.p_role,'Updated general role');assert.equal(payload.p_interests,'Existing interests');assert.deepEqual(payload.p_organisations,['seed-1']);
+await page.evaluate(()=>document.fonts.ready);await page.locator('#authModal').screenshot({path:path.join(output,'profile-card-implemented.png'),animations:'disabled'});
+await page.getByRole('button',{name:'← My account',exact:true}).click();await page.getByRole('button',{name:/^Emails/}).click();await page.getByRole('button',{name:'Save preferences',exact:true}).waitFor();
+assert.equal(await page.locator('#authModal input[type=email]').count(),0);assert.equal(await page.locator('#authModal input[type=checkbox]:checked').count(),0);
+await page.locator('#authModal input[type=checkbox]').last().check();await page.evaluate(()=>qa.failPrefs=true);await page.getByRole('button',{name:'Save preferences',exact:true}).click();await page.getByText('Your changes could not be saved.',{exact:false}).waitFor();assert.equal(await page.locator('#authModal input[type=checkbox]').last().isChecked(),true);
+await page.evaluate(()=>qa.failPrefs=false);await page.getByRole('button',{name:'Save preferences',exact:true}).click();await page.getByText('Email preferences saved.',{exact:true}).waitFor();
+const email=await page.evaluate(()=>qa.calls.filter(c=>c[0]==='save_contact_preferences').at(-1)[1]);assert.deepEqual(email,{p_contact:'member@example.com',p_tcl:false,p_partner_opportunities:true});
+await page.locator('#authModal').screenshot({path:path.join(output,'emails-card-implemented.png'),animations:'disabled'});
+for(const width of [390,320]){await page.setViewportSize({width,height:844});const box=await page.locator('#authModal').boundingBox();assert.ok(box.x>=0&&box.x+box.width<=width+1);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);}
+// Start the real team page with controlled membership and affiliation responses.
+const seeded=init.replace(/\}\);\s*$/,`window.qa.age=true;window.qa.user={id:'fixture-member',email:'member@example.com'};window.qa.profile={organisation_ids:['seed-1']};window.qa.affiliations=[{organisation_id:'seed-1',professional_role:'Founder',role_is_organisation_specific:true,status:'public'}];\n});`);
+const team=await browser.newPage({viewport:{width:1440,height:1000}});team.on('pageerror',e=>errors.push(e.message));await new Function('page',`return(async()=>{${seeded}})()`)(team);
+await team.goto(base+'/map/team.html?org=the-child-lens',{waitUntil:'domcontentloaded'});
+const title=team.getByLabel('Job title at The Child Lens',{exact:true});await title.waitFor();assert.equal(await title.inputValue(),'Founder');
+await title.fill('Adviser');await team.evaluate(()=>qa.failTitle=true);await team.getByRole('button',{name:'Save job title',exact:true}).click();await team.getByText('Couldn’t confirm the save.',{exact:false}).waitFor();assert.equal(await title.inputValue(),'Adviser');
+await team.evaluate(()=>{qa.failTitle=false;qa.titleStatus='pending'});await team.getByRole('button',{name:'Save job title',exact:true}).click();await team.getByText('Job title saved. Your public team change is awaiting review.',{exact:true}).waitFor();
+assert.deepEqual(await team.evaluate(()=>qa.calls.filter(c=>c[0]==='save_my_organisation_job_title').at(-1)[1]),{p_org:'seed-1',p_title:'Adviser'});
+await team.locator('#teamJobTitle').screenshot({path:path.join(output,'team-job-title-implemented.png'),animations:'disabled'});
+await team.evaluate(()=>{qa.profile={organisation_ids:[]};window.dispatchEvent(new Event('mch:affiliations-changed'))});await team.getByText('Add this organisation to your profile to set a job title here.',{exact:true}).waitFor();assert.equal(await title.count(),0);
+await team.evaluate(()=>{qa.user=null;window.dispatchEvent(new Event('mch:affiliations-changed'))});await team.getByText('Sign in to edit your job title at this organisation.',{exact:true}).waitFor();
+assert.deepEqual(errors,[]);await browser.close();console.log('PASS: approved card styles, collapsed optional fields, preserved affiliations/interests, email save/retry using verified email, phone layouts, organisation-specific title writes, pending status, errors, guests and membership changes. All account calls were mocked.');
+})().catch(e=>{console.error(e);process.exit(1)});
