@@ -33,10 +33,13 @@
   $('teamBack').hidden = false;
   notice.closest('section').hidden = false;
 
+  const rosterRevision = membersRoot.dataset.teamRevision || '0';
   const { members, complete } = await window.MCHOrganisationTeam.load(id);
-  if (members.length) membersRoot.append(window.MCHOrganisationTeam.list(members));
-  status.textContent = complete ? (members.length ? '' : 'No team members listed yet.')
-    : 'Couldn’t load the full team. Refresh to try again.';
+  if ((membersRoot.dataset.teamRevision || '0') === rosterRevision) {
+    if (members.length) membersRoot.append(window.MCHOrganisationTeam.list(members));
+    status.textContent = complete ? (members.length ? '' : 'No team members listed yet.')
+      : 'Couldn’t load the full team. Refresh to try again.';
+  }
 
   if (window.MCH_TEAM_CONFIG?.deliveryEnabled) {
     notice.textContent = 'Checking whether you can claim this organisation…';

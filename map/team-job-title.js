@@ -67,10 +67,12 @@
             .abortSignal(AbortSignal.timeout(10000)));
           if (stamp !== generation) return;
           status.textContent = result?.status === 'pending'
-            ? 'Job title saved. Your public team change is awaiting review.' : 'Job title saved for this organisation.';
-          const roster = await window.MCHOrganisationTeam.load(orgId);
-          if (stamp !== generation) return;
+            ? 'Job title saved. Your team listing is still awaiting review.'
+            : result?.status === 'public' ? 'Job title updated on this organisation’s team page.' : 'Job title saved for this organisation.';
           const members = document.getElementById('teamMembers');
+          members.dataset.teamRevision = String(Number(members.dataset.teamRevision || 0) + 1);
+          const roster = await window.MCHOrganisationTeam.load(orgId, {fresh: true});
+          if (stamp !== generation) return;
           members.replaceChildren();
           if (roster.members.length) members.append(window.MCHOrganisationTeam.list(roster.members));
           document.getElementById('teamStatus').textContent = roster.complete

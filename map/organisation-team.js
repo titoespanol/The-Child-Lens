@@ -54,7 +54,7 @@
       const member = {name: row.name, role: row.role, sourceUrl: url};
       if (matching.length === 1) {
         const match = matching[0];
-        // Only an explicitly organisation-specific, reviewed title overrides a sourced role.
+        // Only an explicit organisation title on a public affiliation overrides a sourced role.
         if (typeof match.jobTitle === 'string') member.role = match.jobTitle;
         member.photoPath = match.photoPath;
         member.photoUrl = match.photoUrl;
@@ -68,9 +68,9 @@
     })));
   }
 
-  function load(id) {
+  function load(id, {fresh = false} = {}) {
     id = String(id);
-    if (inFlight.has(id)) return inFlight.get(id);
+    if (!fresh && inFlight.has(id)) return inFlight.get(id);
     publishedTeam ??= read(fetch('/map/data/organisation-team.json?v=20261128-profile-links', {signal: AbortSignal.timeout(5000)}))
       .catch(error => { publishedTeam = null; throw error; });
     const affiliations = read(fetch(`${supabase}/rest/v1/rpc/list_public_affiliations`, {
@@ -84,7 +84,7 @@
         members: roster(sourced, shared.status === 'fulfilled' ? shared.value : []),
         complete: published.status === 'fulfilled' && shared.status === 'fulfilled'
       };
-    }).finally(() => inFlight.delete(id));
+    }).finally(() => { if (inFlight.get(id) === request) inFlight.delete(id); });
     inFlight.set(id, request);
     return request;
   }

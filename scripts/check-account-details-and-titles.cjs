@@ -34,8 +34,9 @@ const team=await browser.newPage({viewport:{width:1440,height:1000}});team.on('p
 await team.goto(base+'/map/team.html?org=the-child-lens',{waitUntil:'domcontentloaded'});
 const title=team.getByLabel('Job title at The Child Lens',{exact:true});await title.waitFor();assert.equal(await title.inputValue(),'Founder');
 await title.fill('Adviser');await team.evaluate(()=>qa.failTitle=true);await team.getByRole('button',{name:'Save job title',exact:true}).click();await team.getByText('Couldn’t confirm the save.',{exact:false}).waitFor();assert.equal(await title.inputValue(),'Adviser');
-await team.evaluate(()=>{qa.failTitle=false;qa.titleStatus='pending'});await team.getByRole('button',{name:'Save job title',exact:true}).click();await team.getByText('Job title saved. Your public team change is awaiting review.',{exact:true}).waitFor();
+await team.evaluate(()=>{qa.failTitle=false;qa.titleStatus='pending'});await team.getByRole('button',{name:'Save job title',exact:true}).click();await team.getByText('Job title saved. Your team listing is still awaiting review.',{exact:true}).waitFor();
 assert.deepEqual(await team.evaluate(()=>qa.calls.filter(c=>c[0]==='save_my_organisation_job_title').at(-1)[1]),{p_org:'seed-1',p_title:'Adviser'});
+await team.evaluate(()=>qa.titleStatus='public');await title.fill('Director');await team.getByRole('button',{name:'Save job title',exact:true}).click();await team.getByText('Job title updated on this organisation’s team page.',{exact:true}).waitFor();
 await team.locator('#teamJobTitle').screenshot({path:path.join(output,'team-job-title-implemented.png'),animations:'disabled'});
 await team.evaluate(()=>{qa.profile={organisation_ids:[]};window.dispatchEvent(new Event('mch:affiliations-changed'))});await team.getByText('Add this organisation to your profile to set a job title here.',{exact:true}).waitFor();assert.equal(await title.count(),0);
 await team.evaluate(()=>{qa.user=null;window.dispatchEvent(new Event('mch:affiliations-changed'))});await team.getByText('Sign in to edit your job title at this organisation.',{exact:true}).waitFor();

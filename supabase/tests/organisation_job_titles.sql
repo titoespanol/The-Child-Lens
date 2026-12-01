@@ -47,11 +47,15 @@ begin
   if not exists(select 1 from jsonb_array_elements(public.list_public_affiliations(org_a)) x where x->>'name'='Job title QA' and x->>'jobTitle'='Founder') then raise exception 'Approved title missing from public roster'; end if;
   execute 'set local role authenticated';
   result := public.save_my_organisation_job_title(org_a,'Director');
-  if result->>'status'<>'pending' then raise exception 'Changed public title bypassed review'; end if;
-  if exists(select 1 from jsonb_array_elements(public.list_public_affiliations(org_a)) x where x->>'name'='Job title QA') then raise exception 'Pending title leaked publicly'; end if;
+  if result->>'status'<>'public' then raise exception 'Own title change unnecessarily required approval'; end if;
+  if not exists(select 1 from jsonb_array_elements(public.list_public_affiliations(org_a)) x where x->>'name'='Job title QA' and x->>'jobTitle'='Director') then raise exception 'Own title change was not immediately public'; end if;
   select revision into revision_before from public.member_public_affiliations where user_id=member_id and organisation_id=org_a;
   perform public.save_my_organisation_job_title(org_a,'Director');
   if (select revision from public.member_public_affiliations where user_id=member_id and organisation_id=org_a)<>revision_before then raise exception 'Unchanged save altered review revision'; end if;
+  perform public.set_public_affiliation(org_b,true);
+  result := public.save_my_organisation_job_title(org_b,'Unapproved listing title');
+  if result->>'status'<>'pending' then raise exception 'An unapproved affiliation was published'; end if;
+  if exists(select 1 from jsonb_array_elements(public.list_public_affiliations(org_b)) x where x->>'name'='Job title QA') then raise exception 'Unapproved affiliation leaked'; end if;
   perform public.save_my_organisation_job_title(org_b,'');
   if (select professional_role from public.member_public_affiliations where user_id=member_id and organisation_id=org_b)<>'' then raise exception 'Title could not be cleared'; end if;
   execute 'reset role';
@@ -69,4 +73,4 @@ begin
 end;
 $$;
 rollback;
-select 'PASS: independent titles, owner isolation, sharing preservation, public review, validation, clearing and anonymous rejection; all fixtures rolled back' as result;
+select 'PASS: independent titles, owner isolation, sharing preservation, immediate public edits, unchanged membership review, validation, clearing and anonymous rejection; all fixtures rolled back' as result;

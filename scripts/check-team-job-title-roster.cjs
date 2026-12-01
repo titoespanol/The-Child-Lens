@@ -9,4 +9,4 @@ assert.equal(ctx.roster(published,[{name:'Example Person',role:'General profile 
 assert.equal(ctx.roster(published,[{name:'Example Person',role:'Adviser',jobTitle:'Adviser'}])[0].role,'Adviser');
 assert.equal(ctx.roster(published,[{name:'Example Person',role:'',jobTitle:''}])[0].role,'');
 assert.equal(ctx.roster(published,[{name:'Example Person',role:'A',jobTitle:'A'},{name:'Example Person',role:'B',jobTitle:'B'}])[0].role,'Sourced role');
-console.log('PASS: an explicit reviewed organisation title overrides a sourced title; a general role or ambiguous identity does not. Clearing a title is preserved.');
+console.log('PASS: an explicit public organisation title overrides a sourced title; a general role or ambiguous identity does not. Clearing a title is preserved.');

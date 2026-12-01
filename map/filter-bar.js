@@ -75,7 +75,10 @@
   const close=make('button','Close',{type:'button',className:'discovery-close'});
   close.onclick=()=>{disclosure.open=false;disclosureSummary.focus();};
   fit?.addEventListener('click',close.onclick);
-  bar.prepend(close);
+  close.textContent = '×'; close.setAttribute('aria-label', 'Close search and filters');
+  const panelHeader=make('div','',{className:'discovery-panel-header'});
+  panelHeader.append(make('h2','Search & filters'),close);bar.prepend(panelHeader);
+  if(mapResults)bar.append(mapResults);
   const heading=bar.querySelector('.discovery-heading');if(heading){heading.classList.add('sr-only');host.prepend(heading);}
   dock.append(disclosure);const key=document.querySelector('.map-legend');if(key)dock.append(key);
   const area=document.getElementById('mapAreaControls');if(area)dock.append(area);
@@ -90,6 +93,7 @@
    areaObserver.observe(area);
    areaObserver.observe(host);
   }
+  document.addEventListener('pointerdown',event=>{if(window.matchMedia('(max-width:840px)').matches&&disclosure.open&&!dialog.open&&!dock.contains(event.target))disclosure.open=false;});
   disclosure.addEventListener('toggle',()=>{if(disclosure.open&&key)key.open=false;});
   key?.addEventListener('toggle',()=>{if(key.open)disclosure.open=false;});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!dialog.open&&disclosure.open){disclosure.open=false;disclosureSummary.focus();}});
@@ -101,10 +105,13 @@
    const names=[...item.select.selectedOptions].filter(option=>option.value)
     .map(option=>option.value==='hub'?'Hubs & accelerators':option.textContent);
    item.button.replaceChildren(make('span',item.label,{className:'filter-chip-label'}),make('span','▾',{className:'filter-chip-chevron',ariaHidden:'true'}));
+   if(names.length){const count=make('span',String(names.length),{className:'filter-chip-count'});item.button.insertBefore(count,item.button.lastChild);}
+   item.button.setAttribute('aria-label',item.label+(names.length?', '+names.length+' selected':''));
    item.button.title=names.join(', ');
    item.button.setAttribute('aria-pressed',String(Boolean(names.length)));
    if(!names.length)continue;
-   const remove=make('button',names.join(', ')+' ×',{type:'button',className:'active-filter'});
+   const visibleNames=names.length>2?names.slice(0,2).join(', ')+' +'+(names.length-2):names.join(', ');
+   const remove=make('button',visibleNames+' ×',{type:'button',className:'active-filter'});
    remove.setAttribute('aria-label','Clear '+item.label.toLowerCase()+' filter: '+names.join(', '));
    remove.onclick=()=>{
     for(const option of item.select.options) option.selected=false;

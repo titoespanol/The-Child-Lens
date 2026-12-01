@@ -18,7 +18,15 @@
 
 // Keep the main navigation focused; secondary actions stay available in More.
 (() => {
-  const ecosystemHeader = document.querySelector('body > header');
+  let ecosystemHeader = document.querySelector('body > header');
+  if (!ecosystemHeader && document.body.classList.contains('organisation-profile')) {
+    ecosystemHeader = document.createElement('header');
+    const navigation = document.createElement('nav'); navigation.setAttribute('aria-label', 'Main navigation');
+    for (const [label, href] of [['Map', '/map/'], ['Directory', '/directory/']]) {
+      const link = document.createElement('a'); link.textContent = label; link.href = href; navigation.append(link);
+    }
+    ecosystemHeader.append(navigation); document.body.prepend(ecosystemHeader);
+  }
   if (ecosystemHeader) ecosystemHeader.classList.add('ecosystem-header');
   const nav = ecosystemHeader?.querySelector('nav');
   const onMainSite = location.hostname === 'thechildlens.com' || location.hostname === 'www.thechildlens.com';
@@ -31,7 +39,7 @@
   {
     const header = document.createElement('header');
     header.className = 'tcl-global-header';
-    header.innerHTML = `<nav class="tcl-site-links" aria-label="Site navigation"><a href="https://thechildlens.com/">Home</a><a href="https://thechildlens.com/about/">About Us</a><a href="https://thechildlens.com/map/" aria-current="page">Explore the Ecosystem</a></nav><a class="tcl-site-logo" href="https://thechildlens.com/" aria-label="The Child Lens homepage"><img src="https://thechildlens.com/assets/logo-black.png" alt="The Child Lens" width="160" height="48"></a><button class="tcl-lens-switch" type="button" role="switch" aria-checked="false" aria-label="Child Lens playful view"><span class="tcl-switch-track" aria-hidden="true"><span class="tcl-switch-thumb"></span></span><span class="tcl-switch-text">Adult Lens</span></button>`;
+    header.innerHTML = `<nav class="tcl-site-links" aria-label="Site navigation"><a href="https://thechildlens.com/">Home</a><a href="https://thechildlens.com/about/">About Us</a><a href="https://thechildlens.com/map/" aria-current="page">Explore the Ecosystem</a></nav><a class="tcl-site-logo" href="https://thechildlens.com/" aria-label="The Child Lens homepage"><img src="/assets/logo-black.png" alt="The Child Lens" width="160" height="48"></a><button class="tcl-lens-switch" type="button" role="switch" aria-checked="false" aria-label="Child Lens playful view"><span class="tcl-switch-track" aria-hidden="true"><span class="tcl-switch-thumb"></span></span><span class="tcl-switch-text">Adult Lens</span></button>`;
     if (ecosystemHeader) ecosystemHeader.before(header);
     else document.body.prepend(header);
     const lens = header.querySelector('.tcl-lens-switch');
@@ -52,7 +60,7 @@
   nav?.querySelector('.main-site-home')?.remove();
   const suggest = document.getElementById('openSubmitModal') || nav?.querySelector('a[href*="suggest=organisation"]');
   const credit = nav?.querySelector('a[href="https://thechildlens.com"]');
-  if (!nav || !suggest) return;
+  if (!nav) return;
   const more = document.createElement('details');
   more.className = 'nav-more';
   const summary = document.createElement('summary');
@@ -101,15 +109,45 @@
     });
   }
   if (updates) actions.append(updates);
-  actions.append(suggest);
+  if (suggest) actions.append(suggest);
   if (credit) { credit.textContent = 'Learn more about The Child Lens'; actions.append(credit); }
   more.append(actions);
-  if(document.body.classList.contains('map-page')){
-    document.querySelectorAll('.site-footer a:not(.footer-correction)').forEach(link=>actions.append(link.cloneNode(true)));
+  const footers = document.querySelectorAll('.site-footer, body.directory-page #directory>footer');
+  const known = new Set([...actions.querySelectorAll('a[href]')].map(link => link.href));
+  for (const [label, href] of [['Home', 'https://thechildlens.com/'], ['About Us', 'https://thechildlens.com/about/']]) {
+    if (known.has(href)) continue;
+    const link = document.createElement('a'); link.textContent = label; link.href = href;
+    link.className = 'mobile-site-link'; actions.append(link); known.add(href);
+  }
+  for (const footer of footers) {
+    const links = [...footer.querySelectorAll('a[href]')];
+    links.forEach(link => { if (!known.has(link.href)) { const copy=link.cloneNode(true);if(new URL(link.href).pathname==='/map/about.html')copy.textContent='About the map';actions.append(copy); known.add(link.href); } });
+    if (links.length) { footer.hidden = true; footer.dataset.movedToMore = 'true'; }
   }
   nav.append(more);
   actions.addEventListener('click', () => { more.open = false; });
+  document.addEventListener('click', event => { if (more.open && !more.contains(event.target)) more.open = false; });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && more.open) { more.open = false; summary.focus(); }
   });
+})();
+
+// Measure the real headers rather than rely on fixed mobile offsets.
+(() => {
+  const stylesheet = document.createElement('link'); stylesheet.rel = 'stylesheet';
+  stylesheet.href = '/shared/mobile-layout.css?v=20261201-mobile'; document.head.append(stylesheet);
+  const header = document.querySelector('.tcl-global-header');
+  const appHeader = document.querySelector('.ecosystem-header');
+  let previous = '';
+  function measure() {
+    const size = [header?.offsetHeight || 0, appHeader?.offsetHeight || 0];
+    if (size.join(',') === previous) return;
+    previous = size.join(',');
+    document.documentElement.style.setProperty('--tcl-global-header-height', size[0] + 'px');
+    document.documentElement.style.setProperty('--tcl-app-header-height', size[1] + 'px');
+    requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+  }
+  const observer = new ResizeObserver(measure);
+  if (header) observer.observe(header); if (appHeader) observer.observe(appHeader);
+  measure();
 })();
