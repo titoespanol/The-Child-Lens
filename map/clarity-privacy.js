@@ -74,7 +74,9 @@
     window.clarity('consentv2',{analytics_Storage:'granted',ad_Storage:'denied'});
     const tag = document.createElement('script');
     tag.async = true; tag.referrerPolicy = 'no-referrer';
-    tag.src = 'https://www.clarity.ms/tag/' + projectId;
+    // Use the SDK directly; the remote tag loader can add ungated advertising pixels.
+    window.clarity('start', {projectId, upload:'https://j.clarity.ms/collect', track:false, content:false});
+    tag.src = 'https://scripts.clarity.ms/0.8.77/clarity.js';
     document.head.append(tag);
   }
   document.addEventListener('click', event => { if (event.target.closest?.(privateControls)) block(); }, true);
