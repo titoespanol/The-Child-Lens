@@ -233,6 +233,10 @@ function dismissOrganisationCard(event) {
 function clearMapSelection() {
   if (!selectedMapOrganisation) return;
   selectedMapOrganisation = null;
+  // Closing a linked listing must also clear it from refresh and view-switch URLs.
+  const url = new URL(location.href);
+  url.searchParams.delete('organisation');
+  history.replaceState(null, '', url);
   updateClearMapFilters();
   renderMapMarkers();
   syncViewLinks(window.MCHOrganisationModel.toSearch(filterState));
