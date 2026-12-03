@@ -64,6 +64,8 @@
     mask();
     new MutationObserver(mask).observe(document.documentElement,{attributes:true,attributeFilter:['data-clarity-mask']});
     window.clarity = function (...args) {
+      // Loader metadata callbacks can create advertising pixels outside our upload gate.
+      if (args[0] === 'metadata') return;
       if (args[0] === 'start') {
         try { configure(args[1]); } catch { block(); return; }
       }
