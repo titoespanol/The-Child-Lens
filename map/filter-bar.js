@@ -114,7 +114,7 @@
    const remove=make('button',visibleNames+' ×',{type:'button',className:'active-filter'});
    remove.setAttribute('aria-label','Clear '+item.label.toLowerCase()+' filter: '+names.join(', '));
    remove.onclick=()=>{
-    for(const option of item.select.options) option.selected=false;
+    item.select.selectedIndex=-1;
     item.select.dispatchEvent(new Event('change',{bubbles:true}));
    };
    active.append(remove);
