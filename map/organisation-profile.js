@@ -15,7 +15,7 @@
       status.textContent = 'Link copied';
       window.MCHMeasure?.('listing_link_copy');
     } catch {
-      status.replaceChildren();
+      status.replaceChildren(document.createTextNode('Could not copy automatically. Copy the selected link: '));
       const field = document.createElement('input');
       field.readOnly = true; field.value = url;
       field.setAttribute('aria-label', 'Company page link');

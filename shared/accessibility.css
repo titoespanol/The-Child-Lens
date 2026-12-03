@@ -1,0 +1,8 @@
+/* Small body copy needs stronger contrast than decorative brand accents. */
+p span[class*="text-[#"]{color:#051d23}
+[role="dialog"] .text-foreground,[role="dialog"] .text-muted-foreground{color:#222}
+button.text-gray-500{color:#555}
+
+@media (max-width:640px),(prefers-reduced-motion:reduce){.tcl-mobile-hero-target .transition-opacity{transition:none!important;transition-delay:0ms!important}}
+.scrolling-words-section li{color:#9c4a79!important;opacity:1!important;animation:none!important;filter:none!important}
+.scrolling-words-section h2{color:#051d23;background:none}

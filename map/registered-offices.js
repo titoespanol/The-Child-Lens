@@ -677,6 +677,15 @@
     "country": "United States",
     "lat": 42.9743571,
     "lng": -85.6723052
+  },
+  "hospital-astrid-lindgren-children-s-hospital-se": {
+    "legal_name": "Region Stockholm",
+    "street": "Lindhagensgatan 98, Box 30215",
+    "postal_code": "104 25",
+    "city": "Stockholm",
+    "country": "Sweden",
+    "lat": 59.3347082,
+    "lng": 18.0145808
   }
 };
   for (const office of Object.values(offices)) Object.freeze(office);

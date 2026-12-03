@@ -5,7 +5,7 @@ const path=require('node:path');
 const base=process.env.MCH_TEST_BASE_URL||'http://127.0.0.1:8765';
 const output=process.env.MCH_OUTPUT||require('node:os').tmpdir();
 (async()=>{
-const browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+const browser=await require('./qa-browser.cjs').launch();
 const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
 let cookieChoiceMade=false;
 async function dismissCookies(){if(cookieChoiceMade||!['thechildlens.com','www.thechildlens.com'].includes(new URL(base).hostname))return;await page.getByRole('button',{name:'Reject cookies',exact:true}).click();cookieChoiceMade=true;}
@@ -13,7 +13,7 @@ async function overflow(){assert.equal(await page.evaluate(()=>document.document
 async function footerCoverage(){const coverage=await page.evaluate(()=>{const links=[...document.querySelectorAll('footer[data-moved-to-more] a[href]')].map(e=>e.href);const menu=[...document.querySelectorAll('.nav-more-actions a[href]')].map(e=>e.href);return {total:links.length,missing:links.filter(href=>!menu.includes(href)),visibleFooters:[...document.querySelectorAll('footer[data-moved-to-more]')].filter(e=>e.getBoundingClientRect().height>0).length}});assert.ok(coverage.total>0);assert.deepEqual(coverage.missing,[]);assert.equal(coverage.visibleFooters,0);}
 for(const width of [320,390,430]){
  await page.setViewportSize({width,height:844});
- await page.goto(base+'/',{waitUntil:'domcontentloaded'});await page.locator('.tcl-root-more').waitFor();await page.locator('.tcl-mobile-hero-actions').waitFor();await page.evaluate(()=>document.fonts.ready);await overflow();
+ await page.goto(base+'/',{waitUntil:'domcontentloaded'});await page.locator('.tcl-root-more').waitFor().catch(async error=>{console.error('Homepage menu diagnostic',await page.evaluate(()=>({width:innerWidth,body:document.body.className,ancestors:(()=>{const out=[];for(let e=document.querySelector('.tcl-root-more');e;e=e.parentElement)out.push({tag:e.tagName,class:e.className,display:getComputedStyle(e).display,visibility:getComputedStyle(e).visibility,bounds:e.getBoundingClientRect().toJSON()});return out})(),styles:[...document.styleSheets].map(s=>s.href)})));throw error});await page.locator('.tcl-mobile-hero-actions').waitFor();await page.evaluate(()=>document.fonts.ready);await overflow();
  const hero=page.locator('.tcl-mobile-hero-actions');assert.equal(await hero.getByRole('link',{name:'Explore the map',exact:true}).getAttribute('href'),'/map/');
  await page.locator('.tcl-root-more>summary').click();await page.locator('.tcl-root-more-links').getByRole('link',{name:'Privacy',exact:true}).waitFor();await page.keyboard.press('Escape');assert.equal(await page.locator('.tcl-root-more').evaluate(e=>e.open),false);
  assert.equal(await page.locator('header .tcl-root-updates').isVisible(),false);

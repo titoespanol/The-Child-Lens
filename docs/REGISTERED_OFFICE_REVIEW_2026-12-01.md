@@ -71,3 +71,7 @@ Added Boston Children’s and Gillette after directly checking their current sta
 Added Corewell’s registered legal address with a campus-level point at its verified Corewell Health Place office complex. Its official campus map links Building A (100 Corewell Drive) and Building B (648 Monroe Avenue); the address-matched Building B point represents that office campus, not the exact Building A entrance. The unrelated 100 Michigan Street hospital and road-only Fairbanks candidates were rejected.
 
 Supporting evidence is retained privately under `registered-offices-2026-12-01-batch08`. California’s registry required a CAPTCHA and Pennsylvania’s registry blocked access; neither barrier was bypassed, and those unresolved addresses were not published from stale records alone.
+
+## Batch 9 — 2 December 2026
+
+Added Region Stockholm’s legal parent office for Astrid Lindgren Children’s Hospital. The hospital’s official invoicing information identifies the same regional legal entity; a formal 2025 government-filed letter supplies its legal seat, registration number and current street/postal routing. The pin uses an exact house-number point at Lindhagensgatan 98. The old Hantverkargatan address and the hospital’s clinical-campus address were not used as the current parent office. Supporting evidence remains private under `registered-offices-2026-12-02-batch09`. There are now 74 published offices and 31 institutional listings still requiring verification.

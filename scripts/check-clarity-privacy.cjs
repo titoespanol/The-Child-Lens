@@ -6,7 +6,7 @@ const fixtureDir=process.env.MCH_CLARITY_FIXTURES||'/private/tmp/mch-clarity-sou
 const live=process.env.MCH_LIVE==='1';
 const marker='PRIVATE_SEARCH_EMAIL_token_789';
 (async()=>{
-  const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+  const browser=await require('./qa-browser.cjs').launch();
   const context=await browser.newContext({viewport:{width:Number(process.env.MCH_VIEWPORT||390),height:844},reducedMotion:'reduce'});
   await context.addInitScript(()=>{const key='mch-optional-measurement-v3-G-QLRVCZBDF1';if(localStorage.getItem(key)===null)localStorage.setItem(key,'yes');});
   await context.addCookies([{name:'_uetvid',value:marker,domain:'thechildlens.com',path:'/'}]);

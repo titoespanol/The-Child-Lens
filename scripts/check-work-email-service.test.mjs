@@ -1,0 +1,18 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {workEmailService} from '../supabase/functions/work-email-verification/service.mjs';
+const nonce='20000000-0000-4000-8000-000000000001';
+function setup({enabled=true,user={id:'owner'}}={}){const calls=[];const handle=workEmailService({deliveryEnabled:enabled,authenticate:async()=>user,rpc:async(name,args)=>{calls.push({name,args});return name.startsWith('begin')?{challengeId:nonce}:{verified:true};},send:async value=>calls.push({send:value}),randomCode:()=> '12345678',randomId:()=>nonce,digest:async(...args)=>{calls.push({digest:args});return 'a'.repeat(64);}});return {calls,handle:input=>handle(new Request('https://test.invalid',{method:'POST',headers:{authorization:'Bearer test'},body:JSON.stringify(input)}))};}
+test('delivery disabled fails closed without creating a challenge or contacting a sender',async()=>{const s=setup({enabled:false});assert.equal((await s.handle({action:'start',email:'a@work.example',organisationId:'a'})).status,503);assert.deepEqual(s.calls,[]);});
+test('unauthenticated requests cannot request or verify codes',async()=>{const s=setup({user:null});assert.equal((await s.handle({action:'start'})).status,401);assert.deepEqual(s.calls,[]);});
+test('challenge binds authenticated member and sends code only to work inbox; response does not expose code',async()=>{const s=setup();const r=await s.handle({action:'start',email:'Member@Work.Example',organisationId:'a',userId:'attacker'});const output=await r.json();assert.deepEqual(output,{challengeId:nonce});assert.equal(s.calls.find(x=>x.name)?.args.p_user,'owner');assert.equal(s.calls.find(x=>x.send).send.to,'member@work.example');assert.equal(JSON.stringify(output).includes('12345678'),false);});
+test('confirmation binds code digest to authenticated owner and nonce, never changes login email',async()=>{const s=setup();assert.equal((await s.handle({action:'verify',challengeId:nonce,code:'12345678'})).status,200);assert.deepEqual(s.calls.find(x=>x.digest).digest,['owner',nonce,'12345678']);assert.equal(s.calls.find(x=>x.name).name,'complete_work_email_verification');assert.equal((await s.handle({action:'verify',challengeId:nonce,code:'bad'})).status,400);});
+import {sendVerificationEmail} from '../supabase/functions/work-email-verification/sender.mjs';
+test('sender uses the TCL domain, only the recipient and code, and never an arbitrary endpoint',async()=>{
+ let sent;await sendVerificationEmail({apiKey:'fixture-only',message:{to:'member@company.example',code:'12345678',userId:'private-id',organisationId:'private-org'},fetch:async(url,options)=>{sent={url,options,body:JSON.parse(options.body)};return {ok:true}}});
+ assert.equal(sent.url,'https://api.resend.com/emails');assert.equal(sent.body.from,'The Child Lens <accounts@thechildlens.com>');assert.equal(sent.body.text.includes('12345678'),true);assert.equal(JSON.stringify(sent.body).includes('private-'),false);assert.equal(sent.options.redirect,'error');
+});
+test('missing sender key or malformed code fails without delivery; provider failure is not reported as success',async()=>{
+ let count=0;const fetch=async()=>{count++;return {ok:false}};
+ await assert.rejects(sendVerificationEmail({message:{},fetch}),/not configured/);
+ await assert.rejects(sendVerificationEmail({apiKey:'fixture-only',message:{to:'member@company.example',code:'not-a-code'},fetch}),/Invalid/);assert.equal(count,0);
+ await assert.rejects(sendVerificationEmail({apiKey:'fixture-only',message:{to:'member@company.example',code:'12345678'},fetch}),/failed/);assert.equal(count,1);
+});

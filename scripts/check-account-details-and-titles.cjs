@@ -7,7 +7,7 @@ const output=process.env.MCH_OUTPUT||require('node:os').tmpdir();
 const fixture=fs.readFileSync(path.join(__dirname,'check-onboarding-panel.cjs'),'utf8');
 const init=fixture.slice(fixture.indexOf('await page.addInitScript('),fixture.indexOf('async function fresh('));
 (async()=>{
-const browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+const browser=await require('./qa-browser.cjs').launch();
 const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await new Function('page',`return(async()=>{${init}})()`)(page);
 await page.goto(base+'/map/',{waitUntil:'domcontentloaded'});

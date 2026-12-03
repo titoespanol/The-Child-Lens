@@ -1,6 +1,8 @@
 name: Publish TCL website and organisation profiles
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   schedule:
@@ -14,7 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     permissions:
       contents: read
       pages: read
@@ -50,8 +52,34 @@ jobs:
           node scripts/refresh-map-organisations.mjs
           node scripts/build-map-profiles.mjs
           node scripts/build-map-profiles.mjs --check
-          rm -rf brand-book
-          rm -rf .github scripts
+      - name: Install pinned release-check dependencies
+        if: steps.source.outputs.workflow_source == 'true' || github.event_name != 'schedule'
+        run: |
+          cd "$RUNNER_TEMP/tcl-pages"
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium webkit firefox
+      - name: Run privacy, account and mobile release checks
+        if: steps.source.outputs.workflow_source == 'true' || github.event_name != 'schedule'
+        env:
+          MCH_CLARITY_FIXTURES: ${{ runner.temp }}/clarity-fixtures
+        run: |
+          cd "$RUNNER_TEMP/tcl-pages"
+          node scripts/fetch-clarity-fixtures.cjs
+          python3 -m http.server 8765 > "$RUNNER_TEMP/preview.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid"' EXIT
+          for attempt in 1 2 3 4 5; do
+            if curl --fail --silent http://127.0.0.1:8765/ > /dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:release
+          npm run test:compatibility
+      - name: Remove development files from the publishing artifact
+        if: steps.source.outputs.workflow_source == 'true' || github.event_name != 'schedule'
+        run: |
+          cd "$RUNNER_TEMP/tcl-pages"
+          rm -rf brand-book .github scripts node_modules supabase docs
+          rm -f package.json package-lock.json
       - name: Upload the website
         if: steps.source.outputs.workflow_source == 'true'
         uses: actions/upload-pages-artifact@v4

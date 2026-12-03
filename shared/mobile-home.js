@@ -5,11 +5,11 @@
     const node = document.createElement('a'); node.textContent = label; node.href = href; return node;
   }
   function enhance() {
-    const nav = document.querySelector('header .tcl-top-menu');
+    const nav = document.querySelector('header.fixed.top-0 .tcl-top-menu') || (!document.body.classList.contains('hydrated') && document.querySelector('header .tcl-top-menu'));
     if (!nav) return;
-    document.body.classList.add('tcl-mobile-home');
-    if (!nav.dataset.mobileEnhanced) {
-      nav.dataset.mobileEnhanced = 'true';
+    if (!document.body.classList.contains('tcl-mobile-home')) document.body.classList.add('tcl-mobile-home');
+    // Hydration can replace the enhanced children while retaining the nav element.
+    if (!nav.querySelector('.tcl-root-more')) {
       const updates = nav.querySelector('a[href*="updates=1"]');
       if (updates) updates.classList.add('tcl-root-updates');
       const explore = nav.querySelector('a[href="/map/"]');
@@ -32,7 +32,7 @@
       document.addEventListener('keydown', event => { if (event.key === 'Escape' && more.open) { more.open = false; summary.focus(); } });
       document.addEventListener('click', event => { if (more.open && !more.contains(event.target)) more.open = false; });
     }
-    const heading = [...document.querySelectorAll('h1')].find(item => item.getClientRects().length &&
+    const heading = document.querySelector('#hero-section h1') || [...document.querySelectorAll('h1')].find(item => item.getClientRects().length &&
       item.parentElement?.querySelector('button')?.textContent.trim() === 'Skip');
     if (heading && !heading.parentElement.querySelector('.tcl-mobile-hero-actions')) {
       heading.parentElement.classList.add('tcl-mobile-hero-target');
@@ -48,5 +48,6 @@
     }
   }
   new MutationObserver(enhance).observe(document.body, {childList: true, subtree: true});
+  new MutationObserver(enhance).observe(document.body, {attributes: true, attributeFilter: ['class']});
   enhance();
 })();
