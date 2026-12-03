@@ -669,6 +669,7 @@ function filter(syncUrl = true) {
   }
   const {type,country,focus,technology,stage} = filterState;
   shown = window.MCHOrganisationModel.filterRows(all, filterState);
+  if (selectedMapOrganisation && !shown.some(org => org.id === selectedMapOrganisation.id)) dismissOrganisationCard();
   const query = window.MCHOrganisationModel.toSearch(filterState);
   if (syncUrl) {
     const url = new URL(location.href);
