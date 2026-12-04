@@ -4,16 +4,17 @@ const assert=require('node:assert/strict');
  const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
  for(const route of ['/map/','/directory/']){
   await p.goto((process.env.MCH_TEST_BASE_URL||'http://127.0.0.1:8765')+route,{waitUntil:'networkidle'});
+  const reject=p.getByRole('button',{name:'Reject cookies',exact:true});if(await reject.isVisible())await reject.click();
   if(route==='/map/')await p.locator('.map-search-disclosure>summary').click();
   await p.locator('.filter-chip').first().click();await p.locator('#filterOptionSearch').fill('Startup');await p.locator('.filter-option').filter({hasText:'Startup'}).first().click();await p.getByRole('button',{name:'Done',exact:true}).click();
   await p.waitForFunction(()=>document.activeElement?.classList.contains('filter-chip'));
   const remove=p.locator('.active-filter').first();await remove.focus();await p.keyboard.press('Enter');
-  assert.equal(await p.locator('.filter-chip').first().evaluate(e=>e===document.activeElement),true);
+  await p.waitForFunction(()=>document.querySelector('.filter-chip')===document.activeElement);
   assert.equal(await p.locator('#type').evaluate(e=>e.selectedOptions.length),0);
   if(route==='/directory/'){
    await p.getByLabel('Search organisations',{exact:true}).fill('Child Lens');
    await p.getByRole('button',{name:'Clear all',exact:true}).focus();await p.keyboard.press('Enter');
-   assert.equal(await p.locator('#search').evaluate(e=>e===document.activeElement),true);
+   await p.waitForFunction(()=>document.getElementById('search')===document.activeElement);
    assert.equal(await p.locator('#search').inputValue(),'');
   }
  }
