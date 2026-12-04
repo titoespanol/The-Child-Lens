@@ -286,7 +286,13 @@ function show(org, scrollCard = true, keyboard = false, returnFocus, preserveCam
   }
   activePopup = new maplibregl.Popup({ offset: 18, anchor: 'left', maxWidth: '340px', closeButton: true, closeOnClick: false })
     .setLngLat([org.lng, org.lat]).setDOMContent(popup(org)).addTo(map);
-  activePopup.on('close', () => { clearMapSelection(); });
+  activePopup.on('close', () => {
+    clearMapSelection();
+    if (keyboard) {
+      const target = returnFocus?.isConnected ? returnFocus : [...document.querySelectorAll('.map-pin')].find(button => button.dataset.organisationId === String(org.id));
+      (target || $('mapRegion'))?.focus({ preventScroll: true });
+    }
+  });
 
   if (innerWidth > 840 && scrollCard) {
     const cardNode = $('card-' + org.id);
