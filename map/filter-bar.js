@@ -21,7 +21,7 @@
  }
  const chips=make('div','',{className:'filter-chip-row'});chips.setAttribute('aria-label','Filter categories');bar.append(chips);
  const active=make('div','',{className:'active-filter-row'});active.setAttribute('aria-label','Active filters');bar.append(active);
- const clear=make('button','Clear all',{type:'button',className:'filter-clear'});clear.onclick=()=>document.getElementById(map?'clearMapFilters':'reset')?.click();
+ const clear=make('button','Clear all',{type:'button',className:'filter-clear'});clear.onclick=()=>{document.getElementById(map?'clearMapFilters':'reset')?.click();search.focus();};
  const dialog=make('dialog','',{className:'filter-picker'});dialog.setAttribute('aria-labelledby','filterPickerTitle');document.body.append(dialog);
  let originButton,optionObserver;
  dialog.addEventListener('close',()=>{
@@ -100,6 +100,7 @@
  }
  if(!map){const head=host.querySelector('.results-head');host.insertBefore(bar,head);}
  function refresh(){
+  const focusedKey=active.contains(document.activeElement)?document.activeElement.dataset.filterKey:null;
   active.replaceChildren();
   for(const item of selects){
    const names=[...item.select.selectedOptions].filter(option=>option.value)
@@ -112,15 +113,19 @@
    if(!names.length)continue;
    const visibleNames=names.length>2?names.slice(0,2).join(', ')+' +'+(names.length-2):names.join(', ');
    const remove=make('button',visibleNames+' ×',{type:'button',className:'active-filter'});
+   remove.dataset.filterKey=item.key;
    remove.setAttribute('aria-label','Clear '+item.label.toLowerCase()+' filter: '+names.join(', '));
    remove.onclick=()=>{
+    const restoreFocus=document.activeElement===remove;
     item.select.selectedIndex=-1;
     item.select.dispatchEvent(new Event('change',{bubbles:true}));
+    if(restoreFocus)item.button.focus();
    };
    active.append(remove);
   }
   if(!map && (active.childElementCount || search.value.trim())) active.append(clear);
   active.hidden=!active.childElementCount;
+  if(focusedKey){const replacement=[...active.querySelectorAll('.active-filter')].find(button=>button.dataset.filterKey===focusedKey);(replacement||selects.find(item=>item.key===focusedKey)?.button)?.focus();}
  }
  search.addEventListener('input',refresh);selects.forEach(item=>item.select.addEventListener('change',refresh));
  window.MCHFilterBar={refresh};refresh();document.body.classList.add('has-discovery-filters');

@@ -7,7 +7,7 @@
     "axe-core": "4.11.0"
   },
   "scripts": {
-    "test:release": "node scripts/check-priority-ui.cjs && node scripts/check-map-card.cjs && node scripts/check-map-selection.cjs && node scripts/check-tcl-anchor.cjs && node scripts/check-public-evidence.cjs && node scripts/check-account-details-and-titles.cjs && node scripts/check-release-consent.cjs && node scripts/check-mobile-layout.cjs && node scripts/check-home-startup.cjs && node scripts/check-clarity-privacy.cjs && node scripts/check-accessibility.cjs && node --test scripts/check-work-email-service.test.mjs",
+    "test:release": "node scripts/check-priority-ui.cjs && node scripts/check-map-card.cjs && node scripts/check-map-selection.cjs && node scripts/check-filter-focus.cjs && node scripts/check-tcl-anchor.cjs && node scripts/check-public-evidence.cjs && node scripts/check-account-details-and-titles.cjs && node scripts/check-release-consent.cjs && node scripts/check-mobile-layout.cjs && node scripts/check-home-startup.cjs && node scripts/check-clarity-privacy.cjs && node scripts/check-accessibility.cjs && node --test scripts/check-work-email-service.test.mjs",
     "test:compatibility": "node scripts/check-browser-compatibility.cjs"
   }
 }
