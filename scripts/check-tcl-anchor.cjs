@@ -34,9 +34,13 @@ for(const selected of [false,true])for(const width of [320,390,1440])for(const l
   const marker=[...context.markers.values()].find(m=>m.coordinates[0]===tcl.lng&&m.coordinates[1]===tcl.lat);
   assert(marker,'TCL must remain rendered beside the overlapping cluster');
   assert.deepEqual(Array.from(marker.offset),[0,0],'TCL must not move away from Barcelona');
+  const cluster=context.markers.get('1:cluster:99');
+  assert(cluster,'An overlapping cluster must remain available');
+  assert.deepEqual(Array.from(cluster.coordinates),[2.17,41.4]);
+  assert(Math.hypot(...cluster.offset)>=52,'The cluster tap target must clear the TCL tap target');
   // Correct old displaced markers without requiring a new page or marker instance.
   marker.offset=[48,72];context.markerOffsets.set(marker,[48,72]);
   vm.runInContext('renderMapMarkers();',context);
   assert.deepEqual(Array.from(marker.offset),[0,0]);
 }
-console.log('PASS: TCL stays anchored to Barcelona beside a colliding cluster, featured and selected, at phone/desktop widths and wrapped world copies. Existing displaced markers are reset.');
+console.log('PASS: TCL stays anchored to Barcelona beside a colliding cluster, featured and selected, at phone/desktop widths and wrapped world copies. Overlapping cluster targets move aside and existing displaced TCL markers are reset.');

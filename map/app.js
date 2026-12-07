@@ -509,20 +509,31 @@ function renderMapMarkers() {
   const tclCoordinates = tcl && located(tcl) ? [tcl.lng, tcl.lat] : null;
   const tclPoint = tclCoordinates ? pointInView(tclCoordinates) : null;
   const occupied = [];
+  const nearTcl = [];
+  if (tclPoint) occupied.push({x: tclPoint.x, y: tclPoint.y, radius: 22});
   for (const { geometry, properties } of features) {
     if (properties.revision !== clusterRevision) continue;
     const point = pointInView(geometry.coordinates);
     if (!point) continue;
     const org = pointGroups.get(properties.group)?.[0];
     if (properties.count === 1 && (org?.id === selectedMapOrganisation?.id || (tclPoint && org?.id === tcl.id))) continue;
-    occupied.push({x: point.x, y: point.y, radius: 22});
     const key = properties.cluster ? 'cluster:' + properties.cluster_id : 'group:' + properties.group;
+    if (tclPoint && Math.hypot(point.x - tclPoint.x, point.y - tclPoint.y) < 52) {
+      nearTcl.push({key, coordinates: geometry.coordinates, properties, org, point});
+      continue;
+    }
+    occupied.push({x: point.x, y: point.y, radius: 22});
     renderMarker(key, geometry.coordinates, properties, org);
   }
+  // Keep the brand pin at its geographic location and make nearby targets independently tappable.
+  nearTcl.sort((a, b) => a.key.localeCompare(b.key));
+  for (const {key, coordinates, properties, org, point} of nearTcl) {
+    const offset = window.MCHPinLayout.offset(point, occupied, clientWidth, clientHeight);
+    occupied.push({x: point.x + offset[0], y: point.y + offset[1], radius: 22});
+    renderMarker(key, coordinates, properties, org, offset);
+  }
   if (tclPoint && selectedMapOrganisation?.id !== tcl.id) {
-    // A geographic pin must stay at its recorded location, even beside a cluster.
-    renderMarker('featured', tclCoordinates, { count: 1 }, tcl, [0, 0]);
-    occupied.push({x: tclPoint.x, y: tclPoint.y, radius: 22});
+    renderMarker('featured', tclCoordinates, { count: 1 }, tcl);
   }
   if (selectedMapOrganisation) {
     const org = selectedMapOrganisation;
@@ -969,9 +980,14 @@ for (const id of ['clearMapArea', 'clearDirectoryArea']) {
 }
 
 if ($('legendTcl')) {
-  $('legendTcl').addEventListener('click', () => {
+  $('legendTcl').addEventListener('click', event => {
     const tcl = all.find(org => org.id === 'seed-1');
-    if (tcl) { document.querySelector('.map-legend').open = false; show(tcl, true); }
+    if (!tcl) return;
+    const legend = event.currentTarget.closest('.map-legend');
+    legend.open = false;
+    const searchPanel = legend.closest('.map-search-disclosure');
+    if (searchPanel) searchPanel.open = false;
+    show(tcl, true, event.detail === 0, (searchPanel || legend).querySelector('summary'));
   });
 }
 

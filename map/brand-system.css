@@ -628,3 +628,22 @@ body.directory-page .directory-card .tags{display:flex;flex-wrap:wrap;gap:7px;ma
 body.directory-page .directory-card .tags .tag{font-size:12px;cursor:default}
 
 .company-logo-link,.company-logo-link:hover,.company-logo-link:visited{text-decoration:none}
+
+
+.map-search-icon{display:none}
+@media(max-width:840px){
+  body.map-page .map-discovery-dock{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+  .map-search-disclosure>summary{justify-content:flex-start;gap:11px;min-height:44px;padding:8px 12px}
+  .map-search-icon{display:block;position:relative;width:14px;height:14px;margin-right:3px;border:2px solid currentColor;border-radius:50%;flex:none}
+  .map-search-icon::after{content:"";position:absolute;top:10px;left:9px;width:7px;height:2px;border-radius:1px;background:currentColor;transform:rotate(45deg);transform-origin:left center}
+  .map-discovery-dock .map-area-controls{grid-column:2;grid-row:1;justify-self:stretch;max-width:none}
+  .map-discovery-dock:has(#mapAreaResults:not([hidden]), #clearMapFilters:not([hidden]), #restoreClusterView:not([hidden])) .map-area-controls{
+    grid-column:1/-1;grid-row:2;
+  }
+  .map-discovery-dock:has(#mapAreaResults:not([hidden]), #clearMapFilters:not([hidden]), #restoreClusterView:not([hidden])) .map-search-disclosure{
+    grid-column:1/-1;
+  }
+  .map-discovery-dock #mapHelpPrompt:not([hidden]){display:none}
+  .map-search-disclosure .map-legend>summary{justify-content:flex-start;min-height:44px;padding:8px 12px;box-shadow:none}
+  .map-search-disclosure .map-legend .legend-items{position:static;width:auto;max-height:none;margin-top:8px;box-shadow:none}
+}

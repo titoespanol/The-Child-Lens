@@ -72,6 +72,8 @@
   const dock=make('div','',{className:'map-discovery-dock'});
   disclosure=make('details','',{className:'map-search-disclosure'});
   const disclosureSummary=make('summary','Search & filters');disclosure.append(disclosureSummary,bar);
+  const searchIcon=make('span','',{className:'map-search-icon',ariaHidden:'true'});
+  disclosureSummary.prepend(searchIcon);
   const close=make('button','Close',{type:'button',className:'discovery-close'});
   close.onclick=()=>{disclosure.open=false;disclosureSummary.focus();};
   fit?.addEventListener('click',close.onclick);
@@ -80,7 +82,18 @@
   panelHeader.append(make('h2','Search & filters'),close);bar.prepend(panelHeader);
   if(mapResults)bar.append(mapResults);
   const heading=bar.querySelector('.discovery-heading');if(heading){heading.classList.add('sr-only');host.prepend(heading);}
-  dock.append(disclosure);const key=document.querySelector('.map-legend');if(key)dock.append(key);
+  dock.append(disclosure);
+  const key=document.querySelector('.map-legend');
+  const compactLayout=window.matchMedia('(max-width:840px)');
+  if(key){
+   const placeKey=()=>{
+    key.open=false;
+    if(compactLayout.matches)bar.append(key);
+    else disclosure.after(key);
+   };
+   placeKey();
+   compactLayout.addEventListener('change',placeKey);
+  }
   const area=document.getElementById('mapAreaControls');if(area)dock.append(area);
   const tools=document.querySelector('.map-tools');if(tools)dock.append(tools);
   host.append(dock);
@@ -94,8 +107,11 @@
    areaObserver.observe(host);
   }
   document.addEventListener('pointerdown',event=>{if(window.matchMedia('(max-width:840px)').matches&&disclosure.open&&!dialog.open&&!dock.contains(event.target))disclosure.open=false;});
-  disclosure.addEventListener('toggle',()=>{if(disclosure.open&&key)key.open=false;});
-  key?.addEventListener('toggle',()=>{if(key.open)disclosure.open=false;});
+  disclosure.addEventListener('toggle',()=>{
+   if(!key)return;
+   if(compactLayout.matches ? !disclosure.open : disclosure.open)key.open=false;
+  });
+  key?.addEventListener('toggle',()=>{if(key.open&&!compactLayout.matches)disclosure.open=false;});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!dialog.open&&disclosure.open){disclosure.open=false;disclosureSummary.focus();}});
  }
  if(!map){const head=host.querySelector('.results-head');host.insertBefore(bar,head);}
