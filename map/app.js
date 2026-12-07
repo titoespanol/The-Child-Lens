@@ -209,7 +209,10 @@ let previousClusterView;
 
 function updateClearMapFilters(query = window.MCHOrganisationModel.toSearch(filterState)) {
   const clear = $('clearMapFilters');
-  if (clear) clear.hidden = !(query.size || selectedMapOrganisation || previousClusterView || activeRelation);
+  if (!clear) return;
+  const hasSearchFilters = [...query.keys()].some(key => key !== 'area' && key !== 'group');
+  clear.toggleAttribute('data-search-filters', Boolean(hasSearchFilters || activeRelation));
+  clear.hidden = !(query.size || selectedMapOrganisation || previousClusterView || activeRelation);
 }
 
 const reducedMapMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -393,9 +396,9 @@ async function zoomToCluster(button, properties, coordinates) {
     const viewport = map.getContainer().getBoundingClientRect();
     const compact = viewport.width <= 840;
     const controlsBottom = $('mapAreaControls').getBoundingClientRect().bottom - viewport.top;
-    const resultsHeight = $('mapAreaResults').hidden ? 88 : 0;
-    const top = Math.min(viewport.height * 0.4, Math.max(118, controlsBottom + resultsHeight + 26));
-    const padding = compact ? { top, bottom: 28, left: 24, right: 32 }
+    const top = Math.min(viewport.height * 0.35, Math.max(96, controlsBottom + 66));
+    const bottom = Math.min(viewport.height * 0.25, 122);
+    const padding = compact ? { top, bottom, left: 24, right: 32 }
       : { top: 76, bottom: 30, left: 36, right: 36 };
     const currentZoom = map.getZoom();
     const fitted = map.cameraForBounds(bounds, { padding, maxZoom: 17 });

@@ -637,13 +637,21 @@ body.directory-page .directory-card .tags .tag{font-size:12px;cursor:default}
   .map-search-icon{display:block;position:relative;width:14px;height:14px;margin-right:3px;border:2px solid currentColor;border-radius:50%;flex:none}
   .map-search-icon::after{content:"";position:absolute;top:10px;left:9px;width:7px;height:2px;border-radius:1px;background:currentColor;transform:rotate(45deg);transform-origin:left center}
   .map-discovery-dock .map-area-controls{grid-column:2;grid-row:1;justify-self:stretch;max-width:none}
-  .map-discovery-dock:has(#mapAreaResults:not([hidden]), #clearMapFilters:not([hidden]), #restoreClusterView:not([hidden])) .map-area-controls{
+  .map-discovery-dock:has(#clearMapFilters[data-search-filters]:not([hidden]), #restoreClusterView:not([hidden])) .map-area-controls{
     grid-column:1/-1;grid-row:2;
   }
-  .map-discovery-dock:has(#mapAreaResults:not([hidden]), #clearMapFilters:not([hidden]), #restoreClusterView:not([hidden])) .map-search-disclosure{
+  .map-discovery-dock:has(#clearMapFilters[data-search-filters]:not([hidden]), #restoreClusterView:not([hidden])) .map-search-disclosure{
     grid-column:1/-1;
   }
-  .map-discovery-dock #mapHelpPrompt:not([hidden]){display:none}
+  .map-discovery-dock #mapHelpPrompt:not([hidden]),
+  .map-discovery-dock #clearMapFilters:not([data-search-filters]){display:none}
+  .map-area-results:not([hidden]){
+    position:fixed;left:12px;right:12px;bottom:calc(32px + env(safe-area-inset-bottom));
+    margin:0;padding:8px 14px;box-shadow:0 6px 24px #051d2326;
+  }
+  .map-area-results p{font-weight:600}
+  #mapRegion.has-organisation-sheet .map-area-results,
+  .map-discovery-dock:has(.map-search-disclosure[open]) .map-area-results{visibility:hidden}
   .map-search-disclosure .map-legend>summary{justify-content:flex-start;min-height:44px;padding:8px 12px;box-shadow:none}
   .map-search-disclosure .map-legend .legend-items{position:static;width:auto;max-height:none;margin-top:8px;box-shadow:none}
 }
