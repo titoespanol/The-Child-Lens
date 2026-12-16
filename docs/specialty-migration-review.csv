@@ -1,0 +1,59 @@
+current term,proposed category,proposed topic,action,definition or inclusion rule,evidence or review notes
+Complex care,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Critical care,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Hospital care,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Neonatal intensive care,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Rural healthcare,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+School health,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+ADHD,Development & learning,ADHD,retain or display rename,Explicit topic assignment; includes its category in broad searches,Keep assignment status and source unchanged
+Autism,Development & learning,Autism,retain or display rename,Explicit topic assignment; includes its category in broad searches,Keep assignment status and source unchanged
+Brain & nervous system,Neurology / brain & nervous system,,retain or display rename,Broad category only; never implies its topics,Keep assignment status and source unchanged
+Brain tumours,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Cancer & blood disorders,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Congenital heart disease,Heart & circulation,Congenital heart conditions,retain or display rename,Explicit topic assignment; includes its category in broad searches,Keep assignment status and source unchanged
+Development & learning,Development & learning,,retain or display rename,Broad category only; never implies its topics,Keep assignment status and source unchanged
+Developmental delay,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Digestive health & nutrition,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Dyslexia,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+"Eyes, ears & oral health",,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Family therapy,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+General & preventive care,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Heart & circulation,Heart & circulation,,retain or display rename,Broad category only; never implies its topics,Keep assignment status and source unchanged
+Hormones & metabolism,Hormones & metabolism,,retain or display rename,Broad category only; never implies its topics,Keep assignment status and source unchanged
+Infection & immunity,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Kidney & urinary health,Kidney & urinary health,,retain or display rename,Broad category only; never implies its topics,Keep assignment status and source unchanged
+Meningitis,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Mental health,Mental health,,retain or display rename,Broad category only; never implies its topics,Keep assignment status and source unchanged
+Pregnancy & newborn care,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Preterm birth,Newborn care,Prematurity,retain or display rename,Explicit topic assignment; includes its category in broad searches,Keep assignment status and source unchanged
+Rare & genetic conditions,Rare & genetic conditions,,retain or display rename,Broad category only; never implies its topics,Keep assignment status and source unchanged
+Rehabilitation & disability,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Respiratory health,Lungs & breathing,,retain or display rename,Broad category only; never implies its topics,Keep assignment status and source unchanged
+Speech & language,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Strabismus,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Surgery,Surgery,,retain or display rename,Broad category only; never implies its topics,Keep assignment status and source unchanged
+General paediatric services,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Multi-specialty care,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Artificial intelligence,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Assistive technology,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Audio technology,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Biomechanics,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Educational technology,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Eye tracking,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Gamification,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Genetics,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Genomics,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Human-centred design,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Medical simulation,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Microbiome analysis,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Monitoring,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Nutritional science,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Precision medicine,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Virtual reality,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Cerebral palsy,Neurology / brain & nervous system,cerebral palsy,retain or display rename,Explicit topic assignment; includes its category in broad searches,Keep assignment status and source unchanged
+Chronic conditions,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Developmental care,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Orthopaedics,"Bones, joints & muscles",Orthopaedics,retain or display rename,Explicit topic assignment; includes its category in broad searches,Keep assignment status and source unchanged
+Pain management,Pain management,,retain or display rename,Broad category only; never implies its topics,Keep assignment status and source unchanged
+Procedural anxiety,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained
+Organ transplantation,,,review before mapping,Do not split or broaden automatically,Review source evidence; legacy assignment retained

@@ -1,0 +1,1041 @@
+[
+  {
+    "id": "specialty.allergy_immune_conditions",
+    "label": "Allergy & immune conditions",
+    "term_id": "clinical.allergy_immune_conditions",
+    "topics": [
+      {
+        "label": "Food allergies",
+        "term_id": "topic.food_allergies"
+      },
+      {
+        "label": "respiratory and environmental allergies",
+        "term_id": "topic.respiratory_and_environmental_allergies"
+      },
+      {
+        "label": "anaphylaxis",
+        "term_id": "topic.anaphylaxis"
+      },
+      {
+        "label": "eczema associated with allergy",
+        "term_id": "topic.eczema_associated_with_allergy"
+      },
+      {
+        "label": "immune deficiencies",
+        "term_id": "topic.immune_deficiencies"
+      },
+      {
+        "label": "other immune disorders",
+        "term_id": "topic.other_immune_disorders"
+      },
+      {
+        "label": "Eczema",
+        "term_id": "topic.eczema"
+      }
+    ]
+  },
+  {
+    "id": "specialty.blood_disorders",
+    "label": "Blood disorders",
+    "term_id": "clinical.blood_disorders",
+    "topics": [
+      {
+        "label": "Anaemia",
+        "term_id": "topic.anaemia"
+      },
+      {
+        "label": "sickle cell disease",
+        "term_id": "topic.sickle_cell_disease"
+      },
+      {
+        "label": "thalassaemia",
+        "term_id": "topic.thalassaemia"
+      },
+      {
+        "label": "haemophilia and other bleeding disorders",
+        "term_id": "topic.haemophilia_and_other_bleeding_disorders"
+      },
+      {
+        "label": "clotting disorders",
+        "term_id": "topic.clotting_disorders"
+      },
+      {
+        "label": "non-cancerous bone marrow disorders",
+        "term_id": "topic.non_cancerous_bone_marrow_disorders"
+      }
+    ]
+  },
+  {
+    "id": "specialty.bones_joints_muscles",
+    "label": "Bones, joints & muscles",
+    "term_id": "clinical.bones_joints_muscles",
+    "topics": [
+      {
+        "label": "Orthopaedics",
+        "term_id": "topic.orthopaedics"
+      },
+      {
+        "label": "joint and inflammatory conditions / rheumatology",
+        "term_id": "topic.joint_and_inflammatory_conditions_rheumatology"
+      },
+      {
+        "label": "spinal conditions and scoliosis",
+        "term_id": "topic.spinal_conditions_and_scoliosis"
+      },
+      {
+        "label": "limb differences",
+        "term_id": "topic.limb_differences"
+      },
+      {
+        "label": "sports injuries",
+        "term_id": "topic.sports_injuries"
+      },
+      {
+        "label": "musculoskeletal conditions",
+        "term_id": "topic.musculoskeletal_conditions"
+      }
+    ]
+  },
+  {
+    "id": "specialty.cancer",
+    "label": "Cancer",
+    "term_id": "clinical.cancer",
+    "topics": [
+      {
+        "label": "Leukaemia",
+        "term_id": "topic.leukaemia"
+      },
+      {
+        "label": "lymphoma",
+        "term_id": "topic.lymphoma"
+      },
+      {
+        "label": "brain and spinal cord tumours",
+        "term_id": "topic.brain_and_spinal_cord_tumours"
+      },
+      {
+        "label": "other solid tumours",
+        "term_id": "topic.other_solid_tumours"
+      },
+      {
+        "label": "cancer treatment",
+        "term_id": "topic.cancer_treatment"
+      },
+      {
+        "label": "survivorship and follow-up",
+        "term_id": "topic.survivorship_and_follow_up"
+      }
+    ]
+  },
+  {
+    "id": "specialty.development_learning",
+    "label": "Development & learning",
+    "term_id": "clinical.development_learning",
+    "topics": [
+      {
+        "label": "Autism",
+        "term_id": "clinical.autism"
+      },
+      {
+        "label": "ADHD",
+        "term_id": "clinical.adhd"
+      },
+      {
+        "label": "developmental delay",
+        "term_id": "clinical.developmental_delay"
+      },
+      {
+        "label": "intellectual disability",
+        "term_id": "topic.intellectual_disability"
+      },
+      {
+        "label": "dyslexia and other learning differences",
+        "term_id": "topic.dyslexia_and_other_learning_differences"
+      },
+      {
+        "label": "speech and language development",
+        "term_id": "topic.speech_and_language_development"
+      },
+      {
+        "label": "developmental coordination",
+        "term_id": "topic.developmental_coordination"
+      }
+    ]
+  },
+  {
+    "id": "specialty.digestive_health",
+    "label": "Digestive health",
+    "term_id": "clinical.digestive_health",
+    "topics": [
+      {
+        "label": "Gastroenterology",
+        "term_id": "topic.gastroenterology"
+      },
+      {
+        "label": "reflux",
+        "term_id": "topic.reflux"
+      },
+      {
+        "label": "coeliac disease",
+        "term_id": "topic.coeliac_disease"
+      },
+      {
+        "label": "inflammatory bowel disease",
+        "term_id": "topic.inflammatory_bowel_disease"
+      },
+      {
+        "label": "liver conditions",
+        "term_id": "topic.liver_conditions"
+      },
+      {
+        "label": "pancreatic conditions",
+        "term_id": "topic.pancreatic_conditions"
+      },
+      {
+        "label": "bowel function and constipation",
+        "term_id": "topic.bowel_function_and_constipation"
+      }
+    ]
+  },
+  {
+    "id": "specialty.disability_support_inclusion",
+    "label": "Disability support & inclusion",
+    "term_id": "clinical.disability_support_inclusion",
+    "topics": [
+      {
+        "label": "Accessibility",
+        "term_id": "topic.accessibility"
+      },
+      {
+        "label": "assistive technology",
+        "term_id": "method.assistive_technology"
+      },
+      {
+        "label": "communication support",
+        "term_id": "topic.communication_support"
+      },
+      {
+        "label": "independent living and participation",
+        "term_id": "topic.independent_living_and_participation"
+      },
+      {
+        "label": "inclusive education support",
+        "term_id": "topic.inclusive_education_support"
+      },
+      {
+        "label": "family and carer support",
+        "term_id": "topic.family_and_carer_support"
+      },
+      {
+        "label": "disability rights and advocacy",
+        "term_id": "topic.disability_rights_and_advocacy"
+      }
+    ]
+  },
+  {
+    "id": "specialty.emergency_critical_care",
+    "label": "Emergency & critical care",
+    "term_id": "clinical.emergency_critical_care",
+    "topics": [
+      {
+        "label": "Paediatric emergency medicine",
+        "term_id": "topic.paediatric_emergency_medicine"
+      },
+      {
+        "label": "acute illness and injury",
+        "term_id": "topic.acute_illness_and_injury"
+      },
+      {
+        "label": "trauma care",
+        "term_id": "topic.trauma_care"
+      },
+      {
+        "label": "resuscitation and stabilisation",
+        "term_id": "topic.resuscitation_and_stabilisation"
+      },
+      {
+        "label": "paediatric intensive care",
+        "term_id": "topic.paediatric_intensive_care"
+      },
+      {
+        "label": "critical care transport and retrieval",
+        "term_id": "topic.critical_care_transport_and_retrieval"
+      },
+      {
+        "label": "life support and organ support",
+        "term_id": "topic.life_support_and_organ_support"
+      },
+      {
+        "label": "neonatal intensive care",
+        "term_id": "care_setting.neonatal_intensive"
+      }
+    ]
+  },
+  {
+    "id": "specialty.general_paediatrics",
+    "label": "General paediatrics",
+    "term_id": "clinical.general_paediatrics",
+    "topics": [
+      {
+        "label": "General child health assessment",
+        "term_id": "topic.general_child_health_assessment"
+      },
+      {
+        "label": "common childhood illnesses",
+        "term_id": "topic.common_childhood_illnesses"
+      },
+      {
+        "label": "ongoing paediatric care",
+        "term_id": "topic.ongoing_paediatric_care"
+      },
+      {
+        "label": "community paediatrics",
+        "term_id": "topic.community_paediatrics"
+      },
+      {
+        "label": "coordination of care",
+        "term_id": "topic.coordination_of_care"
+      },
+      {
+        "label": "general adolescent health",
+        "term_id": "topic.general_adolescent_health"
+      }
+    ]
+  },
+  {
+    "id": "specialty.hearing_ears_nose_throat",
+    "label": "Hearing, ears, nose & throat",
+    "term_id": "clinical.hearing_ears_nose_throat",
+    "topics": [
+      {
+        "label": "Hearing loss",
+        "term_id": "topic.hearing_loss"
+      },
+      {
+        "label": "audiology",
+        "term_id": "topic.audiology"
+      },
+      {
+        "label": "hearing aids and cochlear implants",
+        "term_id": "topic.hearing_aids_and_cochlear_implants"
+      },
+      {
+        "label": "ear conditions",
+        "term_id": "topic.ear_conditions"
+      },
+      {
+        "label": "nose and sinus conditions",
+        "term_id": "topic.nose_and_sinus_conditions"
+      },
+      {
+        "label": "throat and tonsil conditions",
+        "term_id": "topic.throat_and_tonsil_conditions"
+      },
+      {
+        "label": "voice and upper airway conditions",
+        "term_id": "topic.voice_and_upper_airway_conditions"
+      }
+    ]
+  },
+  {
+    "id": "specialty.heart_circulation",
+    "label": "Heart & circulation",
+    "term_id": "clinical.heart_circulation",
+    "topics": [
+      {
+        "label": "Congenital heart conditions",
+        "term_id": "clinical.congenital_heart_disease"
+      },
+      {
+        "label": "heart rhythm disorders",
+        "term_id": "topic.heart_rhythm_disorders"
+      },
+      {
+        "label": "cardiomyopathy and heart failure",
+        "term_id": "topic.cardiomyopathy_and_heart_failure"
+      },
+      {
+        "label": "blood pressure",
+        "term_id": "topic.blood_pressure"
+      },
+      {
+        "label": "vascular conditions",
+        "term_id": "topic.vascular_conditions"
+      },
+      {
+        "label": "cardiac monitoring",
+        "term_id": "topic.cardiac_monitoring"
+      }
+    ]
+  },
+  {
+    "id": "specialty.hormones_metabolism",
+    "label": "Hormones & metabolism",
+    "term_id": "clinical.hormones_metabolism",
+    "topics": [
+      {
+        "label": "Diabetes",
+        "term_id": "topic.diabetes"
+      },
+      {
+        "label": "growth disorders",
+        "term_id": "topic.growth_disorders"
+      },
+      {
+        "label": "thyroid conditions",
+        "term_id": "topic.thyroid_conditions"
+      },
+      {
+        "label": "puberty disorders",
+        "term_id": "topic.puberty_disorders"
+      },
+      {
+        "label": "adrenal conditions",
+        "term_id": "topic.adrenal_conditions"
+      },
+      {
+        "label": "endocrine and metabolic conditions",
+        "term_id": "topic.endocrine_and_metabolic_conditions"
+      }
+    ]
+  },
+  {
+    "id": "specialty.infectious_diseases",
+    "label": "Infectious diseases",
+    "term_id": "clinical.infectious_diseases",
+    "topics": [
+      {
+        "label": "Bacterial infections",
+        "term_id": "topic.bacterial_infections"
+      },
+      {
+        "label": "viral infections",
+        "term_id": "topic.viral_infections"
+      },
+      {
+        "label": "fungal and parasitic infections",
+        "term_id": "topic.fungal_and_parasitic_infections"
+      },
+      {
+        "label": "congenital infections",
+        "term_id": "topic.congenital_infections"
+      },
+      {
+        "label": "HIV",
+        "term_id": "topic.hiv"
+      },
+      {
+        "label": "tuberculosis",
+        "term_id": "topic.tuberculosis"
+      },
+      {
+        "label": "infection diagnosis and treatment",
+        "term_id": "topic.infection_diagnosis_and_treatment"
+      }
+    ]
+  },
+  {
+    "id": "specialty.kidney_urinary_health",
+    "label": "Kidney & urinary health",
+    "term_id": "clinical.kidney_urinary",
+    "topics": [
+      {
+        "label": "Kidney disease",
+        "term_id": "topic.kidney_disease"
+      },
+      {
+        "label": "congenital kidney and urinary tract conditions",
+        "term_id": "topic.congenital_kidney_and_urinary_tract_conditions"
+      },
+      {
+        "label": "bladder function and continence",
+        "term_id": "topic.bladder_function_and_continence"
+      },
+      {
+        "label": "urinary tract infections",
+        "term_id": "topic.urinary_tract_infections"
+      },
+      {
+        "label": "dialysis",
+        "term_id": "topic.dialysis"
+      },
+      {
+        "label": "kidney transplantation",
+        "term_id": "topic.kidney_transplantation"
+      },
+      {
+        "label": "urology",
+        "term_id": "topic.urology"
+      }
+    ]
+  },
+  {
+    "id": "specialty.lungs_breathing",
+    "label": "Lungs & breathing",
+    "term_id": "clinical.respiratory",
+    "topics": [
+      {
+        "label": "Asthma",
+        "term_id": "topic.asthma"
+      },
+      {
+        "label": "cystic fibrosis",
+        "term_id": "topic.cystic_fibrosis"
+      },
+      {
+        "label": "chronic lung disease",
+        "term_id": "topic.chronic_lung_disease"
+      },
+      {
+        "label": "respiratory infections",
+        "term_id": "topic.respiratory_infections"
+      },
+      {
+        "label": "sleep-related breathing disorders",
+        "term_id": "topic.sleep_related_breathing_disorders"
+      },
+      {
+        "label": "breathing support and ventilation",
+        "term_id": "topic.breathing_support_and_ventilation"
+      }
+    ]
+  },
+  {
+    "id": "specialty.mental_health",
+    "label": "Mental health",
+    "term_id": "clinical.mental_health",
+    "topics": [
+      {
+        "label": "Anxiety",
+        "term_id": "topic.anxiety"
+      },
+      {
+        "label": "depression and mood disorders",
+        "term_id": "topic.depression_and_mood_disorders"
+      },
+      {
+        "label": "eating disorders",
+        "term_id": "topic.eating_disorders"
+      },
+      {
+        "label": "trauma-related difficulties",
+        "term_id": "topic.trauma_related_difficulties"
+      },
+      {
+        "label": "obsessive-compulsive disorder",
+        "term_id": "topic.obsessive_compulsive_disorder"
+      },
+      {
+        "label": "behavioural and emotional difficulties",
+        "term_id": "topic.behavioural_and_emotional_difficulties"
+      },
+      {
+        "label": "child and adolescent psychiatry",
+        "term_id": "topic.child_and_adolescent_psychiatry"
+      },
+      {
+        "label": "psychological and family therapies",
+        "term_id": "topic.psychological_and_family_therapies"
+      }
+    ]
+  },
+  {
+    "id": "specialty.neurology_brain_nervous_system",
+    "label": "Neurology / brain & nervous system",
+    "term_id": "clinical.brain_nervous_system",
+    "topics": [
+      {
+        "label": "Epilepsy and seizures",
+        "term_id": "topic.epilepsy_and_seizures"
+      },
+      {
+        "label": "headaches and migraine",
+        "term_id": "topic.headaches_and_migraine"
+      },
+      {
+        "label": "movement disorders",
+        "term_id": "topic.movement_disorders"
+      },
+      {
+        "label": "cerebral palsy",
+        "term_id": "topic.cerebral_palsy"
+      },
+      {
+        "label": "neuromuscular conditions",
+        "term_id": "topic.neuromuscular_conditions"
+      },
+      {
+        "label": "peripheral nerve conditions",
+        "term_id": "topic.peripheral_nerve_conditions"
+      },
+      {
+        "label": "stroke and acquired brain injury",
+        "term_id": "topic.stroke_and_acquired_brain_injury"
+      },
+      {
+        "label": "neurological assessment and monitoring",
+        "term_id": "topic.neurological_assessment_and_monitoring"
+      }
+    ]
+  },
+  {
+    "id": "specialty.newborn_care",
+    "label": "Newborn care",
+    "term_id": "clinical.newborn_care",
+    "topics": [
+      {
+        "label": "Prematurity",
+        "term_id": "clinical.preterm_birth"
+      },
+      {
+        "label": "newborn assessment and care",
+        "term_id": "topic.newborn_assessment_and_care"
+      },
+      {
+        "label": "neonatal intensive care",
+        "term_id": "care_setting.neonatal_intensive"
+      },
+      {
+        "label": "newborn feeding",
+        "term_id": "topic.newborn_feeding"
+      },
+      {
+        "label": "neonatal conditions",
+        "term_id": "topic.neonatal_conditions"
+      },
+      {
+        "label": "neonatal monitoring",
+        "term_id": "topic.neonatal_monitoring"
+      },
+      {
+        "label": "developmental follow-up after neonatal care",
+        "term_id": "topic.developmental_follow_up_after_neonatal_care"
+      }
+    ]
+  },
+  {
+    "id": "specialty.nutrition_feeding",
+    "label": "Nutrition & feeding",
+    "term_id": "clinical.nutrition_feeding",
+    "topics": [
+      {
+        "label": "Infant and child nutrition",
+        "term_id": "topic.infant_and_child_nutrition"
+      },
+      {
+        "label": "breastfeeding and infant feeding support",
+        "term_id": "topic.breastfeeding_and_infant_feeding_support"
+      },
+      {
+        "label": "feeding difficulties",
+        "term_id": "topic.feeding_difficulties"
+      },
+      {
+        "label": "swallowing difficulties",
+        "term_id": "topic.swallowing_difficulties"
+      },
+      {
+        "label": "tube feeding",
+        "term_id": "topic.tube_feeding"
+      },
+      {
+        "label": "malnutrition",
+        "term_id": "topic.malnutrition"
+      },
+      {
+        "label": "weight management",
+        "term_id": "topic.weight_management"
+      },
+      {
+        "label": "therapeutic diets",
+        "term_id": "topic.therapeutic_diets"
+      },
+      {
+        "label": "newborn feeding",
+        "term_id": "topic.newborn_feeding"
+      }
+    ]
+  },
+  {
+    "id": "specialty.oral_dental_health",
+    "label": "Oral & dental health",
+    "term_id": "clinical.oral_dental_health",
+    "topics": [
+      {
+        "label": "Preventive dentistry",
+        "term_id": "topic.preventive_dentistry"
+      },
+      {
+        "label": "tooth decay",
+        "term_id": "topic.tooth_decay"
+      },
+      {
+        "label": "gum conditions",
+        "term_id": "topic.gum_conditions"
+      },
+      {
+        "label": "orthodontics",
+        "term_id": "topic.orthodontics"
+      },
+      {
+        "label": "dental developmental conditions",
+        "term_id": "topic.dental_developmental_conditions"
+      },
+      {
+        "label": "oral medicine",
+        "term_id": "topic.oral_medicine"
+      },
+      {
+        "label": "specialist dental care for children with additional needs",
+        "term_id": "topic.specialist_dental_care_for_children_with_additional_needs"
+      }
+    ]
+  },
+  {
+    "id": "specialty.pain_management",
+    "label": "Pain management",
+    "term_id": "topic.pain_management",
+    "topics": [
+      {
+        "label": "Acute pain",
+        "term_id": "topic.acute_pain"
+      },
+      {
+        "label": "chronic and persistent pain",
+        "term_id": "topic.chronic_and_persistent_pain"
+      },
+      {
+        "label": "procedural pain",
+        "term_id": "topic.procedural_pain"
+      },
+      {
+        "label": "postoperative pain",
+        "term_id": "topic.postoperative_pain"
+      },
+      {
+        "label": "pain assessment",
+        "term_id": "topic.pain_assessment"
+      },
+      {
+        "label": "medication-based pain management",
+        "term_id": "topic.medication_based_pain_management"
+      },
+      {
+        "label": "psychological and physical approaches to pain",
+        "term_id": "topic.psychological_and_physical_approaches_to_pain"
+      },
+      {
+        "label": "multidisciplinary pain services",
+        "term_id": "topic.multidisciplinary_pain_services"
+      }
+    ]
+  },
+  {
+    "id": "specialty.palliative_care",
+    "label": "Palliative care",
+    "term_id": "clinical.palliative_care",
+    "topics": [
+      {
+        "label": "Paediatric palliative care",
+        "term_id": "topic.paediatric_palliative_care"
+      },
+      {
+        "label": "symptom management",
+        "term_id": "topic.symptom_management"
+      },
+      {
+        "label": "quality of life and comfort",
+        "term_id": "topic.quality_of_life_and_comfort"
+      },
+      {
+        "label": "care planning and shared decision-making",
+        "term_id": "topic.care_planning_and_shared_decision_making"
+      },
+      {
+        "label": "hospice and home-based palliative care",
+        "term_id": "topic.hospice_and_home_based_palliative_care"
+      },
+      {
+        "label": "end-of-life care",
+        "term_id": "topic.end_of_life_care"
+      },
+      {
+        "label": "family and sibling support",
+        "term_id": "topic.family_and_sibling_support"
+      },
+      {
+        "label": "bereavement support",
+        "term_id": "topic.bereavement_support"
+      }
+    ]
+  },
+  {
+    "id": "specialty.pregnancy_fetal_health",
+    "label": "Pregnancy & fetal health",
+    "term_id": "clinical.pregnancy_fetal_health",
+    "topics": [
+      {
+        "label": "Maternal health relevant to child outcomes",
+        "term_id": "topic.maternal_health_relevant_to_child_outcomes"
+      },
+      {
+        "label": "fetal medicine",
+        "term_id": "topic.fetal_medicine"
+      },
+      {
+        "label": "prenatal screening and diagnosis",
+        "term_id": "topic.prenatal_screening_and_diagnosis"
+      },
+      {
+        "label": "fetal growth",
+        "term_id": "topic.fetal_growth"
+      },
+      {
+        "label": "high-risk pregnancy",
+        "term_id": "topic.high_risk_pregnancy"
+      },
+      {
+        "label": "fetal conditions and interventions",
+        "term_id": "topic.fetal_conditions_and_interventions"
+      },
+      {
+        "label": "perinatal care",
+        "term_id": "topic.perinatal_care"
+      }
+    ]
+  },
+  {
+    "id": "specialty.preventive_care",
+    "label": "Preventive care",
+    "term_id": "clinical.preventive_care",
+    "topics": [
+      {
+        "label": "Immunisation",
+        "term_id": "topic.immunisation"
+      },
+      {
+        "label": "screening and early detection",
+        "term_id": "topic.screening_and_early_detection"
+      },
+      {
+        "label": "healthy growth and development monitoring",
+        "term_id": "topic.healthy_growth_and_development_monitoring"
+      },
+      {
+        "label": "health education",
+        "term_id": "topic.health_education"
+      },
+      {
+        "label": "injury prevention",
+        "term_id": "topic.injury_prevention"
+      },
+      {
+        "label": "healthy lifestyle programmes",
+        "term_id": "topic.healthy_lifestyle_programmes"
+      },
+      {
+        "label": "public health prevention",
+        "term_id": "topic.public_health_prevention"
+      }
+    ]
+  },
+  {
+    "id": "specialty.rare_genetic_conditions",
+    "label": "Rare & genetic conditions",
+    "term_id": "clinical.rare_genetic",
+    "topics": [
+      {
+        "label": "Rare conditions",
+        "term_id": "topic.rare_conditions"
+      },
+      {
+        "label": "clinical genetics",
+        "term_id": "topic.clinical_genetics"
+      },
+      {
+        "label": "genomic diagnosis",
+        "term_id": "topic.genomic_diagnosis"
+      },
+      {
+        "label": "inherited conditions",
+        "term_id": "topic.inherited_conditions"
+      },
+      {
+        "label": "chromosomal conditions",
+        "term_id": "topic.chromosomal_conditions"
+      },
+      {
+        "label": "congenital syndromes",
+        "term_id": "topic.congenital_syndromes"
+      },
+      {
+        "label": "inherited metabolic disorders",
+        "term_id": "topic.inherited_metabolic_disorders"
+      },
+      {
+        "label": "genetic counselling",
+        "term_id": "topic.genetic_counselling"
+      }
+    ]
+  },
+  {
+    "id": "specialty.rehabilitation",
+    "label": "Rehabilitation",
+    "term_id": "clinical.rehabilitation",
+    "topics": [
+      {
+        "label": "Physiotherapy",
+        "term_id": "topic.physiotherapy"
+      },
+      {
+        "label": "occupational therapy",
+        "term_id": "topic.occupational_therapy"
+      },
+      {
+        "label": "speech and language therapy",
+        "term_id": "topic.speech_and_language_therapy"
+      },
+      {
+        "label": "swallowing rehabilitation",
+        "term_id": "topic.swallowing_rehabilitation"
+      },
+      {
+        "label": "neurological rehabilitation",
+        "term_id": "topic.neurological_rehabilitation"
+      },
+      {
+        "label": "rehabilitation after injury or surgery",
+        "term_id": "topic.rehabilitation_after_injury_or_surgery"
+      },
+      {
+        "label": "prosthetics and orthotics",
+        "term_id": "topic.prosthetics_and_orthotics"
+      },
+      {
+        "label": "functional recovery",
+        "term_id": "topic.functional_recovery"
+      }
+    ]
+  },
+  {
+    "id": "specialty.skin_health",
+    "label": "Skin health",
+    "term_id": "clinical.skin_health",
+    "topics": [
+      {
+        "label": "Eczema",
+        "term_id": "topic.eczema"
+      },
+      {
+        "label": "acne",
+        "term_id": "topic.acne"
+      },
+      {
+        "label": "psoriasis",
+        "term_id": "topic.psoriasis"
+      },
+      {
+        "label": "birthmarks and vascular skin conditions",
+        "term_id": "topic.birthmarks_and_vascular_skin_conditions"
+      },
+      {
+        "label": "skin infections",
+        "term_id": "topic.skin_infections"
+      },
+      {
+        "label": "inherited skin conditions",
+        "term_id": "topic.inherited_skin_conditions"
+      },
+      {
+        "label": "wound and scar care",
+        "term_id": "topic.wound_and_scar_care"
+      }
+    ]
+  },
+  {
+    "id": "specialty.surgery",
+    "label": "Surgery",
+    "term_id": "clinical.surgery",
+    "topics": [
+      {
+        "label": "General paediatric surgery",
+        "term_id": "topic.general_paediatric_surgery"
+      },
+      {
+        "label": "neonatal surgery",
+        "term_id": "topic.neonatal_surgery"
+      },
+      {
+        "label": "neurosurgery",
+        "term_id": "topic.neurosurgery"
+      },
+      {
+        "label": "cardiac surgery",
+        "term_id": "topic.cardiac_surgery"
+      },
+      {
+        "label": "orthopaedic surgery",
+        "term_id": "topic.orthopaedic_surgery"
+      },
+      {
+        "label": "urological surgery",
+        "term_id": "topic.urological_surgery"
+      },
+      {
+        "label": "ENT surgery",
+        "term_id": "topic.ent_surgery"
+      },
+      {
+        "label": "oral and maxillofacial surgery",
+        "term_id": "topic.oral_and_maxillofacial_surgery"
+      },
+      {
+        "label": "plastic and reconstructive surgery",
+        "term_id": "topic.plastic_and_reconstructive_surgery"
+      },
+      {
+        "label": "transplant surgery",
+        "term_id": "topic.transplant_surgery"
+      }
+    ]
+  },
+  {
+    "id": "specialty.vision_eye_health",
+    "label": "Vision & eye health",
+    "term_id": "clinical.vision_eye_health",
+    "topics": [
+      {
+        "label": "Ophthalmology",
+        "term_id": "topic.ophthalmology"
+      },
+      {
+        "label": "vision impairment",
+        "term_id": "topic.vision_impairment"
+      },
+      {
+        "label": "strabismus",
+        "term_id": "clinical.strabismus"
+      },
+      {
+        "label": "amblyopia",
+        "term_id": "topic.amblyopia"
+      },
+      {
+        "label": "refractive errors",
+        "term_id": "topic.refractive_errors"
+      },
+      {
+        "label": "retinal conditions",
+        "term_id": "topic.retinal_conditions"
+      },
+      {
+        "label": "congenital eye conditions",
+        "term_id": "topic.congenital_eye_conditions"
+      },
+      {
+        "label": "low-vision support",
+        "term_id": "topic.low_vision_support"
+      }
+    ]
+  }
+]

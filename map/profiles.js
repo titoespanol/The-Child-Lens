@@ -494,6 +494,7 @@
     node('summary', 'Photo, interests and affiliations', more);
     role.placeholder = 'Role or area of work'; bio.placeholder = 'A short introduction';
     const interests = field(more, 'Areas of interest', 'text', saved?.interests || '', false, 500);
+    if(window.MCHSpecialtyAccount) await window.MCHSpecialtyAccount.interests(client,user,more);
     const photos = providerPictures(user);
     let photoProvider = saved?.photo_provider || null;
     const photoSection = node('fieldset', '', more);
@@ -699,3 +700,4 @@
     }).catch(() => {});
   }, 0);
 })();
+

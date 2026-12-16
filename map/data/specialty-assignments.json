@@ -1,0 +1,317 @@
+[
+  {
+    "org_id": "charity-duchenne-uk-gb",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-duchenne-uk-gb",
+    "term_id": "organisation_type.charity",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-duchenne-uk-gb",
+    "term_id": "support.funding",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-duchenne-uk-gb",
+    "term_id": "support.patient_involvement",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-duchenne-uk-gb",
+    "term_id": "support.policy",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-duchenne-uk-gb",
+    "term_id": "support.research_trials",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-lifearc-gb",
+    "term_id": "clinical.cancer_blood",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-lifearc-gb",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-lifearc-gb",
+    "term_id": "organisation_type.charity",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-lifearc-gb",
+    "term_id": "support.commercialisation",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-lifearc-gb",
+    "term_id": "support.funding",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-lifearc-gb",
+    "term_id": "support.research_trials",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-thinking-of-oscar-gb",
+    "term_id": "organisation_type.charity",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-thinking-of-oscar-gb",
+    "term_id": "support.funding",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-thinking-of-oscar-gb",
+    "term_id": "technology.patient_experience",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "coalition-child-lens-taskforce-gb",
+    "term_id": "organisation_type.coalition",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "coalition-child-lens-taskforce-gb",
+    "term_id": "support.policy",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "health-board-cardiff-and-vale-gb",
+    "term_id": "clinical.general_preventive",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "health-board-cardiff-and-vale-gb",
+    "term_id": "organisation_type.healthcare_system",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "health-board-cardiff-and-vale-gb",
+    "term_id": "support.research_trials",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "i4kids-4",
+    "term_id": "organisation_type.coalition",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "institution-abpi-gb",
+    "term_id": "organisation_type.institution",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "institution-abpi-gb",
+    "term_id": "support.policy",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "institution-abpi-gb",
+    "term_id": "support.research_trials",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "institution-rcpch-gb",
+    "term_id": "organisation_type.institution",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "institution-rcpch-gb",
+    "term_id": "support.education",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "institution-rcpch-gb",
+    "term_id": "support.policy",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "institution-rcpch-gb",
+    "term_id": "support.research_trials",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "kidsx-13",
+    "term_id": "support.commercialisation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-13",
+    "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-14",
+    "term_id": "support.commercialisation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-14",
+    "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-6",
+    "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-9",
+    "term_id": "support.acceleration",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-9",
+    "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-alder-hey-innovation",
+    "term_id": "support.commercialisation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-alder-hey-innovation",
+    "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-echo",
+    "term_id": "organisation_type.coalition",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-gosh-drive",
+    "term_id": "support.commercialisation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-gosh-drive",
+    "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-institute-child-health-ireland",
+    "term_id": "organisation_type.institution",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-institute-child-health-ireland",
+    "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-medicines-discovery-institute-gb",
+    "term_id": "clinical.brain_nervous_system",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "research-medicines-discovery-institute-gb",
+    "term_id": "clinical.cancer_blood",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "research-medicines-discovery-institute-gb",
+    "term_id": "clinical.mental_health",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "research-medicines-discovery-institute-gb",
+    "term_id": "organisation_type.institution",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "research-medicines-discovery-institute-gb",
+    "term_id": "support.research_trials",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "research-medicines-discovery-institute-gb",
+    "term_id": "technology.biotech_therapeutics",
+    "review_status": "source_verified"
+  },
+  {
+    "org_id": "research-montana-childrens-health",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-1",
+    "term_id": "support.child_lens_investing",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-1",
+    "term_id": "support.consultancy_startup_support",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-1",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-1",
+    "term_id": "support.venture_building",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-1",
+    "term_id": "technology.diagnostics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-1",
+    "term_id": "technology.digital_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-10",
+    "term_id": "support.acceleration",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-10",
+    "term_id": "support.commercialisation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-10",
+    "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-11",
+    "term_id": "technology.patient_experience",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-7",
+    "term_id": "support.acceleration",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-7",
+    "term_id": "support.commercialisation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-7",
+    "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-9",
+    "term_id": "clinical.pregnancy_newborn",
+    "review_status": "source_verified"
+  }
+]

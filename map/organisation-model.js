@@ -109,10 +109,10 @@
       (!group.size || group.has(String(org.id))) &&
       (!types.length || types.includes(org.type) || (types.includes('hub') && ['Innovation hub','Accelerator'].includes(org.type))) &&
       (!countries.length || countries.includes(org.country)) &&
-      (!focuses.length || (org.focus || []).some(value => focuses.includes(value))) &&
+      (!focuses.length || (org.specialtyIds || org.focus || []).some(value => focuses.includes(value))) &&
       (!technologies.length || [...(org.technology || []), ...(org.registryTechnology || [])].some(value => technologies.includes(value))) &&
       (!stages.length || stages.includes(org.stage)) &&
-      (!q || normalise([org.name,org.city,org.country,org.type,org.stage,org.description,...(org.focus || []),...(org.technology || []),...(org.registryTechnology || [])].filter(Boolean).join(' ')).includes(q))
+      (!q || normalise([org.name,org.city,org.country,org.type,org.stage,org.description,...(org.focus || []),...(org.technology || []),...(org.registryTechnology || []),...(org.specialtyLabels || []),...(org.specialtySearch || [])].filter(Boolean).join(' ')).includes(q))
     );
   }
   function inArea(org, [west, south, east, north]) {
@@ -143,3 +143,4 @@
   }
   return Object.freeze({isInstitutional,presentation,publicFields,readPublicOrganisations,SUPABASE_URL,SUPABASE_ANON_KEY,filterKeys,multiKeys,fromSearch,toSearch,filterRows,readArea,areaFromBounds,categoryLabel,foundingLabel,correctionLinkLabel,correctionMailto});
 });
+

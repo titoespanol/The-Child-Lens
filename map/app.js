@@ -5,6 +5,7 @@ const filterState = window.MCHOrganisationModel.fromSearch(location.search);
 
 const $ = id => document.getElementById(id);
 let all = [], shown = [], map = null, markers = new Map(), activePopup = null, activeRelation = null;
+let specialtyCategories = [], specialtyAliases = [];
 let registry = { terms: new Map(), assignments: new Map() };
 
 const el = (tag, cls, text) => {
@@ -35,6 +36,9 @@ async function loadPublicRegistry() {
       read('taxonomy_terms', 'id,label,facet,parent_id'),
       read('organisation_terms', 'org_id,term_id,facet,kind,context,review_status')
     ]);
+    specialtyCategories = await window.MCHSpecialties.catalogue();
+    const aliasResponse = await fetch(`${SUPABASE_URL}/rest/v1/taxonomy_aliases?select=alias,term_id&limit=1000`, {headers,signal:AbortSignal.timeout(5000)});
+    if(aliasResponse.ok) specialtyAliases = await aliasResponse.json();
     registry = { terms: new Map(terms.map(term => [term.id, term])), assignments: new Map() };
     for (const row of assignments) {
       if (!['source_verified', 'curator_reviewed'].includes(row.review_status)) continue;
@@ -193,7 +197,7 @@ function companyCard(org, directory = false) {
   topRow.append(logoLink, heading);
   card.append(topRow);
   if (org.description) card.append(el('p', directory ? 'desc' : 'popup-desc', org.description));
-  const tags = [...new Set([org.stage, ...(org.focus || []), ...(org.technology || [])].filter(Boolean))];
+  const tags = [...new Set([org.stage, ...(org.specialtyLabels || org.focus || []), ...(org.technology || [])].filter(Boolean))];
   if (tags.length) {
     const list = el('div', directory ? 'tags' : 'popup-tags');
     tags.forEach(tag => list.append(el('span', 'tag', tag)));
@@ -844,13 +848,14 @@ let fitInitialFilters = !savedCamera && !initialView.has('organisation') && wind
 
 function applyOrganisationData(data, source) {
   if (!Array.isArray(data) || !data.length) return false;
-  all = data.map(window.MCHOrganisationModel.presentation).map(org => ({ ...org, registryTechnology: (registry.assignments.get(org.id) || [])
+  all = data.map(window.MCHOrganisationModel.presentation).map(org => ({ ...window.MCHSpecialties.enrich(org,specialtyCategories,registry.assignments.get(org.id)||[],specialtyAliases), registryTechnology: (registry.assignments.get(org.id) || [])
     .map(row => registry.terms.get(row.term_id)).filter(term => term?.facet === 'technology').map(term => term.label) }));
   all.sort((a, b) => (a.id === 'seed-1' ? -1 : b.id === 'seed-1' ? 1 : a.name.localeCompare(b.name)));
 
   addOptions('type', [...all.map(org => org.type), 'hub']);
   addOptions('country', all.map(org => org.country));
-  addOptions('focus', all.flatMap(org => org.focus || []));
+  if(specialtyCategories.length) window.MCHSpecialties.options($('focus'),specialtyCategories,specialtyAliases);
+  else addOptions('focus', all.flatMap(org => org.focus || []));
   addOptions('technology', all.flatMap(org => [...(org.technology || []), ...(org.registryTechnology || [])]));
   addOptions('stage', all.map(org => org.stage));
 
@@ -1031,3 +1036,4 @@ if ($('map')) {
     init();
   }, { once: true });
 } else init();
+

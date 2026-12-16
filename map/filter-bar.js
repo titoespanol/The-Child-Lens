@@ -34,9 +34,11 @@
   const findLabel=make('label','Search '+item.label.toLowerCase(),{className:'sr-only',htmlFor:'filterOptionSearch'}),find=make('input','',{id:'filterOptionSearch',type:'search',placeholder:'Find an option',autocomplete:'off'});dialog.append(findLabel,find);
   const list=make('div','',{className:'filter-options'});dialog.append(list);
   function renderOptions(focusValue){list.replaceChildren();const q=find.value.trim().toLowerCase();
-   const options=[...item.select.options].filter(option=>option.value&&!option.disabled&&(!q||option.textContent.toLowerCase().includes(q)));
+   const options=[...item.select.options].filter(option=>option.value&&!option.disabled&&(!q||[option.textContent,option.parentElement.label,option.dataset.search].join(' ').toLowerCase().includes(q)));
    if(!options.length)list.append(make('p','No matching options.'));
+   let lastGroup,group=list;
    for(const option of options){
+    if(item.key==='focus'&&option.parentElement.label!==lastGroup){lastGroup=option.parentElement.label;group=make('details');group.open=Boolean(q)||[...option.parentElement.children].some(o=>o.selected);group.append(make('summary',lastGroup));list.append(group);}
     const {value,selected}=option;
     const name=value==='hub'?'Hubs & accelerators':option.textContent;
     const b=make('button','',{type:'button',className:'filter-option'});
@@ -46,13 +48,14 @@
     b.onclick=()=>{
      const current=[...item.select.options].find(candidate=>candidate.value===value);
      if(current){
-      current.selected=!current.selected;
+      const selected=!current.selected;
+      for(const peer of item.select.options)if(peer.value===value)peer.selected=selected;
       item.select.dispatchEvent(new Event('change',{bubbles:true}));
      }
      renderOptions(value);
     };
-    list.append(b);
-    if(value===focusValue)b.focus();
+    group.append(b);
+    if(value===focusValue){if(group!==list)group.open=true;b.focus();}
    }
   }
   optionObserver?.disconnect();
@@ -146,3 +149,4 @@
  search.addEventListener('input',refresh);selects.forEach(item=>item.select.addEventListener('change',refresh));
  window.MCHFilterBar={refresh};refresh();document.body.classList.add('has-discovery-filters');
 })();
+
