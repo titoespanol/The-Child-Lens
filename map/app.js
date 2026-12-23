@@ -364,10 +364,8 @@ function updateMarkers() {
 }
 
 function organisationPin(org) {
-  const type = (org.type || '').toLowerCase();
-  const category = ['hospital', 'startup', 'investor', 'hub'].find(value => type.includes(value))
-    || (type.includes('accelerator') ? 'hub' : '');
-  const button = el('button', 'map-pin' + (org.id === 'seed-1' ? ' tcl-pin' : category ? ' type-' + category : ''));
+  const category = window.MCHOrganisationModel.pinGroup(org);
+  const button = el('button', 'map-pin ' + (category === 'tcl' ? 'tcl-pin' : 'type-' + category));
   button.type = 'button';
   button.title = org.name;
   button.dataset.organisationId = String(org.id);
@@ -852,7 +850,8 @@ function applyOrganisationData(data, source) {
     .map(row => registry.terms.get(row.term_id)).filter(term => term?.facet === 'technology').map(term => term.label) }));
   all.sort((a, b) => (a.id === 'seed-1' ? -1 : b.id === 'seed-1' ? 1 : a.name.localeCompare(b.name)));
 
-  addOptions('type', [...all.map(org => org.type), 'hub']);
+  const groups = window.MCHOrganisationModel.keyLabels;
+  addOptions('type', [...all.map(org => org.type), 'hub', groups.hospital, groups.startup, groups.hub]);
   addOptions('country', all.map(org => org.country));
   if(specialtyCategories.length) window.MCHSpecialties.options($('focus'),specialtyCategories,specialtyAliases);
   else addOptions('focus', all.flatMap(org => org.focus || []));

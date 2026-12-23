@@ -1,6 +1,11 @@
 [
   {
     "org_id": "charity-duchenne-uk-gb",
+    "term_id": "clinical.brain_nervous_system",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "charity-duchenne-uk-gb",
     "term_id": "clinical.rare_genetic",
     "review_status": "source_verified"
   },
@@ -28,6 +33,16 @@
     "org_id": "charity-duchenne-uk-gb",
     "term_id": "support.research_trials",
     "review_status": "source_verified"
+  },
+  {
+    "org_id": "charity-duchenne-uk-gb",
+    "term_id": "topic.neuromuscular_conditions",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "charity-lifearc-gb",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
   },
   {
     "org_id": "charity-lifearc-gb",
@@ -61,6 +76,11 @@
   },
   {
     "org_id": "charity-thinking-of-oscar-gb",
+    "term_id": "activity.patient_experience",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "charity-thinking-of-oscar-gb",
     "term_id": "organisation_type.charity",
     "review_status": "source_verified"
   },
@@ -86,8 +106,18 @@
   },
   {
     "org_id": "health-board-cardiff-and-vale-gb",
+    "term_id": "clinical.general_paediatrics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "health-board-cardiff-and-vale-gb",
     "term_id": "clinical.general_preventive",
     "review_status": "source_verified"
+  },
+  {
+    "org_id": "health-board-cardiff-and-vale-gb",
+    "term_id": "coverage.general_paediatric_services",
+    "review_status": "curator_reviewed"
   },
   {
     "org_id": "health-board-cardiff-and-vale-gb",
@@ -100,8 +130,1088 @@
     "review_status": "source_verified"
   },
   {
+    "org_id": "hospital-al-jalila-children-s-hospital-ae",
+    "term_id": "clinical.brain_nervous_system",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-al-jalila-children-s-hospital-ae",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-al-jalila-children-s-hospital-ae",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-al-jalila-children-s-hospital-ae",
+    "term_id": "clinical.kidney_urinary",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-al-jalila-children-s-hospital-ae",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-alder-hey-children-s-hospital-gb",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-alder-hey-children-s-hospital-gb",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-american-memorial-hospital-fr",
+    "term_id": "clinical.brain_nervous_system",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-american-memorial-hospital-fr",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-american-memorial-hospital-fr",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-american-memorial-hospital-fr",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-american-memorial-hospital-fr",
+    "term_id": "topic.paediatric_emergency_medicine",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-astrid-lindgren-children-s-hospital-se",
+    "term_id": "clinical.brain_nervous_system",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-bambino-gesu-children-s-hospital-it",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-bambino-gesu-children-s-hospital-it",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-bambino-gesu-children-s-hospital-it",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-bambino-gesu-children-s-hospital-it",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-beatrix-children-s-hospital-nl",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-beatrix-children-s-hospital-nl",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-beatrix-children-s-hospital-nl",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-beatrix-children-s-hospital-nl",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-beijing-children-s-hospital-cn",
+    "term_id": "clinical.hearing_ears_nose_throat",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-beijing-children-s-hospital-cn",
+    "term_id": "coverage.general_paediatric_services",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-birmingham-children-s-hospital-gb",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-birmingham-children-s-hospital-gb",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-birmingham-children-s-hospital-gb",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-birmingham-children-s-hospital-gb",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-health-ireland-at-crumlin-ie",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-health-ireland-at-crumlin-ie",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-health-ireland-at-crumlin-ie",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-health-ireland-at-crumlin-ie",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-health-ireland-at-crumlin-ie",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-hospital-zagreb-hr",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-hospital-zagreb-hr",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-hospital-zagreb-hr",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-hospital-zagreb-hr",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-memorial-health-institute-pl",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-memorial-health-institute-pl",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-memorial-health-institute-pl",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-memorial-health-institute-pl",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-surgical-hospital-in-entebbe-ug",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-children-s-surgical-hospital-in-entebbe-ug",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-department-of-paediatrics-and-adolescent-medicine-aarhus-university-hospital-dk",
+    "term_id": "care_setting.neonatal_intensive",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-department-of-paediatrics-and-adolescent-medicine-aarhus-university-hospital-dk",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-dmitry-rogachev-national-medical-research-center-of-pediatric-hematology-oncology-and-immunology-ru",
+    "term_id": "clinical.allergy_immune_conditions",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-dmitry-rogachev-national-medical-research-center-of-pediatric-hematology-oncology-and-immunology-ru",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-dmitry-rogachev-national-medical-research-center-of-pediatric-hematology-oncology-and-immunology-ru",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-dr-von-hauner-children-s-hospital-de",
+    "term_id": "clinical.brain_nervous_system",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-dr-von-hauner-children-s-hospital-de",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-dr-von-hauner-children-s-hospital-de",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-dr-von-hauner-children-s-hospital-de",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-edmond-and-lily-safra-children-s-hospital-il",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-edmond-and-lily-safra-children-s-hospital-il",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-edmond-and-lily-safra-children-s-hospital-il",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-edmond-and-lily-safra-children-s-hospital-il",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-edmond-and-lily-safra-children-s-hospital-il",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-erasmus-mc-sophia-children-s-hospital-nl",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-erasmus-mc-sophia-children-s-hospital-nl",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-erasmus-mc-sophia-children-s-hospital-nl",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-erasmus-mc-sophia-children-s-hospital-nl",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-evelina-london-children-s-hospital-gb",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-evelina-london-children-s-hospital-gb",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-evelina-london-children-s-hospital-gb",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-evelina-london-children-s-hospital-gb",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-evelina-london-children-s-hospital-gb",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-filatov-children-s-city-clinical-hospital-ru",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-heim-pal-national-pediatric-institute-hu",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-heim-pal-national-pediatric-institute-hu",
+    "term_id": "topic.child_and_adolescent_psychiatry",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-holy-innocents-children-s-hospital-ug",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-holy-innocents-children-s-hospital-ug",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-holy-innocents-children-s-hospital-ug",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-holy-innocents-children-s-hospital-ug",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-armand-trousseau-fr",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-armand-trousseau-fr",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-armand-trousseau-fr",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-armand-trousseau-fr",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-armand-trousseau-fr",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-de-la-timone-enfants-fr",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-de-la-timone-enfants-fr",
+    "term_id": "topic.paediatric_emergency_medicine",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-femme-mere-enfant-fr",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-femme-mere-enfant-fr",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-femme-mere-enfant-fr",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-femme-mere-enfant-fr",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-necker-enfants-malades-fr",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-necker-enfants-malades-fr",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-necker-enfants-malades-fr",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopital-necker-enfants-malades-fr",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hopp-children-s-cancer-center-heidelberg-kitz-de",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hospital-infantil-i-hospital-de-la-dona-vall-d-hebron-es",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hospital-infantil-i-hospital-de-la-dona-vall-d-hebron-es",
+    "term_id": "clinical.pregnancy_fetal_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hospital-infantil-i-hospital-de-la-dona-vall-d-hebron-es",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hospital-infantil-i-hospital-de-la-dona-vall-d-hebron-es",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hospital-infantil-la-paz-es",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hospital-infantil-la-paz-es",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hospital-infantil-la-paz-es",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hospital-infantil-la-paz-es",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-hospital-pediatrico-de-coimbra-pt",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-irccs-ospedale-pediatrico-burlo-garofolo-it",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-irccs-ospedale-pediatrico-burlo-garofolo-it",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-irccs-ospedale-pediatrico-burlo-garofolo-it",
+    "term_id": "clinical.kidney_urinary",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-irccs-ospedale-pediatrico-burlo-garofolo-it",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-istituto-giannina-gaslini-it",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-istituto-giannina-gaslini-it",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-istituto-giannina-gaslini-it",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-istituto-giannina-gaslini-it",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-kidz-first-children-s-hospital-nz",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-kidz-first-children-s-hospital-nz",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-kinderspital-zurich-ch",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-kinderspital-zurich-ch",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-kinderspital-zurich-ch",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-kinderspital-zurich-ch",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-kyungpook-national-university-children-s-hospital-kr",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-kyungpook-national-university-children-s-hospital-kr",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-kyungpook-national-university-children-s-hospital-kr",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-kyungpook-national-university-children-s-hospital-kr",
+    "term_id": "clinical.infectious_diseases",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-kyungpook-national-university-children-s-hospital-kr",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-morozov-children-s-city-clinical-hospital-ru",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-national-center-for-child-health-and-development-jp",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-nelson-mandela-children-s-hospital-za",
+    "term_id": "clinical.brain_nervous_system",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-nelson-mandela-children-s-hospital-za",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-nelson-mandela-children-s-hospital-za",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-nelson-mandela-children-s-hospital-za",
+    "term_id": "clinical.kidney_urinary",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-nelson-mandela-children-s-hospital-za",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-nelson-mandela-children-s-hospital-za",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-noah-s-ark-children-s-hospital-for-wales-gb",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-noah-s-ark-children-s-hospital-for-wales-gb",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-noah-s-ark-children-s-hospital-for-wales-gb",
+    "term_id": "topic.neonatal_surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-osaka-women-s-and-children-s-hospital-jp",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-osaka-women-s-and-children-s-hospital-jp",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-osaka-women-s-and-children-s-hospital-jp",
+    "term_id": "clinical.pregnancy_fetal_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-osaka-women-s-and-children-s-hospital-jp",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-osaka-women-s-and-children-s-hospital-jp",
+    "term_id": "topic.fetal_medicine",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-oslo-university-hospital-division-of-paediatric-and-adolescent-medicine-no",
+    "term_id": "clinical.congenital_heart_disease",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-oslo-university-hospital-division-of-paediatric-and-adolescent-medicine-no",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-ospedale-dei-bambini-giovanni-di-cristina-it",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-ospedale-dei-bambini-giovanni-di-cristina-it",
+    "term_id": "topic.paediatric_emergency_medicine",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-ospedale-dei-bambini-vittore-buzzi-it",
+    "term_id": "care_setting.neonatal_intensive",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-ospedale-dei-bambini-vittore-buzzi-it",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-perth-children-s-hospital-au",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-perth-children-s-hospital-au",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-perth-children-s-hospital-au",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-perth-children-s-hospital-au",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-princess-elisabeth-children-s-hospital-be",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-princess-elisabeth-children-s-hospital-be",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-queen-fabiola-children-s-university-hospital-be",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-queen-fabiola-children-s-university-hospital-be",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-queen-fabiola-children-s-university-hospital-be",
+    "term_id": "clinical.palliative_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-queen-fabiola-children-s-university-hospital-be",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-queen-fabiola-children-s-university-hospital-be",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-queen-fabiola-children-s-university-hospital-be",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-queen-silvia-children-s-hospital-se",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-queen-silvia-children-s-hospital-se",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-queen-silvia-children-s-hospital-se",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-queen-silvia-children-s-hospital-se",
+    "term_id": "topic.cardiac_surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-rainbow-children-s-hospital-banjara-hills-in",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-rainbow-children-s-hospital-banjara-hills-in",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-rainbow-children-s-hospital-banjara-hills-in",
+    "term_id": "clinical.pregnancy_fetal_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-rainbow-children-s-hospital-banjara-hills-in",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-rainbow-children-s-hospital-banjara-hills-in",
+    "term_id": "topic.fetal_medicine",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-red-cross-war-memorial-children-s-hospital-za",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-royal-aberdeen-children-s-hospital-gb",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-royal-manchester-children-s-hospital-gb",
+    "term_id": "clinical.brain_nervous_system",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-royal-manchester-children-s-hospital-gb",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-royal-manchester-children-s-hospital-gb",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-royal-manchester-children-s-hospital-gb",
+    "term_id": "clinical.kidney_urinary",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-royal-manchester-children-s-hospital-gb",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-ruth-rappaport-children-s-hospital-il",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-ruth-rappaport-children-s-hospital-il",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-ruth-rappaport-children-s-hospital-il",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-ruth-rappaport-children-s-hospital-il",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-ruth-rappaport-children-s-hospital-il",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-seoul-national-university-children-s-hospital-kr",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-seoul-national-university-children-s-hospital-kr",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-seoul-national-university-children-s-hospital-kr",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-seoul-national-university-children-s-hospital-kr",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-shanghai-children-s-medical-center-cn",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-shanghai-children-s-medical-center-cn",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-shanghai-children-s-medical-center-cn",
+    "term_id": "clinical.congenital_heart_disease",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-shanghai-children-s-medical-center-cn",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sheffield-children-s-hospital-gb",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sheffield-children-s-hospital-gb",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sheffield-children-s-hospital-gb",
+    "term_id": "clinical.skin_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sheffield-children-s-hospital-gb",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sheffield-children-s-hospital-gb",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sheikh-khalifa-medical-city-paediatric-department-ae",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sheikh-khalifa-medical-city-paediatric-department-ae",
+    "term_id": "clinical.hearing_ears_nose_throat",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sheikh-khalifa-medical-city-paediatric-department-ae",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sheikh-khalifa-medical-city-paediatric-department-ae",
+    "term_id": "clinical.skin_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sheikh-khalifa-medical-city-paediatric-department-ae",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sheikh-khalifa-medical-city-paediatric-department-ae",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-st-anna-kinderspital-at",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-starship-children-s-health-nz",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-starship-children-s-health-nz",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-starship-children-s-health-nz",
+    "term_id": "clinical.palliative_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-starship-children-s-health-nz",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-starship-children-s-health-nz",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-surya-hospitals-santacruz-in",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-surya-hospitals-santacruz-in",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sydney-children-s-hospital-randwick-au",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-sydney-children-s-hospital-randwick-au",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-tallinn-children-s-hospital-ee",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-tallinn-children-s-hospital-ee",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-veneto-children-s-hospital-salus-pueri-it",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-veneto-children-s-hospital-salus-pueri-it",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-wilhelmina-children-s-hospital-nl",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-wilhelmina-children-s-hospital-nl",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "hospital-zentrum-fur-kinderheilkunde-und-jugendmedizin-universitatsklinikum-gieen-de",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "i4kids-1",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "i4kids-1",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "i4kids-1",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "i4kids-1",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "i4kids-2",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "i4kids-2",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "i4kids-2",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "i4kids-2",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
     "org_id": "i4kids-4",
     "term_id": "organisation_type.coalition",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "i4kids-7",
+    "term_id": "support.research_trials",
     "review_status": "curator_reviewed"
   },
   {
@@ -140,6 +1250,116 @@
     "review_status": "source_verified"
   },
   {
+    "org_id": "kidsx-1",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-1",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-1",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-1",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-1",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-1",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-10",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-10",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-10",
+    "term_id": "clinical.kidney_urinary",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-10",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-10",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-11",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-11",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-12",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-12",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-12",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-12",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-12",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-12",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-13",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-13",
+    "term_id": "clinical.skin_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-13",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
     "org_id": "kidsx-13",
     "term_id": "support.commercialisation",
     "review_status": "curator_reviewed"
@@ -151,17 +1371,627 @@
   },
   {
     "org_id": "kidsx-14",
+    "term_id": "clinical.brain_nervous_system",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-14",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-14",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-14",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-14",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-14",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-14",
     "term_id": "support.commercialisation",
     "review_status": "curator_reviewed"
   },
   {
     "org_id": "kidsx-14",
     "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-15",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-15",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-15",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-15",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-15",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-15",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-16",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-16",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-17",
+    "term_id": "clinical.bones_joints_muscles",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-17",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-18",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-18",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-18",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-18",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-18",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-19",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-19",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-19",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-19",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-19",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-19",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-2",
+    "term_id": "clinical.rehabilitation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-2",
+    "term_id": "method.assistive_technology",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-20",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-20",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-20",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-20",
+    "term_id": "clinical.kidney_urinary",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-20",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-20",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-21",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-21",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-21",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-21",
+    "term_id": "clinical.pregnancy_fetal_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-21",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-22",
+    "term_id": "clinical.brain_nervous_system",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-22",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-22",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-22",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-22",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-23",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-23",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-23",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-23",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-24",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-24",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-24",
+    "term_id": "clinical.hearing_ears_nose_throat",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-24",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-24",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-24",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-25",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-25",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-25",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-25",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-25",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-25",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-26",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-26",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-26",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-26",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-27",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-27",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-27",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-27",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-27",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-28",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-28",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-28",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-28",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-28",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-29",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-29",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-29",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-29",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-3",
+    "term_id": "clinical.brain_nervous_system",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-3",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-3",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-3",
+    "term_id": "clinical.kidney_urinary",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-3",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-3",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-30",
+    "term_id": "clinical.hearing_ears_nose_throat",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-30",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-30",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-4",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-4",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-4",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-4",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-4",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-5",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-5",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-5",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-5",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-5",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-5",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-6",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-6",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-6",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-6",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-6",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-6",
+    "term_id": "coverage.multi_specialty",
     "review_status": "curator_reviewed"
   },
   {
     "org_id": "kidsx-6",
     "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-7",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-7",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-7",
+    "term_id": "clinical.digestive_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-7",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-7",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-7",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-8",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-8",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-8",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-8",
+    "term_id": "clinical.kidney_urinary",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-8",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-9",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-9",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-9",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-9",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-9",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "kidsx-9",
+    "term_id": "coverage.multi_specialty",
     "review_status": "curator_reviewed"
   },
   {
@@ -175,6 +2005,61 @@
     "review_status": "curator_reviewed"
   },
   {
+    "org_id": "research-406-ventures",
+    "term_id": "clinical.autism",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-406-ventures",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-406-ventures",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-7wire",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-a-street",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-a-street",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-abs-kids",
+    "term_id": "clinical.autism",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-abs-kids",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-action-behavior",
+    "term_id": "clinical.autism",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-action-behavior",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-alba-health",
+    "term_id": "clinical.digestive_health",
+    "review_status": "curator_reviewed"
+  },
+  {
     "org_id": "research-alder-hey-innovation",
     "term_id": "support.commercialisation",
     "review_status": "curator_reviewed"
@@ -185,8 +2070,263 @@
     "review_status": "curator_reviewed"
   },
   {
+    "org_id": "research-andelyn",
+    "term_id": "support.manufacturing",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-andelyn",
+    "term_id": "technology.biotech_therapeutics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-angeleye",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-angeleye",
+    "term_id": "technology.digital_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-angeleye",
+    "term_id": "topic.newborn_feeding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-atom-medical",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-atom-medical",
+    "term_id": "technology.medical_devices",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-autism-impact-fund",
+    "term_id": "clinical.autism",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-autism-impact-fund",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-autism-impact-fund",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-bcn-innova",
+    "term_id": "clinical.vision_eye_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-bcn-innova",
+    "term_id": "topic.ophthalmology",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-bluebird-kids",
+    "term_id": "clinical.general_paediatrics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-bluebird-kids",
+    "term_id": "clinical.preventive_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-bluebird-kids",
+    "term_id": "topic.ongoing_paediatric_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cartwheel",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cartx",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cartx",
+    "term_id": "technology.biotech_therapeutics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cartx",
+    "term_id": "topic.brain_and_spinal_cord_tumours",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cartx",
+    "term_id": "topic.leukaemia",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-city-light",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-city-light",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-clarity-pediatrics",
+    "term_id": "clinical.adhd",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-clarity-pediatrics",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-clarity-pediatrics",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-clarity-pediatrics",
+    "term_id": "topic.anxiety",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cmai-checkpoint",
+    "term_id": "activity.safeguarding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cmai-checkpoint",
+    "term_id": "technology.digital_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cognoa",
+    "term_id": "clinical.autism",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cognoa",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cognoa",
+    "term_id": "technology.diagnostics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cognoa",
+    "term_id": "technology.digital_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-coral-care",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-coral-care",
+    "term_id": "clinical.rehabilitation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-coral-care",
+    "term_id": "topic.occupational_therapy",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-coral-care",
+    "term_id": "topic.physiotherapy",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-coral-care",
+    "term_id": "topic.speech_and_language_therapy",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cortica",
+    "term_id": "clinical.autism",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cortica",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cypress-biopharma",
+    "term_id": "clinical.kidney_urinary",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cypress-biopharma",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cypress-biopharma",
+    "term_id": "technology.biotech_therapeutics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-cypress-biopharma",
+    "term_id": "topic.kidney_disease",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-daybreak",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-develo",
+    "term_id": "clinical.general_paediatrics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-develo",
+    "term_id": "technology.digital_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-earlipoint",
+    "term_id": "clinical.autism",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-earlipoint",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-earlipoint",
+    "term_id": "technology.diagnostics",
+    "review_status": "curator_reviewed"
+  },
+  {
     "org_id": "research-echo",
     "term_id": "organisation_type.coalition",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-echo",
+    "term_id": "support.policy",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-echo",
+    "term_id": "support.research_trials",
     "review_status": "curator_reviewed"
   },
   {
@@ -196,6 +2336,81 @@
   },
   {
     "org_id": "research-gosh-drive",
+    "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-greymatter-capital",
+    "term_id": "clinical.autism",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-greymatter-capital",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-greymatter-capital",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-greymatter-capital",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-gv",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-gv",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-hatteras",
+    "term_id": "clinical.hearing_ears_nose_throat",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-hatteras",
+    "term_id": "clinical.vision_eye_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-hatteras",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-healthier-capital",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-ican",
+    "term_id": "support.patient_involvement",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-ican",
+    "term_id": "support.research_trials",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-institut-imagine",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-institut-imagine",
+    "term_id": "support.commercialisation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-institut-imagine",
     "term_id": "support.research_trials",
     "review_status": "curator_reviewed"
   },
@@ -210,9 +2425,154 @@
     "review_status": "curator_reviewed"
   },
   {
+    "org_id": "research-kids-public",
+    "term_id": "clinical.general_paediatrics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-kidsx",
+    "term_id": "support.acceleration",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-kkh",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-kkh",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-kkh",
+    "term_id": "clinical.hormones_metabolism",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-kkh",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-kkh",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-kkh",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-kriba",
+    "term_id": "clinical.infectious_diseases",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-kriba",
+    "term_id": "clinical.kidney_urinary",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-kriba",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-kriba",
+    "term_id": "technology.diagnostics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-kriba",
+    "term_id": "technology.medical_devices",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-ladder",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-ladder",
+    "term_id": "clinical.rehabilitation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-ladder",
+    "term_id": "topic.occupational_therapy",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-ladder",
+    "term_id": "topic.physiotherapy",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-ladder",
+    "term_id": "topic.speech_and_language_therapy",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-laerdal-million-lives",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-left-lane",
+    "term_id": "clinical.autism",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-left-lane",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-left-lane",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-littleseed",
+    "term_id": "activity.patient_experience",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-littleseed",
+    "term_id": "clinical.pain_management",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-littleseed",
+    "term_id": "technology.digital_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-marble-health",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-maro",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-maro",
+    "term_id": "technology.digital_health",
+    "review_status": "curator_reviewed"
+  },
+  {
     "org_id": "research-medicines-discovery-institute-gb",
     "term_id": "clinical.brain_nervous_system",
     "review_status": "source_verified"
+  },
+  {
+    "org_id": "research-medicines-discovery-institute-gb",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
   },
   {
     "org_id": "research-medicines-discovery-institute-gb",
@@ -240,8 +2600,163 @@
     "review_status": "source_verified"
   },
   {
+    "org_id": "research-metrodora",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
     "org_id": "research-montana-childrens-health",
     "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-mountain-group-partners",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-neela",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-neela",
+    "term_id": "technology.biotech_therapeutics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-nice-neotech",
+    "term_id": "care_setting.neonatal_intensive",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-nice-neotech",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-nice-neotech",
+    "term_id": "clinical.respiratory",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-nice-neotech",
+    "term_id": "technology.medical_devices",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-optum-ventures",
+    "term_id": "clinical.autism",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-optum-ventures",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-optum-ventures",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-owl-ventures",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-playbrush",
+    "term_id": "clinical.oral_dental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-playbrush",
+    "term_id": "topic.preventive_dentistry",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-poppins",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-poppins",
+    "term_id": "technology.digital_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-poppins",
+    "term_id": "topic.dyslexia_and_other_learning_differences",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-reach-capital",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-reach-capital",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-rock-health-capital",
+    "term_id": "support.funding",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-sibel-health",
+    "term_id": "clinical.pregnancy_fetal_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-sibel-health",
+    "term_id": "technology.medical_devices",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-smalltalk",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-smalltalk",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-smalltalk",
+    "term_id": "topic.speech_and_language_development",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-smart-lollipop",
+    "term_id": "technology.medical_devices",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-spark-mcm4kids",
+    "term_id": "support.acceleration",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-storilly",
+    "term_id": "clinical.development_learning",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-storilly",
+    "term_id": "topic.speech_and_language_development",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-zarminali",
+    "term_id": "clinical.general_paediatrics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "research-zarminali",
+    "term_id": "clinical.preventive_care",
     "review_status": "curator_reviewed"
   },
   {
@@ -291,7 +2806,137 @@
   },
   {
     "org_id": "seed-11",
+    "term_id": "activity.patient_experience",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-11",
     "term_id": "technology.patient_experience",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-12",
+    "term_id": "clinical.congenital_heart_disease",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-12",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-12",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-12",
+    "term_id": "technology.medical_devices",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-13",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-14",
+    "term_id": "clinical.general_paediatrics",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-17",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-2",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-3",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-3",
+    "term_id": "topic.psychological_and_family_therapies",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-4",
+    "term_id": "clinical.mental_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-5",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-5",
+    "term_id": "clinical.pain_management",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-6",
+    "term_id": "care_setting.neonatal_intensive",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-6",
+    "term_id": "clinical.emergency_critical_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-6",
+    "term_id": "clinical.heart_circulation",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-6",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-6",
+    "term_id": "clinical.palliative_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-6",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-7",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-7",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-7",
+    "term_id": "clinical.digestive_health",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-7",
+    "term_id": "clinical.newborn_care",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-7",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-7",
+    "term_id": "coverage.multi_specialty",
     "review_status": "curator_reviewed"
   },
   {
@@ -310,8 +2955,43 @@
     "review_status": "curator_reviewed"
   },
   {
+    "org_id": "seed-8",
+    "term_id": "clinical.blood_disorders",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-8",
+    "term_id": "clinical.cancer",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-8",
+    "term_id": "clinical.surgery",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-8",
+    "term_id": "coverage.multi_specialty",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-9",
+    "term_id": "clinical.pregnancy_fetal_health",
+    "review_status": "curator_reviewed"
+  },
+  {
     "org_id": "seed-9",
     "term_id": "clinical.pregnancy_newborn",
     "review_status": "source_verified"
+  },
+  {
+    "org_id": "seed-9",
+    "term_id": "clinical.rare_genetic",
+    "review_status": "curator_reviewed"
+  },
+  {
+    "org_id": "seed-9",
+    "term_id": "topic.fetal_medicine",
+    "review_status": "curator_reviewed"
   }
 ]

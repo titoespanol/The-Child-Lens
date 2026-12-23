@@ -14,6 +14,7 @@
     "description": "Patient-led charity accelerating research, treatment access and better care for people with Duchenne muscular dystrophy, working with families, clinicians, researchers and industry on clinical trials, practical support and policy change.",
     "technology": [],
     "focus": [
+      "Neurology — brain & nervous system",
       "Rare & genetic conditions"
     ],
     "founding_year": 2012,
@@ -34,9 +35,11 @@
     "description": "Medical research charity translating scientific discoveries into tests and treatments through funding, partnerships and scientific expertise, with programmes addressing childhood cancer, rare diseases and the use of paediatric health data.",
     "technology": [],
     "focus": [
+      "Cancer",
       "Cancer & blood disorders",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -92,8 +95,10 @@
     "description": "NHS health board providing primary, community and hospital services across Cardiff and the Vale of Glamorgan, including Noah's Ark Children's Hospital for Wales and paediatric research and clinical services.",
     "technology": [],
     "focus": [
-      "General & preventive care"
+      "General & preventive care",
+      "General paediatrics"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -111,10 +116,13 @@
     "description": "Children's hospital operated by Dubai Health, providing paediatric medical and surgical specialties including cardiac, kidney, neurological and oncology care.",
     "technology": [],
     "focus": [
+      "Cancer",
       "Heart & circulation",
       "Kidney & urinary health",
+      "Neurology — brain & nervous system",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -134,9 +142,11 @@
       "Digital health"
     ],
     "focus": [
+      "Emergency & critical care",
       "Mental health",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -154,10 +164,12 @@
     "description": "Dedicated children's hospital of CHU de Reims delivering paediatric emergency care, specialised surgery, neonatology, and rare disease treatment.",
     "technology": [],
     "focus": [
-      "Brain & nervous system",
+      "Emergency & critical care",
+      "Neurology — brain & nervous system",
       "Pregnancy & newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -177,10 +189,11 @@
       "Digital health"
     ],
     "focus": [
-      "Brain & nervous system",
+      "Neurology — brain & nervous system",
       "Pregnancy & newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -200,9 +213,12 @@
       "Digital health"
     ],
     "focus": [
+      "Blood disorders",
       "Cancer & blood disorders",
+      "Emergency & critical care",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -220,9 +236,12 @@
     "description": "Dedicated paediatric hospital within University Medical Center Groningen providing secondary and tertiary care, neonatal intensive care, and research into rare genetic conditions.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
+      "Newborn care",
       "Pregnancy & newborn care",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -239,7 +258,10 @@
     "verification": "Needs review (research import)",
     "description": "Children's hospital affiliated with Capital Medical University in Beijing, providing paediatric clinical services.",
     "technology": [],
-    "focus": [],
+    "focus": [
+      "Hearing, ears, nose & throat"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -259,9 +281,11 @@
       "Digital health"
     ],
     "focus": [
+      "Mental health",
       "Rare & genetic conditions",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -281,9 +305,13 @@
       "Digital health"
     ],
     "focus": [
+      "Blood disorders",
       "Cancer & blood disorders",
-      "Heart & circulation"
+      "Emergency & critical care",
+      "Heart & circulation",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -303,9 +331,12 @@
       "Digital health"
     ],
     "focus": [
+      "Blood disorders",
+      "Cancer",
       "Cancer & blood disorders",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -325,9 +356,12 @@
       "Digital health"
     ],
     "focus": [
+      "Cancer",
+      "Emergency & critical care",
       "Rare & genetic conditions",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -345,8 +379,10 @@
     "description": "Paediatric surgical hospital operated by EMERGENCY in Entebbe, providing surgical and intensive care for children and training for health professionals.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -367,8 +403,10 @@
     ],
     "focus": [
       "Cancer & blood disorders",
+      "Newborn care",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -386,9 +424,13 @@
     "description": "Paediatric medical and research centre in Moscow focused on blood, cancer and immune disorders, with specialist treatment and clinical research services.",
     "technology": [],
     "focus": [
+      "Allergy & immune conditions",
+      "Blood disorders",
+      "Cancer",
       "Cancer & blood disorders",
       "Infection & immunity"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -406,9 +448,12 @@
     "description": "University paediatric clinic of LMU Klinikum Munich providing specialized inpatient care, paediatric surgery, and translational research.",
     "technology": [],
     "focus": [
-      "Brain & nervous system",
+      "Emergency & critical care",
+      "Neurology — brain & nervous system",
+      "Newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -427,7 +472,13 @@
     "technology": [
       "Patient experience"
     ],
-    "focus": [],
+    "focus": [
+      "Emergency & critical care",
+      "Heart & circulation",
+      "Newborn care",
+      "Surgery"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -447,9 +498,12 @@
       "Digital health"
     ],
     "focus": [
+      "Emergency & critical care",
+      "Newborn care",
       "Pregnancy & newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -469,10 +523,13 @@
       "Digital health"
     ],
     "focus": [
+      "Emergency & critical care",
       "Heart & circulation",
+      "Newborn care",
       "Pregnancy & newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -492,6 +549,7 @@
     "focus": [
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -514,6 +572,7 @@
       "Infection & immunity",
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -531,9 +590,13 @@
     "description": "Non-profit children's hospital in Mbarara providing paediatric medical, surgical and neonatal care, founded by the Archdiocese of Mbarara.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
       "General & preventive care",
-      "Pregnancy & newborn care"
+      "Newborn care",
+      "Pregnancy & newborn care",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -553,9 +616,13 @@
       "Digital health"
     ],
     "focus": [
+      "Blood disorders",
+      "Cancer",
       "Cancer & blood disorders",
+      "Emergency & critical care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -573,9 +640,11 @@
     "description": "A dedicated children's hospital within the AP-HM network in Marseille, providing pediatric emergency care, surgery, transplants, and specialized inpatient programs.",
     "technology": [],
     "focus": [
-      "Brain & nervous system",
+      "Emergency & critical care",
+      "Neurology — brain & nervous system",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -595,9 +664,12 @@
       "Digital health"
     ],
     "focus": [
+      "Emergency & critical care",
+      "Newborn care",
       "Pregnancy & newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -617,9 +689,13 @@
       "Digital health"
     ],
     "focus": [
+      "Blood disorders",
+      "Cancer",
       "Pregnancy & newborn care",
-      "Rare & genetic conditions"
+      "Rare & genetic conditions",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -639,9 +715,11 @@
       "Digital health"
     ],
     "focus": [
+      "Cancer",
       "Cancer & blood disorders",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -661,9 +739,13 @@
       "Digital health"
     ],
     "focus": [
+      "Cancer",
       "Cancer & blood disorders",
-      "Pregnancy & newborn care"
+      "Pregnancy & fetal health",
+      "Pregnancy & newborn care",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -683,9 +765,12 @@
       "Digital health"
     ],
     "focus": [
+      "Cancer",
+      "Newborn care",
       "Rare & genetic conditions",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -703,9 +788,10 @@
     "description": "Dedicated paediatric hospital in Coimbra providing inpatient care, multi-specialty paediatrics, rare disease diagnostics, and clinical research.",
     "technology": [],
     "focus": [
-      "Brain & nervous system",
+      "Neurology — brain & nervous system",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -723,9 +809,13 @@
     "description": "Biomedical research hospital in Italy providing specialised paediatric care, maternal-fetal medicine, and genetic disease programmes.",
     "technology": [],
     "focus": [
+      "Cancer",
+      "Heart & circulation",
+      "Kidney & urinary health",
       "Pregnancy & newborn care",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -745,9 +835,13 @@
       "Digital health"
     ],
     "focus": [
+      "Blood disorders",
+      "Cancer",
       "Cancer & blood disorders",
+      "Newborn care",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -765,9 +859,11 @@
     "description": "Children's hospital at Middlemore in Auckland, providing paediatric inpatient medical and surgical care, with family-centred services.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
       "Pregnancy & newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -788,8 +884,11 @@
     ],
     "focus": [
       "Cancer & blood disorders",
+      "Emergency & critical care",
+      "Newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -807,8 +906,13 @@
     "description": "Children's hospital at the Kyungpook National University Chilgok campus in Daegu, providing paediatric clinical and surgical services.",
     "technology": [],
     "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Emergency & critical care",
+      "Infectious diseases",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -828,6 +932,7 @@
     "focus": [
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -846,8 +951,10 @@
     "technology": [],
     "focus": [
       "Pregnancy & newborn care",
-      "Rare & genetic conditions"
+      "Rare & genetic conditions",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -865,9 +972,13 @@
     "description": "Specialist children's hospital in Johannesburg providing paediatric surgical, cardiac, renal, neurological and intensive-care services.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
       "Heart & circulation",
+      "Kidney & urinary health",
+      "Neurology — brain & nervous system",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -888,8 +999,10 @@
     ],
     "focus": [
       "Cancer & blood disorders",
+      "Newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -908,8 +1021,12 @@
     "technology": [],
     "focus": [
       "Cancer & blood disorders",
+      "Emergency & critical care",
+      "Newborn care",
+      "Pregnancy & fetal health",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -930,6 +1047,7 @@
       "Heart & circulation",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -947,9 +1065,11 @@
     "description": "Ospedale dei Bambini Giovanni Di Cristina in Palermo provides multi-specialty paediatric care, emergency services, and paediatric surgery.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
       "Infection & immunity",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -967,8 +1087,10 @@
     "description": "Ospedale dei Bambini Vittore Buzzi in Milan provides specialized paediatric care, neonatal intensive care, obstetrics, and paediatric surgery.",
     "technology": [],
     "focus": [
+      "Newborn care",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -986,8 +1108,11 @@
     "description": "Children's hospital in Perth providing paediatric medical, surgical and trauma care for children across Western Australia.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
+      "Newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1005,9 +1130,11 @@
     "description": "Dedicated children's hospital within Ghent University Hospital delivering specialised paediatric medicine, neonatal care, paediatric surgery, and clinical research.",
     "technology": [],
     "focus": [
+      "Newborn care",
       "Pregnancy & newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1027,9 +1154,13 @@
       "Digital health"
     ],
     "focus": [
+      "Emergency & critical care",
       "Mental health",
-      "Rare & genetic conditions"
+      "Palliative care",
+      "Rare & genetic conditions",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1052,8 +1183,10 @@
       "Cancer & blood disorders",
       "Heart & circulation",
       "Mental health",
-      "Pregnancy & newborn care"
+      "Pregnancy & newborn care",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1071,8 +1204,12 @@
     "description": "Paediatric and perinatal hospital in Banjara Hills, Hyderabad, providing children's medical services, intensive care and neonatal care.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
+      "Newborn care",
+      "Pregnancy & fetal health",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1092,6 +1229,7 @@
     "focus": [
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1113,6 +1251,7 @@
       "Rehabilitation & disability",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1132,9 +1271,13 @@
       "Digital health"
     ],
     "focus": [
-      "Brain & nervous system",
-      "Cancer & blood disorders"
+      "Cancer",
+      "Cancer & blood disorders",
+      "Emergency & critical care",
+      "Kidney & urinary health",
+      "Neurology — brain & nervous system"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1151,7 +1294,13 @@
     "verification": "Needs review (research import)",
     "description": "Children's hospital at Rambam Health Care Campus in Haifa, providing paediatric medical and surgical services across multiple specialties.",
     "technology": [],
-    "focus": [],
+    "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Heart & circulation",
+      "Surgery"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1169,10 +1318,13 @@
     "description": "Children's hospital within Seoul National University Hospital, providing paediatric medical, surgical and specialist inpatient and outpatient services in Seoul.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
       "Heart & circulation",
+      "Newborn care",
       "Pregnancy & newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1190,9 +1342,12 @@
     "description": "Children's hospital affiliated with Shanghai Jiao Tong University School of Medicine, providing specialist paediatric care including cardiovascular and blood-disorder services.",
     "technology": [],
     "focus": [
+      "Blood disorders",
+      "Cancer",
       "Cancer & blood disorders",
       "Heart & circulation"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1212,9 +1367,13 @@
       "Digital health"
     ],
     "focus": [
+      "Cancer",
+      "Emergency & critical care",
       "Mental health",
+      "Skin health",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1232,9 +1391,13 @@
     "description": "Paediatric department at Sheikh Khalifa Medical City in Abu Dhabi, providing inpatient and specialist care, including paediatric emergency and critical-care services.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
+      "Hearing, ears, nose & throat",
       "Heart & circulation",
+      "Skin health",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1252,9 +1415,11 @@
     "description": "Paediatric hospital and university clinic providing general and specialised care, with clinical research in paediatric oncology and rare diseases.",
     "technology": [],
     "focus": [
+      "Cancer",
       "Cancer & blood disorders",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1272,9 +1437,13 @@
     "description": "Children's health service in Auckland providing paediatric medical, surgical, cardiac and mental-health services for children and young people.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
       "Heart & circulation",
+      "Mental health",
+      "Palliative care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1292,8 +1461,11 @@
     "description": "Women's and children's hospital in Santacruz, Mumbai, providing paediatric and neonatal intensive care alongside specialist medical services.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
+      "Newborn care",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1313,6 +1485,7 @@
     "focus": [
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1333,8 +1506,10 @@
     ],
     "focus": [
       "Mental health",
+      "Newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1352,9 +1527,11 @@
     "description": "The dedicated pediatric hospital facility of the University Hospital of Padua, providing multi-specialty children's care, pediatric surgery, and emergency services.",
     "technology": [],
     "focus": [
+      "Emergency & critical care",
       "Pregnancy & newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1374,9 +1551,11 @@
       "Digital health"
     ],
     "focus": [
+      "Newborn care",
       "Rare & genetic conditions",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1397,6 +1576,7 @@
       "Heart & circulation",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1416,8 +1596,11 @@
       "Digital health"
     ],
     "focus": [
+      "Blood disorders",
+      "Cancer",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1438,9 +1621,11 @@
       "Medical devices"
     ],
     "focus": [
+      "Newborn care",
       "Rare & genetic conditions",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1462,6 +1647,7 @@
     "focus": [
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1481,6 +1667,7 @@
       "Digital health"
     ],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1500,6 +1687,7 @@
       "Digital health"
     ],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1519,6 +1707,7 @@
     "focus": [
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1536,6 +1725,7 @@
     "description": "The Association of the British Pharmaceutical Industry represents companies researching, developing and supplying medicines in the UK, working with government, the NHS and patient organisations on research, policy and access to medicines.",
     "technology": [],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1553,6 +1743,7 @@
     "description": "Professional membership body for paediatricians, supporting education, professional standards, research and advocacy to improve the health and wellbeing of children and young people in the UK and internationally.",
     "technology": [],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1571,7 +1762,14 @@
     "technology": [
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Cancer",
+      "Emergency & critical care",
+      "Heart & circulation",
+      "Newborn care",
+      "Surgery"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1591,8 +1789,13 @@
       "Digital health"
     ],
     "focus": [
-      "Rare & genetic conditions"
+      "Cancer",
+      "Heart & circulation",
+      "Kidney & urinary health",
+      "Rare & genetic conditions",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1611,7 +1814,11 @@
     "technology": [
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Emergency & critical care",
+      "Newborn care"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1630,7 +1837,14 @@
     "technology": [
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Emergency & critical care",
+      "Heart & circulation",
+      "Newborn care"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1652,8 +1866,12 @@
     ],
     "focus": [
       "Cancer & blood disorders",
-      "Rare & genetic conditions"
+      "Heart & circulation",
+      "Rare & genetic conditions",
+      "Skin health",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1674,7 +1892,14 @@
       "Digital health",
       "Medical devices"
     ],
-    "focus": [],
+    "focus": [
+      "Cancer",
+      "Heart & circulation",
+      "Neurology — brain & nervous system",
+      "Newborn care",
+      "Surgery"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1694,8 +1919,13 @@
       "Digital health"
     ],
     "focus": [
-      "Mental health"
+      "Emergency & critical care",
+      "Heart & circulation",
+      "Mental health",
+      "Newborn care",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1714,7 +1944,11 @@
     "technology": [
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Blood disorders",
+      "Cancer"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1734,8 +1968,11 @@
       "Medical devices"
     ],
     "focus": [
-      "Development & learning"
+      "Bones, joints & muscles",
+      "Development & learning",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1755,8 +1992,12 @@
       "Digital health"
     ],
     "focus": [
+      "Cancer",
+      "Heart & circulation",
+      "Newborn care",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1777,8 +2018,13 @@
       "Medical devices"
     ],
     "focus": [
-      "Heart & circulation"
+      "Blood disorders",
+      "Cancer",
+      "Emergency & critical care",
+      "Heart & circulation",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1800,8 +2046,10 @@
     ],
     "focus": [
       "Development & learning",
+      "Rehabilitation",
       "Rehabilitation & disability"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1822,7 +2070,14 @@
       "Digital health",
       "Medical devices"
     ],
-    "focus": [],
+    "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Heart & circulation",
+      "Kidney & urinary health",
+      "Surgery"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1842,9 +2097,13 @@
       "Digital health"
     ],
     "focus": [
+      "Emergency & critical care",
       "Heart & circulation",
+      "Newborn care",
+      "Pregnancy & fetal health",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1865,9 +2124,12 @@
       "Digital health"
     ],
     "focus": [
-      "Brain & nervous system",
-      "Heart & circulation"
+      "Emergency & critical care",
+      "Heart & circulation",
+      "Neurology — brain & nervous system",
+      "Newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1887,9 +2149,13 @@
       "Biotech & therapeutics"
     ],
     "focus": [
+      "Blood disorders",
+      "Cancer",
       "Cancer & blood disorders",
-      "Rare & genetic conditions"
+      "Rare & genetic conditions",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1909,8 +2175,13 @@
       "Digital health"
     ],
     "focus": [
-      "Heart & circulation"
+      "Blood disorders",
+      "Cancer",
+      "Hearing, ears, nose & throat",
+      "Heart & circulation",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1930,7 +2201,14 @@
       "Biotech & therapeutics",
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Emergency & critical care",
+      "Heart & circulation",
+      "Surgery"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1951,9 +2229,12 @@
       "Medical devices"
     ],
     "focus": [
+      "Cancer",
       "Cancer & blood disorders",
+      "Heart & circulation",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1973,8 +2254,13 @@
       "Biotech & therapeutics"
     ],
     "focus": [
-      "Cancer & blood disorders"
+      "Cancer",
+      "Cancer & blood disorders",
+      "Heart & circulation",
+      "Newborn care",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -1993,7 +2279,13 @@
     "technology": [
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Heart & circulation",
+      "Surgery"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2015,10 +2307,13 @@
       "Medical devices"
     ],
     "focus": [
+      "Cancer",
       "Cancer & blood disorders",
       "Heart & circulation",
-      "Pregnancy & newborn care"
+      "Pregnancy & newborn care",
+      "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2037,7 +2332,14 @@
     "technology": [
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Cancer",
+      "Heart & circulation",
+      "Kidney & urinary health",
+      "Neurology — brain & nervous system",
+      "Newborn care"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2056,7 +2358,12 @@
     "technology": [
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Hearing, ears, nose & throat",
+      "Newborn care",
+      "Surgery"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2076,8 +2383,13 @@
       "Digital health"
     ],
     "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Heart & circulation",
+      "Newborn care",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2096,7 +2408,14 @@
     "technology": [
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Emergency & critical care",
+      "Heart & circulation",
+      "Newborn care"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2116,7 +2435,14 @@
       "Digital health",
       "Medical devices"
     ],
-    "focus": [],
+    "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Emergency & critical care",
+      "Heart & circulation",
+      "Newborn care"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2135,7 +2461,14 @@
     "technology": [
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Digestive health",
+      "Heart & circulation",
+      "Surgery"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2155,8 +2488,13 @@
       "Digital health"
     ],
     "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Heart & circulation",
+      "Kidney & urinary health",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2175,7 +2513,14 @@
     "technology": [
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Emergency & critical care",
+      "Heart & circulation",
+      "Newborn care"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2195,6 +2540,7 @@
     "focus": [
       "Development & learning"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2214,6 +2560,7 @@
     "focus": [
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2233,6 +2580,7 @@
     "focus": [
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2252,6 +2600,7 @@
     "focus": [
       "Development & learning"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2271,6 +2620,7 @@
     "focus": [
       "Development & learning"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2288,8 +2638,10 @@
     "description": "Microbiome testing and guidance company founded around child gut health, now offering wellness services for children and adults.",
     "technology": [],
     "focus": [
+      "Digestive health",
       "Digestive health & nutrition"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2310,6 +2662,7 @@
       "Medical devices"
     ],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2331,6 +2684,7 @@
     "focus": [
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2350,8 +2704,10 @@
       "Digital health"
     ],
     "focus": [
+      "Newborn care",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2371,8 +2727,10 @@
       "Medical devices"
     ],
     "focus": [
+      "Newborn care",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2392,6 +2750,7 @@
     "focus": [
       "Development & learning"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2411,8 +2770,10 @@
       "Medical devices"
     ],
     "focus": [
-      "Eyes, ears & oral health"
+      "Eyes, ears & oral health",
+      "Vision & eye health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2430,8 +2791,11 @@
     "description": "Provides paediatric primary care for babies, children and teenagers through a network of practices.",
     "technology": [],
     "focus": [
-      "General & preventive care"
+      "General & preventive care",
+      "General paediatrics",
+      "Preventive care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2453,6 +2817,7 @@
     "focus": [
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2472,8 +2837,10 @@
       "Biotech & therapeutics"
     ],
     "focus": [
+      "Cancer",
       "Cancer & blood disorders"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2494,6 +2861,7 @@
       "Development & learning",
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2516,6 +2884,7 @@
       "Development & learning",
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2535,6 +2904,7 @@
       "Digital health"
     ],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2551,11 +2921,13 @@
     "verification": "verified",
     "description": "Develops digital tools for early-childhood developmental and behavioural assessment, beginning with autism.",
     "technology": [
+      "Diagnostics",
       "Digital health"
     ],
     "focus": [
       "Development & learning"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2576,8 +2948,10 @@
     ],
     "focus": [
       "Development & learning",
+      "Rehabilitation",
       "Rehabilitation & disability"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2597,6 +2971,7 @@
     "focus": [
       "Development & learning"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2619,6 +2994,7 @@
       "Kidney & urinary health",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2640,6 +3016,7 @@
     "focus": [
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2659,8 +3036,10 @@
       "Digital health"
     ],
     "focus": [
-      "General & preventive care"
+      "General & preventive care",
+      "General paediatrics"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2677,11 +3056,13 @@
     "verification": "verified",
     "description": "Develops eye-tracking assessment technology to assist clinicians evaluating autism in young children.",
     "technology": [
+      "Diagnostics",
       "Medical devices"
     ],
     "focus": [
       "Development & learning"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2699,6 +3080,7 @@
     "description": "European children’s-hospital association supporting research collaboration, innovation, quality improvement and advocacy.",
     "technology": [],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2718,6 +3100,7 @@
       "Digital health"
     ],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2738,6 +3121,7 @@
       "Development & learning",
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2758,6 +3142,7 @@
       "Mental health",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2775,8 +3160,11 @@
     "description": "Healthcare venture investor with paediatric portfolio businesses including GoCheck Kids and Ladder Health.",
     "technology": [],
     "focus": [
-      "Eyes, ears & oral health"
+      "Eyes, ears & oral health",
+      "Hearing, ears, nose & throat",
+      "Vision & eye health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2794,6 +3182,7 @@
     "description": "Healthcare technology investor with documented backing of paediatric care provider Zarminali Pediatrics.",
     "technology": [],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2811,6 +3200,7 @@
     "description": "Nonprofit network bringing children’s and families’ perspectives into paediatric research, clinical trials and health-technology development.",
     "technology": [],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2830,6 +3220,7 @@
     "focus": [
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2847,6 +3238,7 @@
     "description": "Child-health research and innovation initiative launched by Children’s Health Ireland with national university partners in October 2026.",
     "technology": [],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2866,8 +3258,10 @@
       "Digital health"
     ],
     "focus": [
-      "General & preventive care"
+      "General & preventive care",
+      "General paediatrics"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2887,6 +3281,7 @@
       "Digital health"
     ],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2905,7 +3300,14 @@
     "technology": [
       "Medical devices"
     ],
-    "focus": [],
+    "focus": [
+      "Cancer",
+      "Heart & circulation",
+      "Hormones & metabolism",
+      "Newborn care",
+      "Surgery"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2922,12 +3324,17 @@
     "verification": "verified",
     "description": "Medical-device developer with infant meningitis screening origins, now also investigating kidney and eye applications.",
     "technology": [
+      "Diagnostics",
       "Medical devices"
     ],
     "focus": [
       "Infection & immunity",
+      "Infectious diseases",
+      "Kidney & urinary health",
+      "Newborn care",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2948,8 +3355,10 @@
     ],
     "focus": [
       "Development & learning",
+      "Rehabilitation",
       "Rehabilitation & disability"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2969,6 +3378,7 @@
     "focus": [
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -2990,6 +3400,7 @@
     "focus": [
       "Development & learning"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3008,7 +3419,10 @@
     "technology": [
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Pain management"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3030,6 +3444,7 @@
     "focus": [
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3051,6 +3466,7 @@
     "focus": [
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3070,10 +3486,12 @@
       "Biotech & therapeutics"
     ],
     "focus": [
-      "Brain & nervous system",
+      "Cancer",
       "Cancer & blood disorders",
-      "Mental health"
+      "Mental health",
+      "Neurology — brain & nervous system"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3093,6 +3511,7 @@
       "Digital health"
     ],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3110,6 +3529,7 @@
     "description": "Child-health venture fund managed by Ship2B Ventures, backing early-stage companies and research-based innovations addressing unmet needs in children's health across medicines, diagnostics, devices and digital technologies.",
     "technology": [],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3127,6 +3547,7 @@
     "description": "Life-sciences and technology investor whose published healthcare strategy includes complex paediatric care.",
     "technology": [],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3146,9 +3567,10 @@
       "Biotech & therapeutics"
     ],
     "focus": [
-      "Brain & nervous system",
+      "Neurology — brain & nervous system",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3168,8 +3590,11 @@
       "Medical devices"
     ],
     "focus": [
+      "Lungs & breathing",
+      "Newborn care",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3189,6 +3614,7 @@
     "focus": [
       "Development & learning"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3208,6 +3634,7 @@
       "Digital health"
     ],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3227,8 +3654,10 @@
       "Medical devices"
     ],
     "focus": [
-      "Eyes, ears & oral health"
+      "Eyes, ears & oral health",
+      "Oral & dental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3251,6 +3680,7 @@
     "focus": [
       "Development & learning"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3270,6 +3700,7 @@
     "focus": [
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3291,6 +3722,7 @@
     "focus": [
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3311,8 +3743,10 @@
       "Medical devices"
     ],
     "focus": [
+      "Pregnancy & fetal health",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3333,8 +3767,10 @@
     ],
     "focus": [
       "Development & learning",
+      "Newborn care",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3354,6 +3790,7 @@
       "Medical devices"
     ],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3377,6 +3814,7 @@
     "focus": [
       "Infection & immunity"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3399,6 +3837,7 @@
       "Development & learning",
       "Eyes, ears & oral health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3418,8 +3857,11 @@
       "Digital health"
     ],
     "focus": [
-      "General & preventive care"
+      "General & preventive care",
+      "General paediatrics",
+      "Preventive care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3462,6 +3904,7 @@
       "Digital health"
     ],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3481,6 +3924,7 @@
       "Patient experience"
     ],
     "focus": [],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3501,8 +3945,10 @@
     ],
     "focus": [
       "Heart & circulation",
+      "Newborn care",
       "Pregnancy & newborn care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3525,6 +3971,7 @@
       "Development & learning",
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3544,8 +3991,10 @@
       "Digital health"
     ],
     "focus": [
-      "General & preventive care"
+      "General & preventive care",
+      "General paediatrics"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3567,6 +4016,7 @@
     "focus": [
       "General & preventive care"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3584,8 +4034,10 @@
     "description": "Nonprofit foundation with roots in Barcelona and Boston dedicated to advancing pediatric oncology outcomes through translational brain tumor research and family-centered initiatives.",
     "technology": [],
     "focus": [
+      "Cancer",
       "Cancer & blood disorders"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3607,6 +4059,7 @@
     "focus": [
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3628,6 +4081,7 @@
     "focus": [
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3649,6 +4103,7 @@
     "focus": [
       "Mental health"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3668,8 +4123,11 @@
       "Digital health"
     ],
     "focus": [
-      "Cancer & blood disorders"
+      "Cancer",
+      "Cancer & blood disorders",
+      "Pain management"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3686,7 +4144,13 @@
     "verification": "verified",
     "description": "World-leading pediatric academic medical center and primary pediatric teaching affiliate of Harvard Medical School.",
     "technology": [],
-    "focus": [],
+    "focus": [
+      "Emergency & critical care",
+      "Heart & circulation",
+      "Newborn care",
+      "Palliative care"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3705,7 +4169,14 @@
     "technology": [
       "Digital health"
     ],
-    "focus": [],
+    "focus": [
+      "Blood disorders",
+      "Cancer",
+      "Digestive health",
+      "Newborn care",
+      "Surgery"
+    ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3725,10 +4196,13 @@
       "Biotech & therapeutics"
     ],
     "focus": [
+      "Blood disorders",
+      "Cancer",
       "Cancer & blood disorders",
       "Rare & genetic conditions",
       "Surgery"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   },
   {
@@ -3749,9 +4223,11 @@
       "Medical devices"
     ],
     "focus": [
+      "Pregnancy & fetal health",
       "Pregnancy & newborn care",
       "Rare & genetic conditions"
     ],
+    "founding_year": null,
     "founding_year_verified": false
   }
 ]

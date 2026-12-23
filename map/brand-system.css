@@ -655,3 +655,8 @@ body.directory-page .directory-card .tags .tag{font-size:12px;cursor:default}
   .map-search-disclosure .map-legend>summary{justify-content:flex-start;min-height:44px;padding:8px 12px;box-shadow:none}
   .map-search-disclosure .map-legend .legend-items{position:static;width:auto;max-height:none;margin-top:8px;box-shadow:none}
 }
+.map-legend .legend-dot { width:14px; height:14px; margin:0 4px; }
+.map-legend .dot-hospital { border-radius:4px; }
+.map-legend .dot-investor { border-radius:3px; transform:rotate(45deg); }
+.map-legend .dot-hub { border-radius:50% 50% 4px 50%; }
+.map-legend .dot-tcl { width:22px; height:22px; margin:0; background:#fff url('/map/child-lens-map-pin.png') center/85% auto no-repeat; box-shadow:0 0 0 1px #051d2333; }

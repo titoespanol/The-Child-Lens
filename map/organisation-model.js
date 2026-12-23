@@ -98,6 +98,20 @@
     const ids = typeof value === 'string' ? value.split(',') : [];
     return new Set(ids.filter(id => /^[a-z0-9][a-z0-9_-]*$/.test(id)).map(id => display()?.idFor(id) || id));
   }
+  const keyLabels = Object.freeze({
+    hospital: 'Hospitals & health systems',
+    startup: 'Startups & medtech',
+    investor: 'Investor',
+    hub: 'Charities & partners',
+    tcl: 'The Child Lens'
+  });
+  function pinGroup(org) {
+    if (org.id === 'seed-1') return 'tcl';
+    if (["Children's hospital", 'Hospital', 'Healthcare system', 'Paediatric department'].includes(org.type)) return 'hospital';
+    if (['Startup', 'MedTech company', 'Company', 'Pre-spinout', 'Pre-spinout project'].includes(org.type)) return 'startup';
+    if (org.type === 'Investor') return 'investor';
+    return 'hub';
+  }
   function filterRows(rows, values) {
     const q = normalise(values.q?.trim());
     const area = readArea(values.area);
@@ -107,7 +121,7 @@
     return rows.filter(org =>
       (!area || inArea(org, area)) &&
       (!group.size || group.has(String(org.id))) &&
-      (!types.length || types.includes(org.type) || (types.includes('hub') && ['Innovation hub','Accelerator'].includes(org.type))) &&
+      (!types.length || types.includes(org.type) || types.includes(keyLabels[pinGroup(org)]) || (types.includes('hub') && ['Innovation hub','Accelerator'].includes(org.type))) &&
       (!countries.length || countries.includes(org.country)) &&
       (!focuses.length || (org.specialtyIds || org.focus || []).some(value => focuses.includes(value))) &&
       (!technologies.length || [...(org.technology || []), ...(org.registryTechnology || [])].some(value => technologies.includes(value))) &&
@@ -141,6 +155,6 @@
     return 'mailto:map@thechildlens.com?subject=' + encodeURIComponent(correctionSubject) +
       '&body=' + encodeURIComponent(correctionBody);
   }
-  return Object.freeze({isInstitutional,presentation,publicFields,readPublicOrganisations,SUPABASE_URL,SUPABASE_ANON_KEY,filterKeys,multiKeys,fromSearch,toSearch,filterRows,readArea,areaFromBounds,categoryLabel,foundingLabel,correctionLinkLabel,correctionMailto});
+  return Object.freeze({pinGroup,keyLabels,isInstitutional,presentation,publicFields,readPublicOrganisations,SUPABASE_URL,SUPABASE_ANON_KEY,filterKeys,multiKeys,fromSearch,toSearch,filterRows,readArea,areaFromBounds,categoryLabel,foundingLabel,correctionLinkLabel,correctionMailto});
 });
 

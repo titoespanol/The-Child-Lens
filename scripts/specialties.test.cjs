@@ -33,3 +33,19 @@ test('verified synonyms are searchable and selected filters survive URL round-tr
  const selection={focus:[c.id,c.topics[0].term_id]};
  assert.deepEqual(model.fromSearch(model.toSearch(selection)).focus,selection.focus);
 });
+test('each listing has one map key group and matching filter, with TCL separate',()=>{
+ const rows=require('../map/data/organisations.json');
+ const seen=new Set();
+ for(const [key,label] of Object.entries(model.keyLabels)){
+  const matches=model.filterRows(rows,{type:[label]});
+  assert.ok(matches.length);
+  for(const org of matches){
+   assert.equal(model.pinGroup(org),key);
+   assert.ok(!seen.has(org.id)); seen.add(org.id);
+  }
+ }
+ assert.equal(seen.size,rows.length);
+ assert.equal(model.pinGroup({id:'seed-1',type:'Venture builder'}),'tcl');
+ assert.ok(model.filterRows(rows,{type:['Charities & partners']}).some(o=>o.type==='Charity or foundation'));
+ assert.ok(model.filterRows(rows,{type:['hub']}).every(o=>['Accelerator','Innovation hub'].includes(o.type)));
+});
